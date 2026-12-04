@@ -759,8 +759,8 @@ export default function IndexPage() {
                   className="pack-offer-box mx-auto w-full max-w-[520px]"
                   loading="lazy"
                   decoding="async"
-                  width="1600"
-                  height="1600"
+                  width="1204"
+                  height="1440"
                 />
 
                 <h3 className="mt-6 text-3xl md:text-4xl font-black tracking-[0.08em]">
@@ -789,7 +789,7 @@ export default function IndexPage() {
                       <span className="supreme-feature-check">
                         <Check />
                       </span>
-                      <span>{f}</span>
+                      <span className="text-balance">{f}</span>
                     </div>
                   ))}
                 </div>
