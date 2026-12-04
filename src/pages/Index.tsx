@@ -754,12 +754,21 @@ export default function IndexPage() {
                 <span className="supreme-sparkle" style={{ bottom: "10%", left: "10%", animationDelay: "1.2s" }} />
                 <span className="supreme-sparkle" style={{ bottom: "14%", right: "12%", animationDelay: "1.8s" }} />
 
-                <h3 className="mt-3 text-3xl md:text-4xl font-black tracking-tight">
+                {/* Box do pack como protagonista do card: o visitante vê o
+                    produto antes do preço, em vez de um card só de texto. */}
+                <img
+                  src="/img/pack-120-beats-box.webp"
+                  alt="Caixa do Pack 120 Beats de Trap — colagem em preto e branco com os dizeres Pack 120 Beats"
+                  className="mx-auto w-full max-w-[420px] rounded-2xl shadow-[0_24px_60px_-15px_rgba(0,0,0,0.9)]"
+                  loading="lazy"
+                  decoding="async"
+                  width="1600"
+                  height="1600"
+                />
+
+                <h3 className="mt-6 text-3xl md:text-4xl font-black tracking-tight">
                   <span className="supreme-title">PACK 120 BEATS</span>
                 </h3>
-                <p className="mt-2 text-sm md:text-base text-[#d9c98e] font-semibold tracking-wide">
-                  Pacote completo
-                </p>
 
                 <div className="mt-6 flex flex-col items-center gap-1">
                   <span className="text-base md:text-lg font-bold text-white/50 line-through decoration-destructive decoration-2">
@@ -788,24 +797,23 @@ export default function IndexPage() {
                   ))}
                 </div>
 
-                {/* Bônus em sub-card: separa visualmente o que é extra do que
-                    já é o pacote base, pra o valor agregado não se perder no
-                    meio da lista. */}
-                <div className="supreme-bonus-card mt-6 max-w-md mx-auto text-left">
-                  <p className="supreme-bonus-title">
+                {/* Bônus em dois chips lado a lado, em vez de uma caixa
+                    dentro da outra: o valor agregado aparece num relance. */}
+                <div className="mt-6 max-w-md mx-auto">
+                  <p className="supreme-bonus-title justify-center">
                     <span aria-hidden="true">🎁</span>
                     Bônus inclusos
                   </p>
-                  <div className="mt-3 space-y-3.5">
+                  <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3 text-left">
                     {[
                       "Bônus 1: 28 presets pra Bandlab",
                       "Bônus 2: 28 presets vocais pra FL Studio",
                     ].map((f, i) => (
-                      <div key={i} className="supreme-feature">
+                      <div key={i} className="supreme-bonus-card flex items-start gap-2">
                         <span className="supreme-feature-gift" aria-hidden="true">
                           🎁
                         </span>
-                        <span>{f}</span>
+                        <span className="text-sm font-bold leading-snug text-[#fff8e0]">{f}</span>
                       </div>
                     ))}
                   </div>
