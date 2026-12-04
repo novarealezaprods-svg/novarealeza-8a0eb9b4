@@ -49,7 +49,7 @@ type Msg = {
 
 const OPENING: Msg = {
   from: "juda",
-  text: "Fala, produtor! 🦁 Eu sou o Judá, assistente da Nova Realeza. Posso tirar suas dúvidas sobre o Pack 120 Beats — preço, o que vem dentro, como você recebe, garantia... Pergunta aí ou toca num atalho aqui embaixo.",
+  text: "Fala, Produtor! 🦁 Eu sou o Judá, assistente da Nova Realeza. Posso tirar suas dúvidas sobre o Pack 120 Beats — preço, o que vem dentro, como você recebe, garantia... Pergunta aí ou toca num atalho aqui embaixo.",
 };
 
 const CHIPS = [
