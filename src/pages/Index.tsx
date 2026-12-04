@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Card } from "@/components/ui/card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { Check, X, Music2, Download, ShieldCheck, Star, Play, ChevronDown, Mail, Phone, Building2, User, Skull, Trophy, Zap, Lock, ShieldCheck as Shield, MessageCircle, FileCheck, ListMusic, ExternalLink } from "lucide-react";
+import { Check, Music2, Download, ShieldCheck, Star, Play, ChevronDown, Mail, Phone, Building2, User, Skull, Trophy, Zap, Lock, ShieldCheck as Shield, MessageCircle, FileCheck, ListMusic, ExternalLink } from "lucide-react";
 import { BeatPlayer, type BeatItem, pauseCurrent } from "@/components/BeatPlayer";
 import { normalizeDirectUrl } from "@/lib/normalize-url";
 import { VideoPreview } from "@/components/VideoPreview";
@@ -19,12 +19,10 @@ import logoNovaRealeza from "@/assets/logo-nova-realeza.webp";
 // embla-carousel saem do bundle inicial e só são baixados quando necessário.
 const BeatCarouselDialog = lazy(() => import("@/components/BeatCarouselDialog"));
 
-// Valor e nome de cada oferta, como o tracking externo recebe no clique.
+// Valor e nome da oferta, como o tracking externo recebe no clique.
 // Tem que bater com o preco exibido no card e com o que o checkout cobra.
 const PRECO_120 = 47.9;
-const PRECO_50 = 19.9;
 const OFERTA_120 = "Pack 120 Beats de Trap";
-const OFERTA_50 = "Pack 50 Beats de Trap";
 
 const features = [
   "120 beats de trap profissionais prontos para uso",
@@ -33,13 +31,6 @@ const features = [
   "100% royalty free — você fica com tudo",
   "Liberado para Spotify, YouTube, TikTok",
   "Mixados e masterizados em alta qualidade",
-];
-// Usado só no card de entrada (pack menor). O pack maior tem a própria lista,
-// com os bônus, dentro do card dourado.
-const packFeatures = [
-  "50 beats de trap profissionais",
-  "Liberado para todas plataformas digitais",
-  "Mixados em alta qualidade",
 ];
 const testimonials = [
   { name: "MC Vinny", text: "Lancei 3 sons em 1 semana com o pack. Qualidade absurda.", role: "Artista independente" },
@@ -139,19 +130,7 @@ const VSL_THUMBNAIL_FALLBACK = "/videos/vsl-poster-2.webp";
 // Supabase estiver fora do ar os states ficavam em "" e TODO botao de compra
 // virava clique morto -- o site parava de vender sem dar nenhum sinal.
 // Sao os mesmos valores cadastrados no banco: so entram quando ele falha.
-const CHECKOUT_URL_FALLBACK = "https://app.kawaipay.com/checkout/10051"; // pack 50
 const CHECKOUT_URL_SUPREME_FALLBACK = "https://app.kawaipay.com/checkout/10258"; // pack 120
-const CHECKOUT_URL_UPSELL_FALLBACK = "https://app.kawaipay.com/checkout/10059?price=8b298a11-45a6-4697-bf9c-518fbb092c6b"; // promo R$27,90
-
-// Promo do modal de upsell: quem clica em "QUERO O PACK 50" recebe o pack
-// 120 por R$ 29,90 em vez de R$ 47,90, economia de R$ 18,00.
-// O link abaixo foi aberto e conferido: o checkout da KawaiPay cobra
-// R$ 29,90 por "120 Beats de Trap". A regra continua valendo -- so' ligue
-// esta promo com um link que REALMENTE cobra o valor anunciado, porque o
-// site nunca pode anunciar preco diferente do que o checkout cobra.
-// Vazio, o modal volta sozinho a oferecer o preco cheio.
-const CHECKOUT_URL_PROMO_120 = "https://app.kawaipay.com/checkout/10258?price=a5fa7c54-d05f-4401-af5c-541fb1f8069f";
-const PROMO_120_ATIVA = CHECKOUT_URL_PROMO_120.length > 0;
 
 
 export default function IndexPage() {
@@ -159,10 +138,7 @@ export default function IndexPage() {
   const [vslThumbnail, setVslThumbnail] = useState<string | null>(VSL_THUMBNAIL_FALLBACK);
   const [proofImages, setProofImages] = useState<string[]>(PROOF_IMAGES);
   const [beats, setBeats] = useState<BeatItem[]>(PREVIEW_BEATS);
-  const [checkoutUrl, setCheckoutUrl] = useState<string>(CHECKOUT_URL_FALLBACK);
   const [checkoutUrlSupreme, setCheckoutUrlSupreme] = useState<string>(CHECKOUT_URL_SUPREME_FALLBACK);
-  const [checkoutUrlUpsell, setCheckoutUrlUpsell] = useState<string>(CHECKOUT_URL_UPSELL_FALLBACK);
-  const [showUpsell, setShowUpsell] = useState(false);
   const [licenseZoomOpen, setLicenseZoomOpen] = useState(false);
   const [openBeatIndex, setOpenBeatIndex] = useState<number | null>(null);
   const [playlists, setPlaylists] = useState<{ id: string; name: string; url: string }[]>([]);
@@ -308,9 +284,7 @@ export default function IndexPage() {
         supabase.from("playlists" as any).select("id,name,url").order("position", { ascending: true }),
       ]);
       const map = Object.fromEntries((settings ?? []).map((r: any) => [r.key, r.value]));
-      setCheckoutUrl(map["checkout_url"] || CHECKOUT_URL_FALLBACK);
       setCheckoutUrlSupreme(map["checkout_url_supreme"] || CHECKOUT_URL_SUPREME_FALLBACK);
-      setCheckoutUrlUpsell(map["checkout_url_upsell"] || CHECKOUT_URL_UPSELL_FALLBACK);
       setVslThumbnail(map["vsl_thumbnail"] || VSL_THUMBNAIL_FALLBACK);
       // So substitui a reserva local se o banco realmente devolver imagens --
       // resposta vazia zerava a secao de avaliacoes em vez de manter os prints.
@@ -337,22 +311,6 @@ export default function IndexPage() {
       currency: "BRL",
       content_name: nomeDaOferta,
     });
-  };
-
-  const handleBasicCheckoutClick = () => {
-    setShowUpsell(true);
-  };
-
-  const handleGoSupreme = () => {
-    setShowUpsell(false);
-    // Aguarda o fechamento do dialog (Radix trava o scroll do body) antes de rolar.
-    // No mobile, scrollIntoView dispara antes do unlock e não funciona.
-    setTimeout(() => {
-      const el = document.getElementById("oferta-suprema");
-      if (!el) return;
-      const y = el.getBoundingClientRect().top + window.pageYOffset - 16;
-      window.scrollTo({ top: y, behavior: "smooth" });
-    }, 350);
   };
 
   useEffect(() => {
@@ -774,55 +732,10 @@ export default function IndexPage() {
       <section className="py-10 md:py-14 border-t border-border/50">
         <div className={CONTAINER}>
           {/* BLOCO 2 — Card de Compra (oferta única: 120 beats de trap).
-              Pack 50 removido -- só existe o pack completo agora. Fica em
-              primeiro no bloco pra impactar rápido, logo após o CTA do hero;
-              garantia e âncora de preço vêm depois, como reforço. */}
+              Só existe o pack completo agora. Fica em primeiro no bloco pra
+              impactar rápido, logo após o CTA do hero; garantia e âncora de
+              preço vêm depois, como reforço. */}
           <div id="pack-basico" className="flex flex-col gap-6 max-w-2xl mx-auto items-stretch scroll-mt-20">
-            {/* Pack de entrada -- card preto, deliberadamente discreto pra nao
-                competir com o dourado, que e' a oferta principal. */}
-            <div className="offer-card rounded-2xl border border-white/12 bg-[#0a0a0a] p-6 md:p-8 text-center">
-              <h3 className="text-xl md:text-2xl font-black tracking-tight text-white">
-                PACK 50 BEATS
-              </h3>
-              <p className="mt-1 text-xs md:text-sm text-muted-foreground">
-                Pra quem quer começar menor
-              </p>
-
-              <div className="mt-4 flex flex-col items-center gap-1">
-                <span className="text-4xl md:text-5xl font-black leading-none text-white">
-                  R$ 19,90
-                </span>
-              </div>
-
-              <div className="mt-6 space-y-3 text-left max-w-sm mx-auto">
-                {packFeatures.map((f, i) => (
-                  <div key={i} className="flex items-start gap-2.5 text-sm font-medium text-white/85 leading-snug">
-                    <span className="mt-0.5 flex h-4 w-4 flex-shrink-0 items-center justify-center rounded-full bg-white/12">
-                      <Check className="h-2.5 w-2.5 text-white" strokeWidth={3.5} />
-                    </span>
-                    <span>{f}</span>
-                  </div>
-                ))}
-                {/* Contraponto ao pack 120, que leva os 2 bonus */}
-                <div className="flex items-start gap-2.5 text-sm font-medium text-white/45 leading-snug">
-                  <span className="mt-0.5 flex h-4 w-4 flex-shrink-0 items-center justify-center rounded-full bg-white/8">
-                    <X className="h-2.5 w-2.5 text-white/60" strokeWidth={3.5} />
-                  </span>
-                  <span>0 bônus incluso</span>
-                </div>
-              </div>
-
-              <button
-                onClick={handleBasicCheckoutClick}
-                className="mt-6 w-full rounded-xl border border-white/20 bg-white/5 px-5 py-3 text-sm font-bold text-white transition hover:bg-white/10 active:scale-[0.99]"
-              >
-                QUERO O PACK 50
-              </button>
-              {/* Parcelamento do Pack 50 nao foi verificado, por isso so
-                  "Pix ou cartão", sem valor de parcela. */}
-              <p className="mt-3 text-xs text-muted-foreground">Pix ou cartão</p>
-            </div>
-
             {/* Oferta única — card dourado */}
             <div
               id="oferta-suprema"
@@ -913,7 +826,7 @@ export default function IndexPage() {
 
                 <div className="mt-8 flex flex-col items-center w-full">
                   <a
-                    href={checkoutUrlSupreme || checkoutUrl}
+                    href={checkoutUrlSupreme}
                     onClick={() => anunciarCliqueDeCompra(PRECO_120, OFERTA_120)}
                     className="supreme-cta inline-flex items-center justify-center no-underline"
                   >
@@ -1065,7 +978,7 @@ export default function IndexPage() {
           </h2>
           <div className="mt-6 flex flex-col items-center w-full">
             <a
-              href={checkoutUrlSupreme || checkoutUrl}
+              href={checkoutUrlSupreme}
               onClick={() => anunciarCliqueDeCompra(PRECO_120, OFERTA_120)}
               className="supreme-cta inline-flex items-center justify-center no-underline"
             >
@@ -1184,7 +1097,7 @@ export default function IndexPage() {
       {showStickyCta && (
         <div className="sticky-cta-bar">
           <a
-            href={checkoutUrlSupreme || checkoutUrl}
+            href={checkoutUrlSupreme}
             onClick={() => anunciarCliqueDeCompra(PRECO_120, OFERTA_120)}
             className="sticky-cta-btn inline-flex items-center justify-center no-underline"
           >
@@ -1231,107 +1144,6 @@ export default function IndexPage() {
             className="max-h-[90vh] max-w-[92vw] rounded-xl object-contain shadow-[0_0_80px_-10px_rgba(0,255,127,0.4)]"
             onClick={(e) => e.stopPropagation()}
           />
-        </div>
-      )}
-
-      {showUpsell && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          onClick={() => setShowUpsell(false)}
-          className="upsell-dialog-overlay fixed inset-0 z-[100] flex items-center justify-center p-4"
-          style={{ background: "rgba(0,0,0,0.85)" }}
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="upsell-dialog-card relative w-full max-w-[400px]"
-            style={{
-              background: "#0d0d0d",
-              borderRadius: "16px",
-              padding: "24px",
-              border: "1px solid rgba(0,255,65,0.4)",
-              boxShadow: "0 0 20px rgba(0,255,65,0.3)",
-            }}
-          >
-            <div className="flex justify-center mb-3">
-              <span
-                className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-black tracking-wide"
-                style={{ background: "#FF3C3C", color: "#fff" }}
-              >
-                🔥 ANTES DE FECHAR
-              </span>
-            </div>
-            <h3 className="text-center font-bold text-white" style={{ fontSize: "18px" }}>
-              Seja um artista completo
-            </h3>
-            <p
-              className="text-center mt-2 text-white"
-              style={{ fontSize: "13px", opacity: 0.7, lineHeight: 1.5 }}
-            >
-              Leve a pasta completa com 120 beats + os bônus, em vez de só 50.
-            </p>
-
-            <div className="mt-5 flex flex-col items-center gap-1">
-              {PROMO_120_ATIVA && (
-                <span style={{ color: "#555", fontSize: "14px", textDecoration: "line-through" }}>
-                  De R$ 47,90
-                </span>
-              )}
-              <span
-                style={{
-                  color: "#00FF41",
-                  fontWeight: 800,
-                  fontSize: "32px",
-                  lineHeight: 1,
-                  textShadow: "0 0 12px rgba(0,255,65,0.5)",
-                }}
-              >
-                {PROMO_120_ATIVA ? "R$ 29,90" : "R$ 47,90"}
-              </span>
-              <span
-                className="mt-2 inline-flex items-center px-2.5 py-1 rounded-full font-bold"
-                style={{
-                  background: "rgba(0,255,65,0.12)",
-                  color: "#00FF41",
-                  fontSize: "12px",
-                  border: "1px solid rgba(0,255,65,0.35)",
-                }}
-              >
-                {PROMO_120_ATIVA ? "💰 Você economiza R$18,00" : "🎁 +70 beats e os 2 bônus"}
-              </span>
-            </div>
-
-            <div className="mt-6 flex flex-col gap-3">
-              <a
-                href={PROMO_120_ATIVA ? CHECKOUT_URL_PROMO_120 : checkoutUrlSupreme || checkoutUrl}
-                onClick={() => {
-                  anunciarCliqueDeCompra(PROMO_120_ATIVA ? 29.9 : PRECO_120, OFERTA_120);
-                  setShowUpsell(false);
-                }}
-                className="w-full rounded-xl font-black transition hover:brightness-110 inline-flex items-center justify-center no-underline"
-                style={{
-                  background: "linear-gradient(135deg, #00C853, #00FF41)",
-                  color: "#03140a",
-                  padding: "14px 16px",
-                  fontSize: "14px",
-                  boxShadow: "0 0 18px rgba(0,255,65,0.45)",
-                }}
-              >
-                {PROMO_120_ATIVA ? "SIM! QUERO POR R$29,90" : "SIM! QUERO OS 120 BEATS + BÔNUS"}
-              </a>
-              <a
-                href={checkoutUrl}
-                onClick={() => {
-                  anunciarCliqueDeCompra(PRECO_50, OFERTA_50);
-                  setShowUpsell(false);
-                }}
-                className="w-full bg-transparent border border-white/30 rounded-lg py-2 hover:bg-white/10 hover:border-white/60 transition inline-flex items-center justify-center no-underline"
-                style={{ color: "#bbb", fontSize: "14px", fontWeight: 500 }}
-              >
-                Não, quero apenas o Pack 50
-              </a>
-            </div>
-          </div>
         </div>
       )}
 
