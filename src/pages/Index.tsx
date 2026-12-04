@@ -24,6 +24,52 @@ const BeatCarouselDialog = lazy(() => import("@/components/BeatCarouselDialog"))
 const PRECO_120 = 47.9;
 const OFERTA_120 = "Pack 120 Beats de Trap";
 
+// Fim da Black Friday estendida: domingo, 6 de dezembro de 2026, 23h59
+// (horario de Brasilia). O selo de urgencia no card some sozinho quando
+// o prazo acaba -- pra trocar a data, basta mudar esta linha.
+const BLACK_FRIDAY_END = new Date("2026-12-06T23:59:59-03:00");
+
+// Contagem regressiva ao vivo da Black Friday ("2d 20h 14m 33s").
+// Retorna null quando o prazo acaba, pra o selo sumir do card.
+function useBlackFridayCountdown(): string | null {
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    const id = window.setInterval(() => setNow(Date.now()), 1000);
+    return () => window.clearInterval(id);
+  }, []);
+  const diff = BLACK_FRIDAY_END.getTime() - now;
+  if (diff <= 0) return null;
+  const totalSeconds = Math.floor(diff / 1000);
+  const days = Math.floor(totalSeconds / 86400);
+  const hours = Math.floor((totalSeconds % 86400) / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return days > 0
+    ? `${days}d ${pad(hours)}h ${pad(minutes)}m ${pad(seconds)}s`
+    : `${pad(hours)}h ${pad(minutes)}m ${pad(seconds)}s`;
+}
+
+// Selo de urgencia da Black Friday no canto superior direito da box.
+// Componente proprio pra contagem nao forcar o re-render da pagina
+// inteira a cada segundo. Some sozinho quando o prazo acaba.
+function BlackFridayBadge() {
+  const countdown = useBlackFridayCountdown();
+  if (!countdown) return null;
+  return (
+    <div
+      className="black-friday-badge"
+      role="timer"
+      aria-label={`Faltam ${countdown} para acabar a Black Friday`}
+    >
+      <span className="h-2 w-2 shrink-0 rounded-full bg-white animate-pulse" aria-hidden="true" />
+      <span aria-hidden="true">🔥</span>
+      <span>Black Friday · termina em&nbsp;</span>
+      <span className="tabular-nums">{countdown}</span>
+    </div>
+  );
+}
+
 const features = [
   "120 beats de trap profissionais prontos para uso",
   "Type Leviano, Fab Godamn, Alee, Tchelo e mais",
@@ -753,15 +799,18 @@ export default function IndexPage() {
 
                 {/* Box do pack como protagonista do card: o visitante vê o
                     produto antes do preço, em vez de um card só de texto. */}
-                <img
-                  src="/img/pack-120-beats-box-v2.webp"
-                  alt="Caixa do Pack 120 Beats de Trap — colagem em preto e branco com os dizeres Pack 120 Beats"
-                  className="pack-offer-box mx-auto w-full max-w-[520px]"
-                  loading="lazy"
-                  decoding="async"
-                  width="1204"
-                  height="1440"
-                />
+                <div className="relative mx-auto w-full max-w-[520px]">
+                  <BlackFridayBadge />
+                  <img
+                    src="/img/pack-120-beats-box-v2.webp"
+                    alt="Caixa do Pack 120 Beats de Trap — colagem em preto e branco com os dizeres Pack 120 Beats"
+                    className="pack-offer-box w-full"
+                    loading="lazy"
+                    decoding="async"
+                    width="1204"
+                    height="1440"
+                  />
+                </div>
 
                 <h3 className="mt-6 text-3xl md:text-4xl font-black tracking-[0.08em]">
                   <span className="supreme-title">PACK 120 BEATS</span>
