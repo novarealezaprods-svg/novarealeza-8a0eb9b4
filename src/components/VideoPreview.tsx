@@ -27,23 +27,12 @@ function getEmbedUrl(url: string): { src: string; provider: "youtube" | "vimeo" 
   return null;
 }
 
-// prefers-reduced-motion: lido na montagem (SPA so cliente, window existe).
-// Com movimento reduzido, o video pequeno NAO tem autoplay nem loop: mostra
-// o poster com o botao "Assistir com som" e so toca quando o usuario pede.
-function usePrefersReducedMotion(): boolean {
-  const [reduced] = useState(
-    () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  );
-  return reduced;
-}
-
 export function VideoPreview({ url, poster }: { url: string; poster?: string }) {
   const embed = getEmbedUrl(url);
   const directUrl = embed ? url : normalizeDirectUrl(url);
-  const videoRef = useRef<HTMLVideoElement>(null); // video pequeno, ambiente, sempre mudo
+  const videoRef = useRef<HTMLVideoElement>(null); // video pequeno, parado no poster ate o usuario tocar
   const expandedVideoRef = useRef<HTMLVideoElement>(null); // video do player dourado, com som
   const iframeRef = useRef<HTMLIFrameElement>(null);
-  const reducedMotion = usePrefersReducedMotion();
 
   // Player dourado: usa um SEGUNDO <video>, so' montado em document.body (via
   // portal) enquanto "expanded" e' true. Por que dois elementos e nao um so
@@ -168,8 +157,8 @@ export function VideoPreview({ url, poster }: { url: string; poster?: string }) 
   // normalmente ja resolva isso sozinho. Importa porque logo abaixo no
   // proximo bloco tem as previas dos beats: se sobrar som daqui, atrapalha
   // quem ja saiu do video. E devolve o pequeno para onde o expandido
-  // parou, retomando o loop mudo (salvo movimento reduzido, que nao
-  // retoma sozinho).
+  // parou, PARADO no poster (sem autoplay): o pequeno so toca quando o
+  // usuario pede, abrindo o expandido de novo.
   const fechar = () => {
     const ev = expandedVideoRef.current;
     const t = ev ? ev.currentTime : resumeTimeRef.current;
@@ -182,7 +171,6 @@ export function VideoPreview({ url, poster }: { url: string; poster?: string }) 
       } catch {
         /* idem: seek aplicado quando der */
       }
-      if (!reducedMotion) v.play().catch(() => {});
     }
   };
 
@@ -222,15 +210,11 @@ export function VideoPreview({ url, poster }: { url: string; poster?: string }) 
           src={directUrl}
           poster={poster}
           // preload="metadata" em vez de "auto": nao baixa os ~6 MB do mp4
-          // inteiros no 4G para quem nunca assiste. O autoplay mudo em loop
-          // passa a buscar o conteudo em streaming (por faixas) quando a
-          // reproducao comeca — preload aqui e so uma dica inicial, nao um
-          // bloqueio: com autoPlay o navegador busca o que precisa para
-          // tocar, sem pre-carregar o arquivo todo.
+          // inteiros no 4G para quem nunca assiste. Sem autoPlay nem loop:
+          // o video pequeno fica parado no poster ate o usuario tocar e
+          // abrir o expandido — o poster e o que a pessoa ve primeiro.
           preload="metadata"
-          autoPlay={!reducedMotion}
           muted
-          loop={!reducedMotion}
           playsInline
           webkit-playsinline="true"
           x5-playsinline="true"
