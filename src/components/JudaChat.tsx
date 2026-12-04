@@ -1,7 +1,7 @@
 // Widget de chat "Judá" — assistente AUTOMÁTICO da Nova Realeza.
 // Só front-end: sem backend, sem fetch, sem API de IA e sem coletar dados.
 // Responde dúvidas sobre o Pack 120 Beats com respostas prontas; o que
-// estiver fora do roteiro cai no WhatsApp, com uma pessoa de verdade.
+// estiver fora do roteiro cai no WhatsApp, com o Produtor.
 // Não é o Judá ao vivo do Muse (assistente pessoal, 1 a 1) — o painel
 // deixa isso claro no rodapé: "Assistente automático da Nova Realeza".
 import { useEffect, useRef, useState } from "react";
@@ -79,7 +79,7 @@ const REPLIES = {
   styles:
     "O pack é de trap, com drill e variações — type Leviano, Fab Godamn, Alee, Tchelo e mais. São 120 beats profissionais, mixados e masterizados.",
   human:
-    "Claro! Para falar com uma pessoa da Nova Realeza, chama no WhatsApp — é o mesmo número que recebe o pack depois da compra.",
+    "Claro! Para falar com o Produtor, chama no WhatsApp — é o mesmo número que recebe o pack depois da compra.",
   greeting:
     "Fala! 🦁 Tudo certo? Posso te ajudar com o Pack 120 Beats: preço, o que vem dentro, como recebe, garantia... É só perguntar ou tocar num atalho.",
   about:
@@ -116,7 +116,7 @@ function answerFor(raw: string): Msg {
     return { from: "juda", text: REPLIES.usage };
   if (/\b(trap|drill|estilo|genero|gênero|type|leviano|fab godamn|alee|tchelo|estilos)\b/.test(q))
     return { from: "juda", text: REPLIES.styles };
-  if (/\b(humano|atendente|pessoa|whatsapp|whats|falar com|suporte|ajuda humana|duvida|dúvida)\b/.test(q))
+  if (/\b(humano|atendente|pessoa|produtor|whatsapp|whats|falar com|suporte|ajuda humana|duvida|dúvida)\b/.test(q))
     return { from: "juda", text: REPLIES.human, whatsapp: true };
   if (/\b(black friday|promocao|promoção|desconto|oferta)\b/.test(q))
     return { from: "juda", text: REPLIES.promo };
@@ -127,7 +127,7 @@ function answerFor(raw: string): Msg {
 
   return {
     from: "juda",
-    text: "Essa eu não sei responder por aqui — sou um assistente automático e só respondo sobre o Pack 120 Beats. Chama a Nova Realeza no WhatsApp que uma pessoa te responde.",
+    text: "Essa eu não sei responder por aqui — sou um assistente automático e só respondo sobre o Pack 120 Beats. Chama a Nova Realeza no WhatsApp que o Produtor te responde.",
     whatsapp: true,
   };
 }
@@ -275,10 +275,10 @@ export default function JudaChat({
             rel="noopener noreferrer"
             className="juda-human-link no-underline"
           >
-            Falar com um humano no WhatsApp
+            Falar com o Produtor no WhatsApp
           </a>
           <p className="juda-disclaimer">
-            Assistente automático da Nova Realeza — para falar com uma pessoa, chama no WhatsApp.
+            Assistente automático da Nova Realeza — para falar com o Produtor, chama no WhatsApp.
           </p>
         </div>
       )}
