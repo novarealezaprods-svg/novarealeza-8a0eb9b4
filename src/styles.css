@@ -1144,7 +1144,10 @@ html, body {
 /* Selo de urgencia da Black Friday: pilula vermelha compacta no canto
    superior direito da box, com a lateral alinhada a lateral da box e
    assentada sobre a borda superior, como um selo na caixa. Sempre numa
-   linha so', sem emoji e sem pontinho no rotulo pra caber no celular. */
+   linha so', sem emoji e sem pontinho no rotulo pra caber no celular.
+   Inclinado 3 graus no sentido horario, com o giro ancorado na direita,
+   pra acompanhar a inclinacao da tampa da box (medida na arte: a borda
+   da tampa desce para a direita em ~3 graus). */
 .black-friday-badge {
   position: absolute;
   top: -14px;
@@ -1167,6 +1170,8 @@ html, body {
   box-shadow:
     0 8px 24px rgba(255, 45, 45, 0.45),
     inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transform: rotate(3deg);
+  transform-origin: right center;
 }
 /* Em telas muito estreitas, esconde o "termina em" pra contagem nunca
    ficar cortada na borda. */
