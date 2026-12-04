@@ -3,6 +3,7 @@ import { Card } from "@/components/ui/card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Check, Music2, Download, ShieldCheck, Star, Play, ChevronDown, Mail, Phone, Building2, User, Skull, Trophy, Zap, MessageCircle, FileCheck, ListMusic, ExternalLink, Instagram } from "lucide-react";
 import { BeatPlayer, type BeatItem, pauseCurrent } from "@/components/BeatPlayer";
+import JudaChat from "@/components/JudaChat";
 import { normalizeDirectUrl } from "@/lib/normalize-url";
 import { VideoPreview } from "@/components/VideoPreview";
 import prova1 from "@/assets/proof-images/prova-1.webp";
@@ -188,12 +189,14 @@ export default function IndexPage() {
   const [openBeatIndex, setOpenBeatIndex] = useState<number | null>(null);
   const [playlists, setPlaylists] = useState<{ id: string; name: string; url: string }[]>([]);
   const [showStickyCta, setShowStickyCta] = useState(false);
-  const [showWhats, setShowWhats] = useState(false);
+  const [showJudaFab, setShowJudaFab] = useState(false);
 
-  // Botao flutuante do WhatsApp: so' aparece depois que a pessoa rola um
-  // pouco, pra nao competir com o CTA principal logo na abertura.
+  // Botao flutuante do Judá (chat): só aparece depois que a pessoa rola
+  // um pouco, pra não competir com o CTA principal logo na abertura.
+  // Antes era o botão do WhatsApp; o WhatsApp continua no rodapé, na
+  // seção "Como você vai receber" e como saída dentro do chat.
   useEffect(() => {
-    const update = () => setShowWhats(window.scrollY > 600);
+    const update = () => setShowJudaFab(window.scrollY > 600);
     update();
     window.addEventListener("scroll", update, { passive: true });
     return () => window.removeEventListener("scroll", update);
@@ -1158,18 +1161,12 @@ export default function IndexPage() {
       )}
 
 
-      {showWhats && (
-        <a
-          href="https://wa.me/5511989366001"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Chamar no WhatsApp"
-          className={`whats-fab no-underline${showStickyCta ? " acima-da-barra" : ""}`}
-        >
-          <svg viewBox="0 0 24 24" className="h-7 w-7" fill="currentColor" aria-hidden="true">
-            <path fillRule="evenodd" clipRule="evenodd" d="M17.498 14.382c-.301-.15-1.767-.867-2.04-.966-.273-.1-.472-.15-.671.15-.198.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.671-1.612-.919-2.207-.242-.579-.487-.5-.671-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.71.306 1.263.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12.001 2C6.478 2 2 6.477 2 12c0 1.98.579 3.885 1.671 5.53L2 22l4.47-1.671A9.947 9.947 0 0012.001 22C17.523 22 22 17.523 22 12S17.523 2 12.001 2z" />
-          </svg>
-        </a>
+      {showJudaFab && (
+        <JudaChat
+          checkoutUrl={checkoutUrlSupreme}
+          onBuyClick={() => anunciarCliqueDeCompra(PRECO_120, OFERTA_120)}
+          aboveBar={showStickyCta}
+        />
       )}
 
       {licenseZoomOpen && (
