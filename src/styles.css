@@ -1141,20 +1141,20 @@ html, body {
     drop-shadow(0 0 55px rgba(255, 196, 0, 0.16));
 }
 
-/* Selo de urgencia da Black Friday no canto superior direito da box:
-   pílula vermelha com a contagem regressiva ao vivo, sempre numa linha
-   so'. Sem emoji e sem pontinho no rotulo pra caber no celular: a versao
-   em duas linhas ficou ruim, e numa linha so' com os enfeites a contagem
-   ficava cortada na borda da tela. */
+/* Selo de urgencia da Black Friday no topo da box: faixa vermelha com a
+   contagem regressiva ao vivo, sempre numa linha so', com a mesma largura
+   da box (bordas alinhadas com as laterais dela) e o texto centralizado.
+   Sem emoji e sem pontinho no rotulo pra caber no celular. */
 .black-friday-badge {
   position: absolute;
   top: -14px;
-  right: 8px;
+  left: 0;
+  right: 0;
   z-index: 5;
-  display: inline-flex;
+  display: flex;
+  justify-content: center;
   align-items: center;
   gap: 6px;
-  max-width: calc(100% - 16px);
   padding: 7px 12px;
   border-radius: 999px;
   background: linear-gradient(135deg, #ff3b30 0%, #b91c1c 100%);
@@ -1168,7 +1168,6 @@ html, body {
   box-shadow:
     0 8px 24px rgba(255, 45, 45, 0.45),
     inset 0 1px 0 rgba(255, 255, 255, 0.35);
-  transform: rotate(2deg);
 }
 /* Em telas muito estreitas, esconde o "termina em" pra contagem nunca
    ficar cortada na borda. */
