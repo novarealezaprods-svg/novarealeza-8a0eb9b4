@@ -62,10 +62,12 @@ function BlackFridayBadge() {
       role="timer"
       aria-label={`Faltam ${countdown} para acabar a Black Friday`}
     >
-      <span className="h-2 w-2 shrink-0 rounded-full bg-white animate-pulse" aria-hidden="true" />
-      <span aria-hidden="true">🔥</span>
-      <span>Black Friday · termina em&nbsp;</span>
-      <span className="tabular-nums">{countdown}</span>
+      <span className="bf-label">
+        <span className="h-2 w-2 shrink-0 rounded-full bg-white animate-pulse" aria-hidden="true" />
+        <span aria-hidden="true">🔥</span>
+        <span>Black Friday · termina em</span>
+      </span>
+      <span className="bf-time tabular-nums">{countdown}</span>
     </div>
   );
 }
@@ -190,6 +192,7 @@ export default function IndexPage() {
   const [playlists, setPlaylists] = useState<{ id: string; name: string; url: string }[]>([]);
   const [showStickyCta, setShowStickyCta] = useState(false);
   const [showWhats, setShowWhats] = useState(false);
+  const [offerInView, setOfferInView] = useState(false);
 
   // Botao flutuante do WhatsApp: so' aparece depois que a pessoa rola um
   // pouco, pra nao competir com o CTA principal logo na abertura.
@@ -198,6 +201,19 @@ export default function IndexPage() {
     update();
     window.addEventListener("scroll", update, { passive: true });
     return () => window.removeEventListener("scroll", update);
+  }, []);
+
+  // Esconde o botao do WhatsApp enquanto o card da oferta esta na tela,
+  // pra ele nao cobrir o titulo nem o preco no celular.
+  useEffect(() => {
+    const el = document.getElementById("oferta-suprema");
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => setOfferInView(entry.isIntersecting),
+      { threshold: 0.1 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
   }, []);
 
   const CONTAINER = "mx-auto w-full max-w-[1400px] px-6 md:px-10";
@@ -1147,7 +1163,7 @@ export default function IndexPage() {
       )}
 
 
-      {showWhats && (
+      {showWhats && !offerInView && (
         <a
           href="https://wa.me/5511989366001"
           target="_blank"
