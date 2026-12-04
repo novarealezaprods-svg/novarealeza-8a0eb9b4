@@ -448,6 +448,24 @@ export default function IndexPage() {
               <span className="hero-cta-shine" aria-hidden="true" />
               <span className="hero-cta-text">QUERO MEUS BEATS</span>
             </button>
+
+            {/* Preco visivel ja no hero, igual ao do card de compra: o
+                visitante nao precisa rolar ate os precos pra saber quanto
+                custa. Formas de pagamento conferidas no checkout 10258:
+                so Pix e cartao de credito, em ate 6x sem juros -- sem
+                boleto e sem debito. */}
+            <div className="mt-4 flex flex-col items-center gap-1 text-center">
+              <p className="text-base md:text-lg font-bold text-white">
+                <span className="font-medium text-[#A3A3A3] line-through">De R$ 127</span>{" "}
+                por <span className="text-primary">R$ 47,90</span>
+              </p>
+              <p className="text-[13px] md:text-sm font-medium" style={{ color: "#E5E5E5" }}>
+                R$ 0,40 por beat · ou 6x de R$ 7,98 sem juros no cartão
+              </p>
+              <p className="text-[12px] md:text-[13px] font-medium" style={{ color: "#A3A3A3" }}>
+                Pix com aprovação imediata · Cartão em até 6x sem juros · Pagamento 100% seguro
+              </p>
+            </div>
           </div>
 
           {/* LEGENDA DO GRID -- fora do H1, imediatamente acima do grid */}
@@ -800,6 +818,9 @@ export default function IndexPage() {
               >
                 QUERO O PACK 50
               </button>
+              {/* Parcelamento do Pack 50 nao foi verificado, por isso so
+                  "Pix ou cartão", sem valor de parcela. */}
+              <p className="mt-3 text-xs text-muted-foreground">Pix ou cartão</p>
             </div>
 
             {/* Oferta única — card dourado */}
@@ -904,6 +925,12 @@ export default function IndexPage() {
                 <p className="mt-4 text-xs text-[#d9c98e] flex items-center justify-center gap-1">
                   <ShieldCheck className="h-3 w-3" />
                   <span>Garantia incondicional de 7 dias · Pagamento 100% seguro</span>
+                </p>
+                {/* Formas de pagamento conferidas no checkout 10258: so Pix
+                    e cartao de credito, em ate 6x sem juros -- sem boleto e
+                    sem debito. */}
+                <p className="mt-2 text-xs text-[#d9c98e]/80">
+                  Pix com aprovação imediata · Cartão em até 6x sem juros
                 </p>
               </div>
               </div>
@@ -1051,6 +1078,9 @@ export default function IndexPage() {
             <ShieldCheck className="h-3.5 w-3.5 text-primary" />
             Garantia incondicional de 7 dias · Pagamento 100% seguro
           </p>
+            <p className="mt-2 text-xs text-muted-foreground">
+              Pix com aprovação imediata · Cartão em até 6x sem juros
+            </p>
         </div>
       </section>
 
