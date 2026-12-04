@@ -1140,6 +1140,35 @@ html, body {
     drop-shadow(0 28px 50px rgba(0, 0, 0, 0.85))
     drop-shadow(0 0 55px rgba(255, 196, 0, 0.16));
 }
+
+/* Selo de urgencia da Black Friday no canto superior direito da box:
+   pílula vermelha com a contagem regressiva ao vivo. */
+.black-friday-badge {
+  position: absolute;
+  top: -14px;
+  right: 8px;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: calc(100% - 16px);
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ff3b30 0%, #b91c1c 100%);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow:
+    0 8px 24px rgba(255, 45, 45, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transform: rotate(2deg);
+}
+@media (min-width: 768px) {
+  .black-friday-badge { font-size: 12px; }
+}
 /* Beneficios no tamanho do mockup: checks dourados grandes. */
 .pack-offer .supreme-feature {
   font-size: 18px;
