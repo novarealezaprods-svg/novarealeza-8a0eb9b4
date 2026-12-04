@@ -2158,8 +2158,7 @@ html, body {
    vars --rx/--ry (numeros, em graus) escritas por useHeroTilt em
    Index.tsx com rAF -- nenhum re-render por frame, sem Three.js e sem
    dependencia nova. Brilho atras (translateZ -80px), poeira em planos
-   diferentes, VSL em translateZ(0) e chips de vidro na frente
-   (translateZ 50-60px). So transform/opacity: nao pesa o mobile. */
+   diferentes e VSL em translateZ(0). So transform/opacity: nao pesa o mobile. */
 .hero-stage {
   position: relative;
   perspective: 1200px;
@@ -2243,46 +2242,8 @@ html, body {
   filter: blur(7px);
   transform: translate(calc(var(--ry, 0) * -2.5px), calc(var(--rx, 0) * 1.5px));
 }
-/* Chips de vidro flutuantes com informacao real do pack. O parallax e a
-   flutuacao vivem no mesmo keyframe (translate3d com --z + translateY),
-   porque animacao e transform inline nao se somam no mesmo elemento. */
-@keyframes hero-chip-bob {
-  0%, 100% { transform: translate3d(calc(var(--ry, 0) * 1.4px), calc(var(--rx, 0) * -1.4px), var(--z, 55px)) translateY(0); }
-  50%      { transform: translate3d(calc(var(--ry, 0) * 1.4px), calc(var(--rx, 0) * -1.4px), var(--z, 55px)) translateY(-6px); }
-}
-.hero-chip {
-  position: absolute;
-  z-index: 3;
-  pointer-events: none;
-  white-space: nowrap;
-  padding: 6px 10px;
-  border-radius: 999px;
-  background: rgba(18, 18, 18, 0.55);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(230, 184, 0, 0.35);
-  color: #ffd86b;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-  animation: hero-chip-bob 4.5s ease-in-out infinite;
-}
-.hero-chip-a { --z: 60px; top: -12px; left: -4px; }
-.hero-chip-b { --z: 50px; bottom: -12px; right: -4px; animation-delay: -2.2s; }
-@media (min-width: 768px) {
-  .hero-chip { font-size: 11px; padding: 7px 12px; }
-  .hero-chip-a { top: -14px; left: -10px; }
-  .hero-chip-b { bottom: -14px; right: -10px; }
-}
-/* Tela muito estreita: o chip de baixo some pra nao cobrir o video nem
-   estourar a lateral; o de cima encolhe. */
-@media (max-width: 379px) {
-  .hero-chip-b { display: none; }
-  .hero-chip-a { font-size: 9px; padding: 5px 8px; top: -10px; left: 0; }
-}
 @media (prefers-reduced-motion: reduce) {
-  .hero-float, .hero-chip, .hero-speck i { animation: none; }
+  .hero-float, .hero-speck i { animation: none; }
   .hero-tilt { transform: none; }
 }
 

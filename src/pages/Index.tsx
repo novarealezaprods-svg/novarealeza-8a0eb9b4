@@ -96,7 +96,7 @@ function HeroBlackFridayChip() {
 // direto no elemento (rAF com lerp) -- nenhum re-render por frame. Respeita
 // prefers-reduced-motion e pausa fora da tela. As vars --rx/--ry (numeros,
 // em graus) alimentam o CSS em styles.css (.hero-tilt, .hero-glow,
-// .hero-chip, .hero-shadow, .hero-speck).
+// .hero-shadow, .hero-speck).
 function useHeroTilt(stageRef: React.RefObject<HTMLDivElement | null>) {
   useEffect(() => {
     const stage = stageRef.current;
@@ -575,8 +575,8 @@ export default function IndexPage() {
               empurrar o CTA e o preco pra baixo da dobra. Autoplay mudo,
               toque ativa o som -- ver VideoPreview.tsx. Video fonte e'
               1280x720 (16:9). Palco 3D leve (.hero-stage em styles.css):
-              perspective em volta da VSL, brilho dourado atras, poeira
-              flutuante e 2 chips de vidro com informacao real do pack. */}
+              perspective em volta da VSL, brilho dourado atras e poeira
+              flutuante. */}
           <div
             ref={heroStageRef}
             className="hero-stage hero-fade-block w-full max-w-[640px] mx-auto"
@@ -608,11 +608,6 @@ export default function IndexPage() {
             </div>
             {/* Sombra sob a VSL: desloca no sentido oposto ao tilt */}
             <div className="hero-shadow" aria-hidden="true" />
-            {/* Chips de vidro flutuantes com informacao real do pack, num
-                plano na frente da VSL (translateZ 50-60px). Sem
-                pointer-events pra nao bloquear o toque no video. */}
-            <span className="hero-chip hero-chip-a">120 BEATS • WAV</span>
-            <span className="hero-chip hero-chip-b">100% ROYALTY FREE</span>
           </div>
 
           {/* CTA que desce pro card de compra, ja que o card agora vive bem
