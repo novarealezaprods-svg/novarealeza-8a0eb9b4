@@ -2191,3 +2191,90 @@ html, body {
   .hero-float, .hero-chip, .hero-speck i { animation: none; }
   .hero-tilt { transform: none; }
 }
+
+/* ===== HERO APROVADA (mockup: timer + headline visivel + preco maior) =====
+   Ordem: chip Black Friday -> headline -> subtitulo -> VSL 3D -> CTA ->
+   preco -> selos. Nada aqui toca o selo .black-friday-badge do card
+   (pilula inclinada 3deg) nem o palco .hero-stage. */
+.hero-bf-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ff3b30 0%, #b91c1c 100%);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow:
+    0 8px 24px rgba(255, 45, 45, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+@media (min-width: 768px) {
+  .hero-bf-chip { padding: 8px 14px; font-size: 12px; }
+}
+/* Em telas muito estreitas, a contagem nao pode estourar a lateral: o
+   "termina em" some e fica "BLACK FRIDAY 2D 06H 47M 44S". */
+@media (max-width: 359px) {
+  .hero-bf-chip { font-size: 9px; padding: 6px 10px; gap: 4px; }
+}
+.hero-headline {
+  display: block;
+  max-width: 20ch;
+  margin-top: 20px;
+  font-size: 30px;
+  line-height: 1.1;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  color: #fff;
+  text-align: center;
+  text-wrap: balance;
+}
+.hero-headline-youtube { color: #ff3b30; }
+@media (min-width: 768px) {
+  .hero-headline { font-size: 44px; max-width: 24ch; }
+}
+.hero-price-large {
+  font-size: 28px;
+  font-weight: 900;
+  line-height: 1;
+}
+@media (min-width: 768px) {
+  .hero-price-large { font-size: 34px; }
+}
+.hero-price-chip {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(255, 196, 0, 0.12);
+  border: 1px solid rgba(255, 196, 0, 0.35);
+  color: #ffd86b;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.hero-trust-seals {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+.hero-trust-seal {
+  padding: 6px 9px;
+  border-radius: 999px;
+  border: 1px solid #333333;
+  color: #c9c9c9;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.hero-proof-line {
+  margin: 2px 0 0;
+  font-size: 12px;
+  font-weight: 500;
+  color: #888888;
+}

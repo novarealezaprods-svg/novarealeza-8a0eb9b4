@@ -70,6 +70,26 @@ function BlackFridayBadge() {
   );
 }
 
+// Chip de timer da Black Friday no topo da hero (mockup aprovado): mesma
+// contagem ao vivo do selo do card, mas numa pilula vermelha SEM a rotacao
+// de 3deg -- essa inclinacao e so do selo da box, nao mexer nele. Some
+// sozinho quando o prazo acaba (mesma constante BLACK_FRIDAY_END).
+function HeroBlackFridayChip() {
+  const countdown = useBlackFridayCountdown();
+  if (!countdown) return null;
+  return (
+    <div
+      className="hero-fade hero-bf-chip"
+      role="timer"
+      aria-label={`Faltam ${countdown} para acabar a Black Friday`}
+      style={{ animationDelay: "0ms" }}
+    >
+      <span>Black Friday termina em</span>
+      <span className="bf-time tabular-nums">{countdown}</span>
+    </div>
+  );
+}
+
 // Palco 3D leve do hero (sem Three.js, sem dependencia nova): a VSL inclina
 // ate ~7deg seguindo o ponteiro no desktop e a rolagem no celular, com
 // flutuacao automatica quando nao ha interacao. Tudo via CSS vars escritas
@@ -506,11 +526,11 @@ export default function IndexPage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <main>
-      <section className="hero-section relative overflow-hidden pt-16 pb-6 md:pt-8 md:pb-8" style={{ backgroundImage: "var(--gradient-hero)" }}>
+      <section className="hero-section relative overflow-hidden pt-8 pb-6 md:pt-8 md:pb-8" style={{ backgroundImage: "var(--gradient-hero)" }}>
         {/* Logo dentro da própria seção do hero: como header separado com
             fundo preto, o gradiente esverdeado do topo do hero criava uma
             emenda de cor visível na divisa entre os dois. */}
-        <header className="top-bar w-full flex items-center justify-center pt-6 pb-10 md:pt-8 md:pb-12">
+        <header className="top-bar w-full flex items-center justify-center pt-6 pb-6 md:pt-8 md:pb-8">
           <img
             src={logoNovaRealeza}
             alt="Nova Realeza"
@@ -523,25 +543,44 @@ export default function IndexPage() {
           />
         </header>
         <div className={`${CONTAINER} text-center flex flex-col items-center`}>
-          {/* H1 mantido no DOM pra SEO e pro rastreamento continuar lendo o
-              nome do produto, mas fora da vista: a VSL assume o papel visual
-              que o texto do headline tinha. */}
-          <h1 className="sr-only">
-            <span className="sr-only">{OFERTA_120}</span>{" "}
-            Seu som travou no lançamento porque o beat é do <span className="text-accent">YouTube</span> 💀
+          {/* Chip de timer da Black Friday no topo da hero (mockup
+              aprovado): contagem ao vivo, some quando o prazo acaba. */}
+          <HeroBlackFridayChip />
+
+          {/* Headline VISIVEL (mockup aprovado): antes o H1 era sr-only e a
+              promessa nao aparecia pra ninguem -- so a VSL. O nome da oferta
+              continua num span sr-only dentro do H1 pra nao perder SEO. */}
+          <h1
+            className="hero-fade hero-headline mx-auto"
+            style={{ animationDelay: "80ms" }}
+          >
+            <span className="sr-only">{OFERTA_120} — </span>
+            Seu som travou no lançamento porque o beat é do{" "}
+            <span className="hero-headline-youtube">YouTube</span>
           </h1>
 
-          {/* VSL no lugar do headline: e' o primeiro gancho visual agora,
-              onde o texto estava. Autoplay mudo, toque ativa o som -- ver
-              VideoPreview.tsx. Video fonte e' 1280x720 (16:9).
-              Palco 3D leve (.hero-stage em styles.css): perspective em volta
-              da VSL, brilho dourado atras, poeira flutuante e 2 chips de
-              vidro com informacao real do pack -- sem mudar preco, CTA ou
-              textos de venda. */}
+          {/* SUBTITULO (mockup aprovado): "Tenha um pack de 120..." -- "pack"
+              vende um produto completo, nao uma lista solta de arquivos. */}
+          <p
+            className="hero-fade mx-auto max-w-[32ch] text-[20px] md:text-[26px]"
+            style={{ fontWeight: 500, color: "#E5E5E5", lineHeight: 1.35, marginTop: 14, animationDelay: "200ms" }}
+          >
+            Tenha um pack de{" "}
+            <span style={{ color: "#ffc022", fontWeight: 800 }}>120 beats de trap em WAV</span>
+            , liberados pra lançar em todas as plataformas.
+          </p>
+
+          {/* VSL DEPOIS do subtitulo (mockup aprovado): a headline e o
+              subtitulo vendem em 2 segundos; a VSL prova o produto sem
+              empurrar o CTA e o preco pra baixo da dobra. Autoplay mudo,
+              toque ativa o som -- ver VideoPreview.tsx. Video fonte e'
+              1280x720 (16:9). Palco 3D leve (.hero-stage em styles.css):
+              perspective em volta da VSL, brilho dourado atras, poeira
+              flutuante e 2 chips de vidro com informacao real do pack. */}
           <div
             ref={heroStageRef}
             className="hero-stage hero-fade-block w-full max-w-[640px] mx-auto"
-            style={{ animationDelay: "80ms" }}
+            style={{ animationDelay: "280ms", marginTop: 16 }}
           >
             {/* Brilho dourado de fundo, um plano atras da VSL (translateZ -80px) */}
             <div className="hero-glow" aria-hidden="true" />
@@ -576,43 +615,41 @@ export default function IndexPage() {
             <span className="hero-chip hero-chip-b">100% ROYALTY FREE</span>
           </div>
 
-          {/* SUBTITULO */}
-          <p
-            className="hero-fade mx-auto max-w-[34ch] text-[20px] md:text-[26px]"
-            style={{ fontWeight: 500, color: "#E5E5E5", lineHeight: 1.35, marginTop: 20, animationDelay: "200ms" }}
-          >
-            Tenha 120 beats de trap em WAV, liberados pra lançar em todas plataformas.
-          </p>
-
           {/* CTA que desce pro card de compra, ja que o card agora vive bem
-              mais pra baixo (depois das avaliacoes). */}
-          <div className="hero-fade hero-cta-block flex flex-col items-center w-full" style={{ marginTop: 24, animationDelay: "460ms" }}>
-            <p className="mb-3 text-[13px] md:text-sm font-medium" style={{ color: "#A3A3A3" }}>
-              Grave agora sem depender de ninguém
-            </p>
+              mais pra baixo (depois das avaliacoes). Texto com o numero
+              (mockup aprovado). A linha "Grave agora sem depender de
+              ninguem" foi removida -- frase fraca no lugar mais nobre. */}
+          <div className="hero-fade hero-cta-block flex flex-col items-center w-full" style={{ marginTop: 20, animationDelay: "420ms" }}>
             <button
               onClick={() => document.getElementById("pack-basico")?.scrollIntoView({ behavior: "smooth", block: "start" })}
               className="hero-cta inline-flex items-center justify-center whitespace-nowrap"
             >
               <span className="hero-cta-shine" aria-hidden="true" />
-              <span className="hero-cta-text">QUERO MEUS BEATS</span>
+              <span className="hero-cta-text">QUERO MEUS 120 BEATS</span>
             </button>
 
-            {/* Preco visivel ja no hero, igual ao do card de compra: o
-                visitante nao precisa rolar ate os precos pra saber quanto
-                custa. Formas de pagamento conferidas no checkout 10258:
-                so Pix e cartao de credito, em ate 6x sem juros -- sem
+            {/* Preco maior ja no hero (mockup aprovado), igual ao do card de
+                compra: o visitante nao precisa rolar ate os precos pra saber
+                quanto custa. Formas de pagamento conferidas no checkout
+                10258: so Pix e cartao de credito, em ate 6x sem juros -- sem
                 boleto e sem debito. */}
-            <div className="mt-4 flex flex-col items-center gap-1 text-center">
-              <p className="text-base md:text-lg font-bold text-white">
-                <span className="font-medium text-[#A3A3A3] line-through">De R$ 127</span>{" "}
-                por <span className="text-primary">R$ 47,90</span>
+            <div className="mt-4 flex flex-col items-center gap-2 text-center">
+              <p className="font-bold text-white">
+                <span className="font-medium text-[#A3A3A3] line-through text-base md:text-lg">De R$ 127</span>{" "}
+                por <span className="hero-price-large text-primary">R$ 47,90</span>
               </p>
-              <p className="text-[13px] md:text-sm font-medium" style={{ color: "#E5E5E5" }}>
-                R$ 0,40 por beat · ou 6x de R$ 7,98 sem juros no cartão
+              <p className="hero-price-chip">
+                R$ 0,40 por beat • 6x de R$ 7,98 sem juros
               </p>
-              <p className="text-[12px] md:text-[13px] font-medium" style={{ color: "#A3A3A3" }}>
-                Pix com aprovação imediata · Cartão em até 6x sem juros · Pagamento 100% seguro
+              {/* Selos de confianca no lugar da linha cinza de pagamento,
+                  que ninguem lia: 3 pilulas curtas com icone. */}
+              <div className="hero-trust-seals" aria-label="Pix imediato, 7 dias de garantia, 100 por cento royalty free">
+                <span className="hero-trust-seal">⚡ Pix imediato</span>
+                <span className="hero-trust-seal">✓ 7 dias de garantia</span>
+                <span className="hero-trust-seal">✓ 100% royalty free</span>
+              </div>
+              <p className="hero-proof-line">
+                +120 artistas já lançando com o pack
               </p>
             </div>
           </div>
