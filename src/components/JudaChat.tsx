@@ -11,10 +11,12 @@ const WHATSAPP_URL = "https://wa.me/5511989366001";
 const WHATSAPP_LABEL = "(11) 98936-6001";
 const AVATAR_SRC = "/img/juda-avatar.webp";
 
-// Avatar do leão com fundo #181819. Se a imagem ainda não estiver no
-// ar (o arquivo é binário e sobe separado do push de texto), cai para
-// um monograma "J" dourado em vez de imagem quebrada.
+// Avatar do leão com fundo #181819. Se a imagem falhar uma vez (ex.:
+// página aberta antes do arquivo subir, ou 404 em cache), tenta de novo
+// com um endereço diferente para furar o cache e só então cai para o
+// monograma "J" dourado, em vez de imagem quebrada.
 function AvatarImg({ size, className }: { size: number; className?: string }) {
+  const [src, setSrc] = useState(AVATAR_SRC);
   const [failed, setFailed] = useState(false);
   if (failed) {
     return (
@@ -25,12 +27,15 @@ function AvatarImg({ size, className }: { size: number; className?: string }) {
   }
   return (
     <img
-      src={AVATAR_SRC}
+      src={src}
       alt=""
       width={size}
       height={size}
       className={className}
-      onError={() => setFailed(true)}
+      onError={() => {
+        if (src === AVATAR_SRC) setSrc(`${AVATAR_SRC}?v=2`);
+        else setFailed(true);
+      }}
     />
   );
 }
