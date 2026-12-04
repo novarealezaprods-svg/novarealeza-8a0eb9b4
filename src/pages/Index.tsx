@@ -62,11 +62,8 @@ function BlackFridayBadge() {
       role="timer"
       aria-label={`Faltam ${countdown} para acabar a Black Friday`}
     >
-      <span className="bf-label">
-        <span className="h-2 w-2 shrink-0 rounded-full bg-white animate-pulse" aria-hidden="true" />
-        <span aria-hidden="true">🔥</span>
-        <span>Black Friday · termina em</span>
-      </span>
+      <span>Black Friday</span>
+      <span className="bf-termina">termina em</span>
       <span className="bf-time tabular-nums">{countdown}</span>
     </div>
   );

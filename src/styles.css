@@ -1142,18 +1142,18 @@ html, body {
 }
 
 /* Selo de urgencia da Black Friday no canto superior direito da box:
-   pílula vermelha com a contagem regressiva ao vivo. No celular ele
-   empilha em duas linhas (rotulo + contagem), porque numa linha so' ele
-   era mais largo que a box e a contagem ficava cortada na borda da tela. */
+   pílula vermelha com a contagem regressiva ao vivo, sempre numa linha
+   so'. Sem emoji e sem pontinho no rotulo pra caber no celular: a versao
+   em duas linhas ficou ruim, e numa linha so' com os enfeites a contagem
+   ficava cortada na borda da tela. */
 .black-friday-badge {
   position: absolute;
   top: -14px;
   right: 8px;
   z-index: 5;
   display: inline-flex;
-  flex-direction: column;
   align-items: center;
-  gap: 1px;
+  gap: 6px;
   max-width: calc(100% - 16px);
   padding: 7px 12px;
   border-radius: 999px;
@@ -1161,9 +1161,7 @@ html, body {
   color: #fff;
   font-size: 10px;
   font-weight: 900;
-  letter-spacing: 0.05em;
-  line-height: 1.4;
-  text-align: center;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   white-space: nowrap;
   overflow: hidden;
@@ -1172,17 +1170,16 @@ html, body {
     inset 0 1px 0 rgba(255, 255, 255, 0.35);
   transform: rotate(2deg);
 }
-.black-friday-badge .bf-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+/* Em telas muito estreitas, esconde o "termina em" pra contagem nunca
+   ficar cortada na borda. */
+@media (max-width: 359px) {
+  .black-friday-badge .bf-termina { display: none; }
 }
 @media (min-width: 768px) {
   .black-friday-badge {
-    flex-direction: row;
-    gap: 6px;
     padding: 8px 14px;
     font-size: 12px;
+    letter-spacing: 0.05em;
   }
 }
 /* Beneficios no tamanho do mockup: checks dourados grandes. */
