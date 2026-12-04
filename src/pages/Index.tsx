@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Card } from "@/components/ui/card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { Check, Music2, Download, ShieldCheck, Star, Play, ChevronDown, Mail, Phone, Building2, User, Skull, Trophy, Zap, Lock, ShieldCheck as Shield, MessageCircle, FileCheck, ListMusic, ExternalLink } from "lucide-react";
+import { Check, Music2, Download, ShieldCheck, Star, Play, ChevronDown, Mail, Phone, Building2, User, Skull, Trophy, Zap, MessageCircle, FileCheck, ListMusic, ExternalLink, Instagram } from "lucide-react";
 import { BeatPlayer, type BeatItem, pauseCurrent } from "@/components/BeatPlayer";
 import { normalizeDirectUrl } from "@/lib/normalize-url";
 import { VideoPreview } from "@/components/VideoPreview";
@@ -1009,61 +1009,64 @@ export default function IndexPage() {
 
       {/* CTA de fechamento — sem isso, todo o conteudo que mais convence
           (garantia, licenca, avaliacoes, antes/depois, FAQ) vinha depois do
-          ultimo botao de compra da pagina, sem nenhuma chance de conversao. */}
+          ultimo botao de compra da pagina, sem nenhuma chance de conversao.
+          Painel "liquid glass" dourado: vidro escuro com blur e uma fita
+          liquida dourada fluindo atras do conteudo (so CSS, sem WebGL). */}
       <section className="py-10 md:py-14 border-t border-border/50 bg-card/20">
         <div className={`${CONTAINER} max-w-xl text-center reveal`}>
-          <h2 className="text-2xl md:text-4xl font-black tracking-tight text-white leading-tight">
-            Já viu o suficiente. <span className="text-primary">Bora gravar?</span>
-          </h2>
-          <div className="mt-6 flex flex-col items-center w-full">
-            <a
-              href={checkoutUrlSupreme}
-              onClick={() => anunciarCliqueDeCompra(PRECO_120, OFERTA_120)}
-              className="supreme-cta inline-flex items-center justify-center no-underline"
-            >
-              <span className="supreme-cta-shine" aria-hidden="true" />
-              <Download className="h-4 w-4 mr-2 relative z-10" />
-              <span className="relative z-10">QUERO MEUS 120 BEATS</span>
-            </a>
+          <div className="liquid-glass-cta">
+            <span className="liquid-glass-ribbon" aria-hidden="true" />
+            <span className="liquid-glass-ribbon liquid-glass-ribbon-2" aria-hidden="true" />
+            <span className="liquid-glass-glow" aria-hidden="true" />
+            <div className="liquid-glass-content">
+              <h2 className="text-2xl md:text-4xl font-black tracking-tight text-white leading-tight">
+                Já viu o suficiente. <span className="text-primary">Bora gravar?</span>
+              </h2>
+              <div className="mt-6 flex flex-col items-center w-full">
+                <a
+                  href={checkoutUrlSupreme}
+                  onClick={() => anunciarCliqueDeCompra(PRECO_120, OFERTA_120)}
+                  className="supreme-cta inline-flex items-center justify-center no-underline"
+                >
+                  <span className="supreme-cta-shine" aria-hidden="true" />
+                  <Download className="h-4 w-4 mr-2 relative z-10" />
+                  <span className="relative z-10">QUERO MEUS 120 BEATS</span>
+                </a>
+              </div>
+              <p className="mt-5 text-sm font-bold text-[#f0d78c]">
+                R$ 47,90 · pagamento único
+              </p>
+              <p className="mt-3 text-xs text-muted-foreground flex items-center justify-center gap-1.5">
+                <ShieldCheck className="h-3.5 w-3.5 text-primary" />
+                Garantia incondicional de 7 dias · Pagamento 100% seguro
+              </p>
+              <p className="mt-2 text-xs text-muted-foreground">
+                Pix com aprovação imediata · Cartão em até 6x sem juros
+              </p>
+            </div>
           </div>
-          <p className="mt-5 text-xs text-muted-foreground flex items-center justify-center gap-1.5">
-            <ShieldCheck className="h-3.5 w-3.5 text-primary" />
-            Garantia incondicional de 7 dias · Pagamento 100% seguro
-          </p>
-            <p className="mt-2 text-xs text-muted-foreground">
-              Pix com aprovação imediata · Cartão em até 6x sem juros
-            </p>
         </div>
       </section>
 
-      <footer className="relative mt-8 overflow-hidden border-t border-border/50 bg-background">
+      <footer className="relative overflow-hidden border-t border-border/50 bg-background">
         <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/60 to-transparent" />
-        
 
-        <div className={`${CONTAINER} relative py-12 md:py-14`}>
-          {/* Faixa de garantias — primeira coisa que se vê no rodapé */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div className="flex items-center justify-center gap-2 rounded-xl border border-primary/40 bg-primary/[0.08] px-4 py-3 text-sm">
-              <Shield className="h-4 w-4 shrink-0 text-primary" />
-              <span className="font-semibold text-primary">Garantia de 7 dias</span>
-            </div>
-            <div className="flex items-center justify-center gap-2 rounded-xl border border-primary/40 bg-primary/[0.08] px-4 py-3 text-sm">
-              <Lock className="h-4 w-4 shrink-0 text-primary" />
-              <span className="font-semibold text-primary">Pagamento 100% seguro</span>
-            </div>
-            <div className="flex items-center justify-center gap-2 rounded-xl border border-primary/40 bg-primary/[0.08] px-4 py-3 text-sm">
-              <Download className="h-4 w-4 shrink-0 text-primary" />
-              <span className="font-semibold text-primary">Acesso imediato</span>
-            </div>
-          </div>
-
-          <div className="mx-auto mt-10 h-px w-full bg-gradient-to-r from-transparent via-border to-transparent" />
-
+        <div className={`${CONTAINER} relative py-8 md:py-10`}>
           {/* Colunas: marca · contato · institucional */}
-          <div className="mt-10 grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-8 text-center md:text-left">
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-8 text-center md:text-left">
             {/* Marca */}
             <div className="flex flex-col items-center md:items-start gap-3">
-              <span className="text-lg font-black tracking-tight text-foreground">Nova Realeza</span>
+              <span className="flex items-center gap-2.5">
+                <img
+                  src={logoNovaRealeza}
+                  alt=""
+                  aria-hidden="true"
+                  className="h-8 w-auto"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span className="text-lg font-black tracking-tight text-foreground">Nova Realeza</span>
+              </span>
               <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">
                 Beats profissionais para artistas que querem soltar hits de verdade.
               </p>
@@ -1082,6 +1085,15 @@ export default function IndexPage() {
               >
                 <MessageCircle className="h-4 w-4 shrink-0 text-primary" />
                 <span className="font-medium">(11) 98936-6001</span>
+              </a>
+              <a
+                href="https://instagram.com/novarealezaprods"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex min-h-[44px] items-center gap-2 text-sm text-foreground/90 transition-colors hover:text-primary"
+              >
+                <Instagram className="h-4 w-4 shrink-0 text-primary" />
+                <span className="font-medium">@novarealezaprods</span>
               </a>
               <a
                 href="mailto:novarealezaprods@gmail.com"
@@ -1112,9 +1124,9 @@ export default function IndexPage() {
             </div>
           </div>
 
-          <div className="mx-auto mt-10 h-px w-full bg-gradient-to-r from-transparent via-border to-transparent" />
+          <div className="mx-auto mt-8 h-px w-full bg-gradient-to-r from-transparent via-border to-transparent" />
 
-          <p className="mt-6 text-center text-xs text-muted-foreground">
+          <p className="mt-5 text-center text-xs text-muted-foreground">
             {`© ${new Date().getFullYear()} Nova Realeza. Todos os direitos reservados.`}
           </p>
         </div>
