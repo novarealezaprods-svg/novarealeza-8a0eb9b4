@@ -70,6 +70,112 @@ function BlackFridayBadge() {
   );
 }
 
+// Palco 3D leve do hero (sem Three.js, sem dependencia nova): a VSL inclina
+// ate ~7deg seguindo o ponteiro no desktop e a rolagem no celular, com
+// flutuacao automatica quando nao ha interacao. Tudo via CSS vars escritas
+// direto no elemento (rAF com lerp) -- nenhum re-render por frame. Respeita
+// prefers-reduced-motion e pausa fora da tela. As vars --rx/--ry (numeros,
+// em graus) alimentam o CSS em styles.css (.hero-tilt, .hero-glow,
+// .hero-chip, .hero-shadow, .hero-speck).
+function useHeroTilt(stageRef: React.RefObject<HTMLDivElement | null>) {
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const coarse = window.matchMedia("(pointer: coarse)").matches;
+    let raf = 0;
+    let running = false;
+    let visible = true;
+    let targetRx = 0;
+    let targetRy = 0;
+    let rx = 0;
+    let ry = 0;
+    let lastInteract = 0;
+
+    const step = () => {
+      raf = 0;
+      // Sem interacao recente, volta suave pro repouso.
+      const idle = performance.now() - lastInteract > 1600;
+      if (idle) {
+        targetRx = 0;
+        targetRy = 0;
+      }
+      rx += (targetRx - rx) * 0.1;
+      ry += (targetRy - ry) * 0.1;
+      if (Math.abs(targetRx - rx) < 0.005) rx = targetRx;
+      if (Math.abs(targetRy - ry) < 0.005) ry = targetRy;
+      stage.style.setProperty("--rx", rx.toFixed(2));
+      stage.style.setProperty("--ry", ry.toFixed(2));
+      stage.classList.toggle("hero-interacting", !idle);
+      const settled = rx === targetRx && ry === targetRy && idle;
+      if (visible && !settled) {
+        raf = requestAnimationFrame(step);
+      } else {
+        running = false;
+      }
+    };
+    const start = () => {
+      if (!running && visible) {
+        running = true;
+        raf = requestAnimationFrame(step);
+      }
+    };
+
+    const onPointerMove = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse" && e.pointerType !== "pen") return;
+      const rect = stage.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+      targetRy = Math.max(-7, Math.min(7, nx * 7));
+      targetRx = Math.max(-6, Math.min(6, -ny * 6));
+      lastInteract = performance.now();
+      start();
+    };
+    // No celular nao ha ponteiro: a inclinacao vem da posicao do hero na
+    // tela enquanto rola (hero acima do centro -> inclina pra tras).
+    const onScroll = () => {
+      if (!coarse) return;
+      const rect = stage.getBoundingClientRect();
+      const vh = window.innerHeight;
+      if (rect.bottom < 0 || rect.top > vh) return;
+      const offset = (rect.top + rect.height / 2 - vh / 2) / vh;
+      targetRx = Math.max(-6, Math.min(6, offset * 10));
+      targetRy = 0;
+      lastInteract = performance.now();
+      start();
+    };
+    const onPointerLeave = () => {
+      lastInteract = 0;
+      start();
+    };
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        if (visible) start();
+        else if (raf) {
+          cancelAnimationFrame(raf);
+          raf = 0;
+          running = false;
+        }
+      },
+      { threshold: 0 }
+    );
+    io.observe(stage);
+    stage.addEventListener("pointermove", onPointerMove);
+    stage.addEventListener("pointerleave", onPointerLeave);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      io.disconnect();
+      stage.removeEventListener("pointermove", onPointerMove);
+      stage.removeEventListener("pointerleave", onPointerLeave);
+      window.removeEventListener("scroll", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, [stageRef]);
+}
+
 const features = [
   "120 beats de trap profissionais prontos para uso",
   "Type Leviano, Fab Godamn, Alee, Tchelo e mais",
@@ -190,6 +296,10 @@ export default function IndexPage() {
   const [playlists, setPlaylists] = useState<{ id: string; name: string; url: string }[]>([]);
   const [showStickyCta, setShowStickyCta] = useState(false);
   const [showJudaFab, setShowJudaFab] = useState(false);
+
+  // Palco 3D do hero (tilt da VSL) -- ver useHeroTilt acima.
+  const heroStageRef = useRef<HTMLDivElement | null>(null);
+  useHeroTilt(heroStageRef);
 
   // Botao flutuante do Judá (chat): só aparece depois que a pessoa rola
   // um pouco, pra não competir com o CTA principal logo na abertura.
@@ -423,14 +533,47 @@ export default function IndexPage() {
 
           {/* VSL no lugar do headline: e' o primeiro gancho visual agora,
               onde o texto estava. Autoplay mudo, toque ativa o som -- ver
-              VideoPreview.tsx. Video fonte e' 1280x720 (16:9). */}
+              VideoPreview.tsx. Video fonte e' 1280x720 (16:9).
+              Palco 3D leve (.hero-stage em styles.css): perspective em volta
+              da VSL, brilho dourado atras, poeira flutuante e 2 chips de
+              vidro com informacao real do pack -- sem mudar preco, CTA ou
+              textos de venda. */}
           <div
-            className="hero-fade-block w-full max-w-[640px] mx-auto overflow-hidden rounded-2xl"
-            style={{ animationDelay: "80ms", border: "1px solid rgba(230,184,0,0.35)" }}
+            ref={heroStageRef}
+            className="hero-stage hero-fade-block w-full max-w-[640px] mx-auto"
+            style={{ animationDelay: "80ms" }}
           >
-            <Card className="relative aspect-video overflow-hidden border-0 bg-black shadow-none rounded-none">
-              {previewVideo && <VideoPreview url={previewVideo} poster={vslThumbnail ?? undefined} />}
-            </Card>
+            {/* Brilho dourado de fundo, um plano atras da VSL (translateZ -80px) */}
+            <div className="hero-glow" aria-hidden="true" />
+            {/* Poeira dourada flutuante, cada ponto num plano de profundidade
+                diferente -- posicao/duracao por nth-child no CSS */}
+            <div className="hero-dust" aria-hidden="true">
+              <span className="hero-speck"><i /></span>
+              <span className="hero-speck"><i /></span>
+              <span className="hero-speck"><i /></span>
+              <span className="hero-speck"><i /></span>
+              <span className="hero-speck"><i /></span>
+              <span className="hero-speck"><i /></span>
+            </div>
+            <div className="hero-tilt">
+              <div className="hero-float">
+                <div
+                  className="hero-vsl overflow-hidden rounded-2xl"
+                  style={{ border: "1px solid rgba(230,184,0,0.35)" }}
+                >
+                  <Card className="relative aspect-video overflow-hidden border-0 bg-black shadow-none rounded-none">
+                    {previewVideo && <VideoPreview url={previewVideo} poster={vslThumbnail ?? undefined} />}
+                  </Card>
+                </div>
+              </div>
+            </div>
+            {/* Sombra sob a VSL: desloca no sentido oposto ao tilt */}
+            <div className="hero-shadow" aria-hidden="true" />
+            {/* Chips de vidro flutuantes com informacao real do pack, num
+                plano na frente da VSL (translateZ 50-60px). Sem
+                pointer-events pra nao bloquear o toque no video. */}
+            <span className="hero-chip hero-chip-a">120 BEATS • WAV</span>
+            <span className="hero-chip hero-chip-b">100% ROYALTY FREE</span>
           </div>
 
           {/* SUBTITULO */}
