@@ -671,8 +671,7 @@ html, body {
    Transição curta de propósito: com 0.8s, quem rolava rápido via o card
    ainda transparente (preto sobre preto) no meio da tela. O gatilho também
    foi antecipado no observer — ver rootMargin em Index.tsx. */
-.reveal,
-.reveal-offer {
+.reveal {
   opacity: 0;
   transform: translateY(24px);
   transition: opacity 0.4s ease-out, transform 0.4s cubic-bezier(0.22,1,0.36,1);
@@ -681,23 +680,16 @@ html, body {
 .reveal.reveal-left { transform: translateX(-40px); }
 .reveal.reveal-right { transform: translateX(40px); }
 .reveal.reveal-zoom { transform: scale(0.92); }
-.reveal.is-visible,
-.reveal-offer.is-visible {
+.reveal.is-visible {
   opacity: 1;
   transform: translate(0,0) scale(1);
 }
-/* Cascata da oferta: os elementos abaixo da box usam .reveal-offer com
-   transitionDelay inline (90–560ms) para entrar um após o outro quando o
-   visitante rola. A box e o selo da Black Friday não levam a classe — ficam
-   fixos como estão. O gatilho é mais justo que o do .reveal geral (ver o
-   segundo observer em Index.tsx): com a margem de 50% do observer geral, a
-   sequência já teria terminado antes de o visitante ver o card. */
 @media (prefers-reduced-motion: reduce) {
-  .reveal, .reveal-offer { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
 }
 /* Sem JS, nada fica invisível: o reveal depende do observer. */
 @media (scripting: none) {
-  .reveal, .reveal-offer { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
 }
 
 /* Beat player dialog — denser open/close animation */
@@ -1064,7 +1056,6 @@ html, body {
     0 8px 24px rgba(0, 0, 0, 0.55),
     inset 0 1px 0 rgba(255, 255, 255, 0.45),
     inset 0 -2px 0 rgba(120, 80, 0, 0.35);
-  animation: gold-cta-breath 1.8s ease-in-out infinite, hero-cta-pulse 2.4s ease-in-out infinite;
   transition: transform 0.2s ease, filter 0.2s ease;
 }
 .supreme-cta:focus,
@@ -1077,23 +1068,6 @@ html, body {
 @media (min-width: 768px) {
   .supreme-cta { padding: 22px 56px; font-size: 18px; }
 }
-.supreme-cta:hover { transform: scale(1.04); filter: brightness(1.1); }
-.supreme-cta-shine {
-  position: absolute;
-  top: 0; left: 0;
-  width: 40%;
-  height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.6) 50%,
-    transparent 100%
-  );
-  transform: translateX(-120%) skewX(-20deg);
-  animation: hero-cta-shine-sweep 2.4s ease-in-out infinite;
-  pointer-events: none;
-}
-
 /* Oferta igual ao mockup: sem moldura delimitando o card. O fundo da
    secao e preto puro com brilho dourado suave; a
    box se mistura a ele porque a imagem tambem tem fundo preto. */
@@ -1104,14 +1078,9 @@ html, body {
     radial-gradient(ellipse 70% 45% at 50% 50%, rgba(255, 196, 0, 0.05), transparent 70%),
     #000;
 }
-/* Brilho dourado da oferta que acompanha a rolagem (parallax): camada
-   extra atras da box, deslocada devagar pela var --pgy (hook
-   useOfferParallax em Index.tsx) e intensificada junto com o zoom da
-   box (vars --bglow/--bgz do hook useBoxDepth: opacidade 0.55 -> 1 e
-   escala 0.90 -> 1.14 quando a box chega no centro da tela). Sem JS,
-   as vars caem no fallback e o brilho fica parado, em intensidade
-   normal. O conteudo da secao fica acima dele (z-index 1 no filho
-   direto que nao e o brilho). */
+/* Brilho dourado estatico da oferta: camada extra atras da box.
+   O conteudo da secao fica acima dele (z-index 1 no filho direto
+   que nao e o brilho). */
 .pack-offer-glow {
   position: absolute;
   left: 50%;
@@ -1119,38 +1088,21 @@ html, body {
   z-index: 0;
   width: min(720px, 120vw);
   height: 520px;
-  transform: translate(-50%, var(--pgy, 0px)) scale(var(--bgz, 1));
-  opacity: var(--bglow, 1);
+  transform: translate(-50%, 0);
+  opacity: 1;
   pointer-events: none;
   background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(255, 196, 0, 0.16), rgba(255, 200, 60, 0.05) 55%, transparent 70%);
   filter: blur(10px);
-  will-change: transform, opacity;
 }
 .pack-offer-bg > div:not(.pack-offer-glow) {
   position: relative;
   z-index: 1;
 }
-/* Zoom da box em direcao a tela ao rolar: o wrapper cresce de 0.82
-   para 1.06 (com overshoot no centro da tela, assentando em 1)
-   conforme passa pela tela, com inclinacao leve de ate ~5 graus (vars
-   --bx/--by/--bs escritas pelo hook useBoxDepth em Index.tsx). Sem JS,
-   as vars caem no fallback e a box fica reta e em tamanho normal. O
-   selo da Black Friday esta dentro do wrapper, entao acompanha a box.
-   A sombra tambem se move junto (--bshx). A secao tem overflow-hidden,
-   entao o zoom nao cria rolagem horizontal. */
-.pack-offer-box-depth {
-  transform: perspective(1100px) rotateX(var(--bx, 0deg)) rotateY(var(--by, 0deg)) scale(var(--bs, 1));
-  will-change: transform;
-}
 .pack-offer-box {
   display: block;
   filter:
-    drop-shadow(var(--bshx, 0px) 28px 50px rgba(0, 0, 0, 0.85))
+    drop-shadow(0px 28px 50px rgba(0, 0, 0, 0.85))
     drop-shadow(0 0 55px rgba(255, 196, 0, 0.16));
-}
-@media (prefers-reduced-motion: reduce) {
-  .pack-offer-box-depth { transform: none; }
-  .pack-offer-glow { transform: translate(-50%, 0); opacity: 1; }
 }
 
 /* Selo de urgencia da Black Friday: pilula vermelha compacta no canto

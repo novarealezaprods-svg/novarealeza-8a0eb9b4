@@ -175,219 +175,6 @@ function useHeroTilt(stageRef: React.RefObject<HTMLDivElement | null>) {
   }, [stageRef]);
 }
 
-// Zoom da box em direcao a tela ao rolar (sem Three.js, sem dependencia
-// nova): a box comeca pequena e distante (scale ~0.82) quando entra por
-// baixo, cresce ate passar levemente do tamanho final (scale ~1.06)
-// quando chega perto do centro da tela e assenta em 1 quando ja passou
-// — impossivel nao notar, inclusive no celular (o zoom nao e reduzido
-// no mobile). A inclinacao leve (rotateX/rotateY de ate ~5 graus) e a
-// sombra que se move junto continuam como profundidade de apoio. O
-// brilho dourado atras da box intensifica junto com o zoom (vars
-// --bglow/--bgz escritas na secao). O selo da Black Friday esta dentro
-// do mesmo wrapper, entao acompanha a box sem mudar de angulo sozinho.
-// Tudo via CSS vars escritas direto nos elementos (rAF com lerp) —
-// nenhum re-render por frame. Respeita prefers-reduced-motion e pausa
-// fora da tela. Sem JS, as vars caem no fallback e a box fica em
-// tamanho normal.
-function useBoxDepth(
-  boxRef: React.RefObject<HTMLDivElement | null>,
-  sectionRef: React.RefObject<HTMLElement | null>
-) {
-  useEffect(() => {
-    const box = boxRef.current;
-    if (!box) return;
-    const section = sectionRef.current;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const coarse = window.matchMedia("(pointer: coarse)").matches;
-    const maxRx = coarse ? 3 : 5;
-    const maxRy = coarse ? 2 : 3;
-    let raf = 0;
-    let running = false;
-    let visible = true;
-    let rx = 0;
-    let ry = 0;
-    let bs = 0.82;
-    let bshx = 0;
-    let bg = 0.55;
-    let bgz = 0.9;
-    let targetRx = 0;
-    let targetRy = 0;
-    let targetBs = 0.82;
-    let targetBshx = 0;
-    let targetBg = 0.55;
-    let targetBgz = 0.9;
-
-    const step = () => {
-      raf = 0;
-      rx += (targetRx - rx) * 0.08;
-      ry += (targetRy - ry) * 0.08;
-      bs += (targetBs - bs) * 0.08;
-      bshx += (targetBshx - bshx) * 0.08;
-      bg += (targetBg - bg) * 0.08;
-      bgz += (targetBgz - bgz) * 0.08;
-      if (Math.abs(targetRx - rx) < 0.01) rx = targetRx;
-      if (Math.abs(targetRy - ry) < 0.01) ry = targetRy;
-      if (Math.abs(targetBs - bs) < 0.0005) bs = targetBs;
-      if (Math.abs(targetBshx - bshx) < 0.05) bshx = targetBshx;
-      if (Math.abs(targetBg - bg) < 0.005) bg = targetBg;
-      if (Math.abs(targetBgz - bgz) < 0.0005) bgz = targetBgz;
-      box.style.setProperty("--bx", rx.toFixed(2) + "deg");
-      box.style.setProperty("--by", ry.toFixed(2) + "deg");
-      box.style.setProperty("--bs", bs.toFixed(3));
-      box.style.setProperty("--bshx", bshx.toFixed(1) + "px");
-      if (section) {
-        section.style.setProperty("--bglow", bg.toFixed(3));
-        section.style.setProperty("--bgz", bgz.toFixed(3));
-      }
-      const settled = rx === targetRx && ry === targetRy && bs === targetBs && bshx === targetBshx && bg === targetBg && bgz === targetBgz;
-      if (visible && !settled) {
-        raf = requestAnimationFrame(step);
-      } else {
-        running = false;
-      }
-    };
-    const start = () => {
-      if (!running && visible) {
-        running = true;
-        raf = requestAnimationFrame(step);
-      }
-    };
-    // p: -1 quando a box esta abaixo do centro da tela, 0 no centro,
-    // +1 quando ja passou. Inclinacao, zoom e brilho seguem esse
-    // progresso. Zoom: 0.82 la embaixo, 1.06 com overshoot no centro
-    // e 1 assentado quando ja passou. Brilho: 0.55 de opacidade e
-    // escala 0.90 la embaixo, 1 e 1.14 no centro, 0.90 e 1.05 depois.
-    // O zoom e o mesmo no celular e no desktop.
-    const update = () => {
-      const rect = box.getBoundingClientRect();
-      const vh = window.innerHeight;
-      if (rect.bottom < 0 || rect.top > vh) return;
-      const p = Math.max(-1, Math.min(1, (rect.top + rect.height / 2 - vh / 2) / vh));
-      targetRx = p * maxRx;
-      targetRy = -p * maxRy;
-      targetBs = p <= 0 ? 1.06 - 0.24 * -p : 1.06 - 0.06 * p;
-      targetBshx = -targetRy * 2;
-      targetBg = p <= 0 ? 0.55 + 0.45 * (1 + p) : 1 - 0.1 * p;
-      targetBgz = p <= 0 ? 1.14 - 0.24 * -p : 1.14 - 0.09 * p;
-      start();
-    };
-    const onScroll = () => update();
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        visible = entry.isIntersecting;
-        if (visible) update();
-        else if (raf) {
-          cancelAnimationFrame(raf);
-          raf = 0;
-          running = false;
-        }
-      },
-      { threshold: 0 }
-    );
-    io.observe(box);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
-    update();
-    return () => {
-      io.disconnect();
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      if (raf) cancelAnimationFrame(raf);
-    };
-  }, [boxRef, sectionRef]);
-}
-
-// Parallax da secao da oferta (sem dependencia nova): o brilho dourado,
-// a poeira e as faixas de luz se movem mais devagar que o conteudo
-// enquanto o visitante rola — o fundo desliza devagar e o brilho atras
-// da box acompanha a rolagem, dando profundidade. Tudo via CSS vars
-// escritas direto na secao (rAF com lerp), so transform e
-// background-position, sem reflow. Respeita prefers-reduced-motion e
-// pausa fora da tela. No celular o deslocamento e ainda menor.
-function useOfferParallax(sectionRef: React.RefObject<HTMLElement | null>) {
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const coarse = window.matchMedia("(pointer: coarse)").matches;
-    const maxGlow = coarse ? 18 : 32;
-    const maxDust = coarse ? 30 : 60;
-    const maxStreak = coarse ? 8 : 16;
-    let raf = 0;
-    let running = false;
-    let visible = true;
-    let gy = 0;
-    let dy = 0;
-    let sy = 0;
-    let targetGy = 0;
-    let targetDy = 0;
-    let targetSy = 0;
-
-    const step = () => {
-      raf = 0;
-      gy += (targetGy - gy) * 0.08;
-      dy += (targetDy - dy) * 0.08;
-      sy += (targetSy - sy) * 0.08;
-      if (Math.abs(targetGy - gy) < 0.05) gy = targetGy;
-      if (Math.abs(targetDy - dy) < 0.05) dy = targetDy;
-      if (Math.abs(targetSy - sy) < 0.05) sy = targetSy;
-      section.style.setProperty("--pgy", gy.toFixed(1) + "px");
-      section.style.setProperty("--pdy", dy.toFixed(1) + "px");
-      section.style.setProperty("--psy", sy.toFixed(1) + "px");
-      const settled = gy === targetGy && dy === targetDy && sy === targetSy;
-      if (visible && !settled) {
-        raf = requestAnimationFrame(step);
-      } else {
-        running = false;
-      }
-    };
-    const start = () => {
-      if (!running && visible) {
-        running = true;
-        raf = requestAnimationFrame(step);
-      }
-    };
-    // p: 0 quando a secao entra por baixo, 1 quando sai por cima.
-    // O brilho e as faixas descem junto com a rolagem (mais devagar que
-    // o conteudo) e a poeira sobe no sentido oposto — taxas diferentes
-    // dao a sensacao de camadas com profundidade.
-    const update = () => {
-      const rect = section.getBoundingClientRect();
-      const vh = window.innerHeight;
-      if (rect.bottom < 0 || rect.top > vh) return;
-      const p = Math.max(0, Math.min(1, (vh - rect.top) / (vh + rect.height)));
-      const centered = p * 2 - 1;
-      targetGy = centered * maxGlow;
-      targetDy = -centered * maxDust;
-      targetSy = centered * maxStreak;
-      start();
-    };
-    const onScroll = () => update();
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        visible = entry.isIntersecting;
-        if (visible) update();
-        else if (raf) {
-          cancelAnimationFrame(raf);
-          raf = 0;
-          running = false;
-        }
-      },
-      { threshold: 0 }
-    );
-    io.observe(section);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
-    update();
-    return () => {
-      io.disconnect();
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      if (raf) cancelAnimationFrame(raf);
-    };
-  }, [sectionRef]);
-}
-
 const features = [
   "120 beats de trap profissionais prontos para uso",
   "Type Leviano, Fab Godamn, Alee, Tchelo e mais",
@@ -512,17 +299,6 @@ export default function IndexPage() {
   const heroStageRef = useRef<HTMLDivElement | null>(null);
   useHeroTilt(heroStageRef);
 
-  // Parallax da secao da oferta -- ver useOfferParallax acima.
-  const offerSectionRef = useRef<HTMLElement | null>(null);
-  useOfferParallax(offerSectionRef);
-
-  // Zoom da box em direcao a tela ao rolar -- ver useBoxDepth acima.
-  // (offerSectionRef declarado antes porque o hook escreve o brilho
-  // --bglow/--bgz na secao.)
-  const boxDepthRef = useRef<HTMLDivElement | null>(null);
-  useBoxDepth(boxDepthRef, offerSectionRef);
-
-
   const CONTAINER = "mx-auto w-full max-w-[1400px] px-6 md:px-10";
 
   useEffect(() => {
@@ -559,7 +335,6 @@ export default function IndexPage() {
   // desconectava o observer antigo e podia deixar elementos travados em
   // opacity:0 pra sempre, mesmo ja tendo passado pela viewport.
   const revealObserverRef = useRef<IntersectionObserver | null>(null);
-  const offerRevealObserverRef = useRef<IntersectionObserver | null>(null);
   useEffect(() => {
     if (!revealObserverRef.current) {
       revealObserverRef.current = new IntersectionObserver(
@@ -578,28 +353,8 @@ export default function IndexPage() {
         { threshold: 0, rootMargin: "0px 0px 50% 0px" }
       );
     }
-    // Cascata da oferta (.reveal-offer): gatilho mais justo que o reveal
-    // geral. A margem de 50% faria a sequência terminar antes de o visitante
-    // ver o card; aqui a animação só começa quando o elemento de fato entra
-    // na tela (10% da dobra), então título, preço, bônus, CTA e pílulas
-    // aparecem um após o outro enquanto ele rola da box para baixo.
-    if (!offerRevealObserverRef.current) {
-      offerRevealObserverRef.current = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((e) => {
-            if (e.isIntersecting) {
-              (e.target as HTMLElement).classList.add("is-visible");
-              offerRevealObserverRef.current?.unobserve(e.target);
-            }
-          });
-        },
-        { threshold: 0, rootMargin: "0px 0px -10% 0px" }
-      );
-    }
     const io = revealObserverRef.current;
-    document.querySelectorAll<HTMLElement>(".reveal:not(.reveal-offer)").forEach((el) => io.observe(el));
-    const oio = offerRevealObserverRef.current;
-    document.querySelectorAll<HTMLElement>(".reveal-offer").forEach((el) => oio.observe(el));
+    document.querySelectorAll<HTMLElement>(".reveal").forEach((el) => io.observe(el));
   }, [beats.length, proofImages.length]);
 
   // Rede de segurança do reveal. Num flick rápido (ou scroll por âncora) o
@@ -618,7 +373,6 @@ export default function IndexPage() {
         if (el.getBoundingClientRect().top < vh) {
           el.classList.add("is-visible");
           revealObserverRef.current?.unobserve(el);
-          offerRevealObserverRef.current?.unobserve(el);
         }
       });
       if (!document.querySelector(".reveal:not(.is-visible)")) desligar();
@@ -641,7 +395,6 @@ export default function IndexPage() {
   useEffect(
     () => () => {
       revealObserverRef.current?.disconnect();
-      offerRevealObserverRef.current?.disconnect();
     },
     []
   );
@@ -944,7 +697,7 @@ export default function IndexPage() {
           bloco só, logo abaixo da grade de prévias do hero. A oferta segue
           o mockup: fundo preto com brilho dourado, sem nenhuma moldura
           delimitando o card -- a box se mistura ao fundo. */}
-      <section ref={offerSectionRef} className="pack-offer-bg relative overflow-hidden py-10 md:py-14">
+      <section className="pack-offer-bg relative overflow-hidden py-10 md:py-14">
         {/* brilho dourado que acompanha a rolagem (parallax, .pack-offer-glow) */}
         <div className="pack-offer-glow" aria-hidden="true" />
         <div className={CONTAINER}>
@@ -957,13 +710,9 @@ export default function IndexPage() {
                 preto com brilho dourado, igual ao mockup. */}
             <div id="oferta-suprema" className="pack-offer relative scroll-mt-20">
               <div className="relative text-center">
-                {/* Box do pack como protagonista do card: o visitante vê o
-                    produto antes do preço, em vez de um card só de texto.
-                    .pack-offer-box-depth faz a box crescer em direcao a
-                    tela ao rolar (zoom 0.82 -> 1.06 com overshoot, vars
-                    --bx/--by/--bs do useBoxDepth) e o brilho dourado
-                    atras dela intensifica junto (--bglow/--bgz). */}
-                <div ref={boxDepthRef} className="pack-offer-box-depth relative mx-auto w-full max-w-[520px]">
+                {/* Box do pack como protagonista: o visitante vê o
+                    produto antes do preço, em vez de um card só de texto. */}
+                <div className="relative mx-auto w-full max-w-[520px]">
                   <BlackFridayBadge />
                   <img
                     src="/img/pack-120-beats-box-v2.webp"
@@ -976,14 +725,11 @@ export default function IndexPage() {
                   />
                 </div>
 
-                {/* Motion da oferta: cada informação abaixo da box entra com
-                    .reveal-offer + atraso escalonado quando o visitante rola.
-                    A box e o selo da Black Friday não animam — ficam fixos. */}
-                <h3 className="reveal-offer mt-6 text-3xl md:text-4xl font-black tracking-[0.08em]">
+                <h3 className="mt-6 text-3xl md:text-4xl font-black tracking-[0.08em]">
                   <span className="supreme-title">PACK 120 BEATS</span>
                 </h3>
 
-                <div className="reveal-offer mt-6 flex flex-col items-center gap-1" style={{ transitionDelay: "90ms" }}>
+                <div className="mt-6 flex flex-col items-center gap-1">
                   <span className="flex items-center gap-2">
                     <span className="text-lg md:text-xl font-bold text-[#d9c98e]/90 line-through decoration-destructive decoration-2">
                       de R$ 127
@@ -1006,7 +752,7 @@ export default function IndexPage() {
                 {/* Bônus em dois chips lado a lado, em vez de uma caixa
                     dentro da outra: o valor agregado aparece num relance. */}
                 <div className="mt-6 max-w-md mx-auto">
-                  <p className="reveal-offer supreme-bonus-title justify-center" style={{ transitionDelay: "180ms" }}>
+                  <p className="supreme-bonus-title justify-center">
                     <span aria-hidden="true">🎁</span>
                     Bônus inclusos
                   </p>
@@ -1015,7 +761,7 @@ export default function IndexPage() {
                       "Bônus 1: 28 presets pra Bandlab",
                       "Bônus 2: 28 presets vocais pra FL Studio",
                     ].map((f, i) => (
-                      <div key={i} className="reveal-offer supreme-bonus-card flex items-start gap-2" style={{ transitionDelay: `${260 + i * 70}ms` }}>
+                      <div key={i} className="supreme-bonus-card flex items-start gap-2">
                         <span className="supreme-bonus-tag" aria-hidden="true">
                           INCLUSO
                         </span>
@@ -1028,19 +774,18 @@ export default function IndexPage() {
                   </div>
                 </div>
 
-                <div className="reveal-offer mt-8 flex flex-col items-center w-full" style={{ transitionDelay: "400ms" }}>
+                <div className="mt-8 flex flex-col items-center w-full">
                   <a
                     href={checkoutUrlSupreme}
                     onClick={() => anunciarCliqueDeCompra(PRECO_120, OFERTA_120)}
                     className="supreme-cta inline-flex w-full max-w-md items-center justify-center no-underline"
                   >
-                    <span className="supreme-cta-shine" aria-hidden="true" />
                     <Download className="h-4 w-4 mr-2 relative z-10" />
                     <span className="relative z-10">QUERO MEUS 120 BEATS</span>
                   </a>
                 </div>
                 {/* Formas de pagamento e entrega, logo abaixo do CTA. */}
-                <div className="reveal-offer mt-4 flex flex-wrap items-center justify-center gap-2" aria-label="Formas de pagamento e entrega" style={{ transitionDelay: "480ms" }}>
+                <div className="mt-4 flex flex-wrap items-center justify-center gap-2" aria-label="Formas de pagamento e entrega">
                   {["Pix", "Cartão", "Acesso imediato"].map((t) => (
                     <span
                       key={t}
@@ -1053,7 +798,7 @@ export default function IndexPage() {
                 {/* Formas de pagamento conferidas no checkout 10258: so Pix
                     e cartao de credito, em ate 6x sem juros -- sem boleto e
                     sem debito. */}
-                <div className="reveal-offer" style={{ transitionDelay: "560ms" }}>
+                <div>
                   <div className="mx-auto mt-8 w-48 border-t border-dotted border-[#d9c98e]/50" aria-hidden="true" />
                   <p className="mt-4 text-xs text-[#d9c98e]">
                     Garantia incondicional de 7 dias · Pagamento 100% seguro
