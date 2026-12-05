@@ -526,11 +526,11 @@ export default function IndexPage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <main>
-      <section className="hero-section relative overflow-hidden pt-8 pb-6 md:pt-8 md:pb-8" style={{ backgroundImage: "var(--gradient-hero)" }}>
+      <section className="hero-section relative overflow-hidden pt-4 pb-6 md:pt-8 md:pb-8" style={{ backgroundImage: "var(--gradient-hero)" }}>
         {/* Logo dentro da própria seção do hero: como header separado com
             fundo preto, o gradiente esverdeado do topo do hero criava uma
             emenda de cor visível na divisa entre os dois. */}
-        <header className="top-bar w-full flex items-center justify-center pt-6 pb-6 md:pt-8 md:pb-8">
+        <header className="top-bar w-full flex items-center justify-center pt-3 pb-4 md:pt-8 md:pb-8">
           <img
             src={logoNovaRealeza}
             alt="Nova Realeza"
@@ -563,7 +563,7 @@ export default function IndexPage() {
               vende um produto completo, nao uma lista solta de arquivos. */}
           <p
             className="hero-fade mx-auto max-w-[32ch] text-[20px] md:text-[26px]"
-            style={{ fontWeight: 500, color: "#E5E5E5", lineHeight: 1.35, marginTop: 14, animationDelay: "200ms" }}
+            style={{ fontWeight: 500, color: "#E5E5E5", lineHeight: 1.35, marginTop: 10, animationDelay: "200ms" }}
           >
             Tenha um pack de{" "}
             <span style={{ color: "#ffc022", fontWeight: 800 }}>120 beats de trap em WAV</span>
@@ -580,7 +580,7 @@ export default function IndexPage() {
           <div
             ref={heroStageRef}
             className="hero-stage hero-fade-block w-full max-w-[640px] mx-auto"
-            style={{ animationDelay: "280ms", marginTop: 16 }}
+            style={{ animationDelay: "280ms", marginTop: 12 }}
           >
             {/* Brilho dourado de fundo, um plano atras da VSL (translateZ -80px) */}
             <div className="hero-glow" aria-hidden="true" />
@@ -614,7 +614,7 @@ export default function IndexPage() {
               mais pra baixo (depois das avaliacoes). Texto com o numero
               (mockup aprovado). A linha "Grave agora sem depender de
               ninguem" foi removida -- frase fraca no lugar mais nobre. */}
-          <div className="hero-fade hero-cta-block flex flex-col items-center w-full" style={{ marginTop: 20, animationDelay: "420ms" }}>
+          <div className="hero-fade hero-cta-block flex flex-col items-center w-full" style={{ marginTop: 14, animationDelay: "420ms" }}>
             <button
               onClick={() => document.getElementById("pack-basico")?.scrollIntoView({ behavior: "smooth", block: "start" })}
               className="hero-cta inline-flex items-center justify-center whitespace-nowrap"
@@ -628,7 +628,7 @@ export default function IndexPage() {
                 quanto custa. Formas de pagamento conferidas no checkout
                 10258: so Pix e cartao de credito, em ate 6x sem juros -- sem
                 boleto e sem debito. */}
-            <div className="mt-4 flex flex-col items-center gap-2 text-center">
+            <div className="mt-3 flex flex-col items-center gap-2 text-center">
               <p className="font-bold text-white">
                 <span className="font-medium text-[#A3A3A3] line-through text-base md:text-lg">De R$ 127</span>{" "}
                 por <span className="hero-price-large text-primary">R$ 47,90</span>

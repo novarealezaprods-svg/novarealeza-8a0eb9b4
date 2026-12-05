@@ -2279,8 +2279,11 @@ html, body {
 .hero-headline {
   display: block;
   max-width: 20ch;
-  margin-top: 20px;
-  font-size: 30px;
+  margin-top: 14px;
+  /* 28px no mobile (era 30px): enxuga a hero ~7px para os selos de
+     confianca caberem na primeira tela de um celular de ~667px. No
+     desktop continua 44px (media query abaixo). */
+  font-size: 28px;
   line-height: 1.1;
   font-weight: 900;
   letter-spacing: -0.01em;
