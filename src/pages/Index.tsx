@@ -175,6 +175,101 @@ function useHeroTilt(stageRef: React.RefObject<HTMLDivElement | null>) {
   }, [stageRef]);
 }
 
+// Profundidade 3D da box ao rolar (sem Three.js, sem dependencia nova):
+// a box inclina e cresce levemente conforme passa pela tela — rotateX/
+// rotateY de ate ~5 graus seguindo a posicao de rolagem, com scale de
+// 0.96 para 1 quando ela chega no centro da tela, e a sombra acompanha
+// o giro. O selo da Black Friday esta dentro do mesmo wrapper, entao
+// acompanha a box sem mudar de angulo sozinho. Tudo via CSS vars
+// escritas direto no elemento (rAF com lerp) — nenhum re-render por
+// frame. Respeita prefers-reduced-motion e pausa fora da tela. No
+// celular o efeito e ainda mais leve.
+function useBoxDepth(boxRef: React.RefObject<HTMLDivElement | null>) {
+  useEffect(() => {
+    const box = boxRef.current;
+    if (!box) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const coarse = window.matchMedia("(pointer: coarse)").matches;
+    const maxRx = coarse ? 3 : 5;
+    const maxRy = coarse ? 2 : 3;
+    let raf = 0;
+    let running = false;
+    let visible = true;
+    let rx = 0;
+    let ry = 0;
+    let bs = 0.96;
+    let bshx = 0;
+    let targetRx = 0;
+    let targetRy = 0;
+    let targetBs = 0.96;
+    let targetBshx = 0;
+
+    const step = () => {
+      raf = 0;
+      rx += (targetRx - rx) * 0.08;
+      ry += (targetRy - ry) * 0.08;
+      bs += (targetBs - bs) * 0.08;
+      bshx += (targetBshx - bshx) * 0.08;
+      if (Math.abs(targetRx - rx) < 0.01) rx = targetRx;
+      if (Math.abs(targetRy - ry) < 0.01) ry = targetRy;
+      if (Math.abs(targetBs - bs) < 0.0005) bs = targetBs;
+      if (Math.abs(targetBshx - bshx) < 0.05) bshx = targetBshx;
+      box.style.setProperty("--bx", rx.toFixed(2) + "deg");
+      box.style.setProperty("--by", ry.toFixed(2) + "deg");
+      box.style.setProperty("--bs", bs.toFixed(3));
+      box.style.setProperty("--bshx", bshx.toFixed(1) + "px");
+      const settled = rx === targetRx && ry === targetRy && bs === targetBs && bshx === targetBshx;
+      if (visible && !settled) {
+        raf = requestAnimationFrame(step);
+      } else {
+        running = false;
+      }
+    };
+    const start = () => {
+      if (!running && visible) {
+        running = true;
+        raf = requestAnimationFrame(step);
+      }
+    };
+    // p: -1 quando a box esta abaixo do centro da tela, 0 no centro,
+    // +1 quando ja passou. Inclinacao e escala seguem esse progresso.
+    const update = () => {
+      const rect = box.getBoundingClientRect();
+      const vh = window.innerHeight;
+      if (rect.bottom < 0 || rect.top > vh) return;
+      const p = Math.max(-1, Math.min(1, (rect.top + rect.height / 2 - vh / 2) / vh));
+      targetRx = p * maxRx;
+      targetRy = -p * maxRy;
+      targetBs = 1 - 0.04 * Math.abs(p);
+      targetBshx = -targetRy * 2;
+      start();
+    };
+    const onScroll = () => update();
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        if (visible) update();
+        else if (raf) {
+          cancelAnimationFrame(raf);
+          raf = 0;
+          running = false;
+        }
+      },
+      { threshold: 0 }
+    );
+    io.observe(box);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    update();
+    return () => {
+      io.disconnect();
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, [boxRef]);
+}
+
 const features = [
   "120 beats de trap profissionais prontos para uso",
   "Type Leviano, Fab Godamn, Alee, Tchelo e mais",
@@ -298,6 +393,10 @@ export default function IndexPage() {
   // Palco 3D do hero (tilt da VSL) -- ver useHeroTilt acima.
   const heroStageRef = useRef<HTMLDivElement | null>(null);
   useHeroTilt(heroStageRef);
+
+  // Profundidade 3D da box ao rolar -- ver useBoxDepth acima.
+  const boxDepthRef = useRef<HTMLDivElement | null>(null);
+  useBoxDepth(boxDepthRef);
 
 
   const CONTAINER = "mx-auto w-full max-w-[1400px] px-6 md:px-10";
@@ -731,8 +830,10 @@ export default function IndexPage() {
                 <span className="supreme-sparkle" style={{ bottom: "14%", right: "12%", animationDelay: "1.8s" }} />
 
                 {/* Box do pack como protagonista do card: o visitante vê o
-                    produto antes do preço, em vez de um card só de texto. */}
-                <div className="relative mx-auto w-full max-w-[520px]">
+                    produto antes do preço, em vez de um card só de texto.
+                    .pack-offer-box-depth inclina e cresce a box conforme ela
+                    passa pela tela (vars --bx/--by/--bs do useBoxDepth). */}
+                <div ref={boxDepthRef} className="pack-offer-box-depth relative mx-auto w-full max-w-[520px]">
                   <BlackFridayBadge />
                   <img
                     src="/img/pack-120-beats-box-v2.webp"

@@ -1137,11 +1137,24 @@ html, body {
   filter: blur(1px);
   pointer-events: none;
 }
+/* Profundidade 3D da box ao rolar: o wrapper inclina ate ~5 graus e
+   cresce de 0.96 para 1 conforme passa pelo centro da tela (vars
+   --bx/--by/--bs escritas pelo hook useBoxDepth em Index.tsx). Sem JS,
+   as vars caem no fallback e a box fica reta e em tamanho normal. O
+   selo da Black Friday esta dentro do wrapper, entao acompanha a box.
+   A sombra tambem se move junto (--bshx). */
+.pack-offer-box-depth {
+  transform: perspective(1100px) rotateX(var(--bx, 0deg)) rotateY(var(--by, 0deg)) scale(var(--bs, 1));
+  will-change: transform;
+}
 .pack-offer-box {
   display: block;
   filter:
-    drop-shadow(0 28px 50px rgba(0, 0, 0, 0.85))
+    drop-shadow(var(--bshx, 0px) 28px 50px rgba(0, 0, 0, 0.85))
     drop-shadow(0 0 55px rgba(255, 196, 0, 0.16));
+}
+@media (prefers-reduced-motion: reduce) {
+  .pack-offer-box-depth { transform: none; }
 }
 
 /* Selo de urgencia da Black Friday: pilula vermelha compacta no canto
