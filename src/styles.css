@@ -1122,9 +1122,12 @@ html, body {
 }
 /* Brilho dourado da oferta que acompanha a rolagem (parallax): camada
    extra atras da box, deslocada devagar pela var --pgy (hook
-   useOfferParallax em Index.tsx). Sem JS, a var cai no fallback e o
-   brilho fica parado no lugar. O conteudo da secao fica acima dele
-   (z-index 1 no filho direto que nao e o brilho). */
+   useOfferParallax em Index.tsx) e intensificada junto com o zoom da
+   box (vars --bglow/--bgz do hook useBoxDepth: opacidade 0.55 -> 1 e
+   escala 0.90 -> 1.14 quando a box chega no centro da tela). Sem JS,
+   as vars caem no fallback e o brilho fica parado, em intensidade
+   normal. O conteudo da secao fica acima dele (z-index 1 no filho
+   direto que nao e o brilho). */
 .pack-offer-glow {
   position: absolute;
   left: 50%;
@@ -1132,11 +1135,12 @@ html, body {
   z-index: 0;
   width: min(720px, 120vw);
   height: 520px;
-  transform: translate(-50%, var(--pgy, 0px));
+  transform: translate(-50%, var(--pgy, 0px)) scale(var(--bgz, 1));
+  opacity: var(--bglow, 1);
   pointer-events: none;
   background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(255, 196, 0, 0.16), rgba(255, 200, 60, 0.05) 55%, transparent 70%);
   filter: blur(10px);
-  will-change: transform;
+  will-change: transform, opacity;
 }
 .pack-offer-bg > div:not(.pack-offer-glow) {
   position: relative;
@@ -1163,12 +1167,14 @@ html, body {
   z-index: 2;
   transform: translateY(var(--psy, 0px)) rotate(-16deg);
 }
-/* Profundidade 3D da box ao rolar: o wrapper inclina ate ~5 graus e
-   cresce de 0.96 para 1 conforme passa pelo centro da tela (vars
+/* Zoom da box em direcao a tela ao rolar: o wrapper cresce de 0.82
+   para 1.06 (com overshoot no centro da tela, assentando em 1)
+   conforme passa pela tela, com inclinacao leve de ate ~5 graus (vars
    --bx/--by/--bs escritas pelo hook useBoxDepth em Index.tsx). Sem JS,
    as vars caem no fallback e a box fica reta e em tamanho normal. O
    selo da Black Friday esta dentro do wrapper, entao acompanha a box.
-   A sombra tambem se move junto (--bshx). */
+   A sombra tambem se move junto (--bshx). A secao tem overflow-hidden,
+   entao o zoom nao cria rolagem horizontal. */
 .pack-offer-box-depth {
   transform: perspective(1100px) rotateX(var(--bx, 0deg)) rotateY(var(--by, 0deg)) scale(var(--bs, 1));
   will-change: transform;
@@ -1181,6 +1187,7 @@ html, body {
 }
 @media (prefers-reduced-motion: reduce) {
   .pack-offer-box-depth { transform: none; }
+  .pack-offer-glow { transform: translate(-50%, 0); opacity: 1; }
 }
 
 /* Selo de urgencia da Black Friday: pilula vermelha compacta no canto

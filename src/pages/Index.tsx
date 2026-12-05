@@ -175,19 +175,28 @@ function useHeroTilt(stageRef: React.RefObject<HTMLDivElement | null>) {
   }, [stageRef]);
 }
 
-// Profundidade 3D da box ao rolar (sem Three.js, sem dependencia nova):
-// a box inclina e cresce levemente conforme passa pela tela — rotateX/
-// rotateY de ate ~5 graus seguindo a posicao de rolagem, com scale de
-// 0.96 para 1 quando ela chega no centro da tela, e a sombra acompanha
-// o giro. O selo da Black Friday esta dentro do mesmo wrapper, entao
-// acompanha a box sem mudar de angulo sozinho. Tudo via CSS vars
-// escritas direto no elemento (rAF com lerp) — nenhum re-render por
-// frame. Respeita prefers-reduced-motion e pausa fora da tela. No
-// celular o efeito e ainda mais leve.
-function useBoxDepth(boxRef: React.RefObject<HTMLDivElement | null>) {
+// Zoom da box em direcao a tela ao rolar (sem Three.js, sem dependencia
+// nova): a box comeca pequena e distante (scale ~0.82) quando entra por
+// baixo, cresce ate passar levemente do tamanho final (scale ~1.06)
+// quando chega perto do centro da tela e assenta em 1 quando ja passou
+// — impossivel nao notar, inclusive no celular (o zoom nao e reduzido
+// no mobile). A inclinacao leve (rotateX/rotateY de ate ~5 graus) e a
+// sombra que se move junto continuam como profundidade de apoio. O
+// brilho dourado atras da box intensifica junto com o zoom (vars
+// --bglow/--bgz escritas na secao). O selo da Black Friday esta dentro
+// do mesmo wrapper, entao acompanha a box sem mudar de angulo sozinho.
+// Tudo via CSS vars escritas direto nos elementos (rAF com lerp) —
+// nenhum re-render por frame. Respeita prefers-reduced-motion e pausa
+// fora da tela. Sem JS, as vars caem no fallback e a box fica em
+// tamanho normal.
+function useBoxDepth(
+  boxRef: React.RefObject<HTMLDivElement | null>,
+  sectionRef: React.RefObject<HTMLElement | null>
+) {
   useEffect(() => {
     const box = boxRef.current;
     if (!box) return;
+    const section = sectionRef.current;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const coarse = window.matchMedia("(pointer: coarse)").matches;
     const maxRx = coarse ? 3 : 5;
@@ -197,12 +206,16 @@ function useBoxDepth(boxRef: React.RefObject<HTMLDivElement | null>) {
     let visible = true;
     let rx = 0;
     let ry = 0;
-    let bs = 0.96;
+    let bs = 0.82;
     let bshx = 0;
+    let bg = 0.55;
+    let bgz = 0.9;
     let targetRx = 0;
     let targetRy = 0;
-    let targetBs = 0.96;
+    let targetBs = 0.82;
     let targetBshx = 0;
+    let targetBg = 0.55;
+    let targetBgz = 0.9;
 
     const step = () => {
       raf = 0;
@@ -210,15 +223,23 @@ function useBoxDepth(boxRef: React.RefObject<HTMLDivElement | null>) {
       ry += (targetRy - ry) * 0.08;
       bs += (targetBs - bs) * 0.08;
       bshx += (targetBshx - bshx) * 0.08;
+      bg += (targetBg - bg) * 0.08;
+      bgz += (targetBgz - bgz) * 0.08;
       if (Math.abs(targetRx - rx) < 0.01) rx = targetRx;
       if (Math.abs(targetRy - ry) < 0.01) ry = targetRy;
       if (Math.abs(targetBs - bs) < 0.0005) bs = targetBs;
       if (Math.abs(targetBshx - bshx) < 0.05) bshx = targetBshx;
+      if (Math.abs(targetBg - bg) < 0.005) bg = targetBg;
+      if (Math.abs(targetBgz - bgz) < 0.0005) bgz = targetBgz;
       box.style.setProperty("--bx", rx.toFixed(2) + "deg");
       box.style.setProperty("--by", ry.toFixed(2) + "deg");
       box.style.setProperty("--bs", bs.toFixed(3));
       box.style.setProperty("--bshx", bshx.toFixed(1) + "px");
-      const settled = rx === targetRx && ry === targetRy && bs === targetBs && bshx === targetBshx;
+      if (section) {
+        section.style.setProperty("--bglow", bg.toFixed(3));
+        section.style.setProperty("--bgz", bgz.toFixed(3));
+      }
+      const settled = rx === targetRx && ry === targetRy && bs === targetBs && bshx === targetBshx && bg === targetBg && bgz === targetBgz;
       if (visible && !settled) {
         raf = requestAnimationFrame(step);
       } else {
@@ -232,7 +253,11 @@ function useBoxDepth(boxRef: React.RefObject<HTMLDivElement | null>) {
       }
     };
     // p: -1 quando a box esta abaixo do centro da tela, 0 no centro,
-    // +1 quando ja passou. Inclinacao e escala seguem esse progresso.
+    // +1 quando ja passou. Inclinacao, zoom e brilho seguem esse
+    // progresso. Zoom: 0.82 la embaixo, 1.06 com overshoot no centro
+    // e 1 assentado quando ja passou. Brilho: 0.55 de opacidade e
+    // escala 0.90 la embaixo, 1 e 1.14 no centro, 0.90 e 1.05 depois.
+    // O zoom e o mesmo no celular e no desktop.
     const update = () => {
       const rect = box.getBoundingClientRect();
       const vh = window.innerHeight;
@@ -240,8 +265,10 @@ function useBoxDepth(boxRef: React.RefObject<HTMLDivElement | null>) {
       const p = Math.max(-1, Math.min(1, (rect.top + rect.height / 2 - vh / 2) / vh));
       targetRx = p * maxRx;
       targetRy = -p * maxRy;
-      targetBs = 1 - 0.04 * Math.abs(p);
+      targetBs = p <= 0 ? 1.06 - 0.24 * -p : 1.06 - 0.06 * p;
       targetBshx = -targetRy * 2;
+      targetBg = p <= 0 ? 0.55 + 0.45 * (1 + p) : 1 - 0.1 * p;
+      targetBgz = p <= 0 ? 1.14 - 0.24 * -p : 1.14 - 0.09 * p;
       start();
     };
     const onScroll = () => update();
@@ -267,7 +294,7 @@ function useBoxDepth(boxRef: React.RefObject<HTMLDivElement | null>) {
       window.removeEventListener("resize", onScroll);
       if (raf) cancelAnimationFrame(raf);
     };
-  }, [boxRef]);
+  }, [boxRef, sectionRef]);
 }
 
 // Parallax da secao da oferta (sem dependencia nova): o brilho dourado,
@@ -485,13 +512,15 @@ export default function IndexPage() {
   const heroStageRef = useRef<HTMLDivElement | null>(null);
   useHeroTilt(heroStageRef);
 
-  // Profundidade 3D da box ao rolar -- ver useBoxDepth acima.
-  const boxDepthRef = useRef<HTMLDivElement | null>(null);
-  useBoxDepth(boxDepthRef);
-
   // Parallax da secao da oferta -- ver useOfferParallax acima.
   const offerSectionRef = useRef<HTMLElement | null>(null);
   useOfferParallax(offerSectionRef);
+
+  // Zoom da box em direcao a tela ao rolar -- ver useBoxDepth acima.
+  // (offerSectionRef declarado antes porque o hook escreve o brilho
+  // --bglow/--bgz na secao.)
+  const boxDepthRef = useRef<HTMLDivElement | null>(null);
+  useBoxDepth(boxDepthRef, offerSectionRef);
 
 
   const CONTAINER = "mx-auto w-full max-w-[1400px] px-6 md:px-10";
@@ -930,8 +959,10 @@ export default function IndexPage() {
 
                 {/* Box do pack como protagonista do card: o visitante vê o
                     produto antes do preço, em vez de um card só de texto.
-                    .pack-offer-box-depth inclina e cresce a box conforme ela
-                    passa pela tela (vars --bx/--by/--bs do useBoxDepth). */}
+                    .pack-offer-box-depth faz a box crescer em direcao a
+                    tela ao rolar (zoom 0.82 -> 1.06 com overshoot, vars
+                    --bx/--by/--bs do useBoxDepth) e o brilho dourado
+                    atras dela intensifica junto (--bglow/--bgz). */}
                 <div ref={boxDepthRef} className="pack-offer-box-depth relative mx-auto w-full max-w-[520px]">
                   <BlackFridayBadge />
                   <img
