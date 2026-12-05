@@ -336,6 +336,7 @@ export default function IndexPage() {
   // desconectava o observer antigo e podia deixar elementos travados em
   // opacity:0 pra sempre, mesmo ja tendo passado pela viewport.
   const revealObserverRef = useRef<IntersectionObserver | null>(null);
+  const offerRevealObserverRef = useRef<IntersectionObserver | null>(null);
   useEffect(() => {
     if (!revealObserverRef.current) {
       revealObserverRef.current = new IntersectionObserver(
@@ -354,8 +355,28 @@ export default function IndexPage() {
         { threshold: 0, rootMargin: "0px 0px 50% 0px" }
       );
     }
+    // Cascata da oferta (.reveal-offer): gatilho mais justo que o reveal
+    // geral. A margem de 50% faria a sequência terminar antes de o visitante
+    // ver o card; aqui a animação só começa quando o elemento de fato entra
+    // na tela (10% da dobra), então título, preço, bônus, CTA e pílulas
+    // aparecem um após o outro enquanto ele rola da box para baixo.
+    if (!offerRevealObserverRef.current) {
+      offerRevealObserverRef.current = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              (e.target as HTMLElement).classList.add("is-visible");
+              offerRevealObserverRef.current?.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0, rootMargin: "0px 0px -10% 0px" }
+      );
+    }
     const io = revealObserverRef.current;
-    document.querySelectorAll<HTMLElement>(".reveal").forEach((el) => io.observe(el));
+    document.querySelectorAll<HTMLElement>(".reveal:not(.reveal-offer)").forEach((el) => io.observe(el));
+    const oio = offerRevealObserverRef.current;
+    document.querySelectorAll<HTMLElement>(".reveal-offer").forEach((el) => oio.observe(el));
   }, [beats.length, proofImages.length]);
 
   // Rede de segurança do reveal. Num flick rápido (ou scroll por âncora) o
@@ -374,6 +395,7 @@ export default function IndexPage() {
         if (el.getBoundingClientRect().top < vh) {
           el.classList.add("is-visible");
           revealObserverRef.current?.unobserve(el);
+          offerRevealObserverRef.current?.unobserve(el);
         }
       });
       if (!document.querySelector(".reveal:not(.is-visible)")) desligar();
@@ -393,7 +415,13 @@ export default function IndexPage() {
     };
   }, [beats.length, proofImages.length]);
 
-  useEffect(() => () => revealObserverRef.current?.disconnect(), []);
+  useEffect(
+    () => () => {
+      revealObserverRef.current?.disconnect();
+      offerRevealObserverRef.current?.disconnect();
+    },
+    []
+  );
 
   // A VSL agora e arquivo estatico do proprio site (public/videos/vsl.mp4),
   // servido pelo Cloudflare junto com a pagina. Antes vinha do Supabase e a URL
@@ -717,11 +745,14 @@ export default function IndexPage() {
                   />
                 </div>
 
-                <h3 className="mt-6 text-3xl md:text-4xl font-black tracking-[0.08em]">
+                {/* Motion da oferta: cada informação abaixo da box entra com
+                    .reveal-offer + atraso escalonado quando o visitante rola.
+                    A box e o selo da Black Friday não animam — ficam fixos. */}
+                <h3 className="reveal-offer mt-6 text-3xl md:text-4xl font-black tracking-[0.08em]">
                   <span className="supreme-title">PACK 120 BEATS</span>
                 </h3>
 
-                <div className="mt-6 flex flex-col items-center gap-1">
+                <div className="reveal-offer mt-6 flex flex-col items-center gap-1" style={{ transitionDelay: "90ms" }}>
                   <span className="flex items-center gap-2">
                     <span className="text-lg md:text-xl font-bold text-[#d9c98e]/90 line-through decoration-destructive decoration-2">
                       de R$ 127
@@ -744,7 +775,7 @@ export default function IndexPage() {
                 {/* Bônus em dois chips lado a lado, em vez de uma caixa
                     dentro da outra: o valor agregado aparece num relance. */}
                 <div className="mt-6 max-w-md mx-auto">
-                  <p className="supreme-bonus-title justify-center">
+                  <p className="reveal-offer supreme-bonus-title justify-center" style={{ transitionDelay: "180ms" }}>
                     <span aria-hidden="true">🎁</span>
                     Bônus inclusos
                   </p>
@@ -753,7 +784,7 @@ export default function IndexPage() {
                       "Bônus 1: 28 presets pra Bandlab",
                       "Bônus 2: 28 presets vocais pra FL Studio",
                     ].map((f, i) => (
-                      <div key={i} className="supreme-bonus-card flex items-start gap-2">
+                      <div key={i} className="reveal-offer supreme-bonus-card flex items-start gap-2" style={{ transitionDelay: `${260 + i * 70}ms` }}>
                         <span className="supreme-bonus-tag" aria-hidden="true">
                           INCLUSO
                         </span>
@@ -766,7 +797,7 @@ export default function IndexPage() {
                   </div>
                 </div>
 
-                <div className="mt-8 flex flex-col items-center w-full">
+                <div className="reveal-offer mt-8 flex flex-col items-center w-full" style={{ transitionDelay: "400ms" }}>
                   <a
                     href={checkoutUrlSupreme}
                     onClick={() => anunciarCliqueDeCompra(PRECO_120, OFERTA_120)}
@@ -778,7 +809,7 @@ export default function IndexPage() {
                   </a>
                 </div>
                 {/* Formas de pagamento e entrega, logo abaixo do CTA. */}
-                <div className="mt-4 flex flex-wrap items-center justify-center gap-2" aria-label="Formas de pagamento e entrega">
+                <div className="reveal-offer mt-4 flex flex-wrap items-center justify-center gap-2" aria-label="Formas de pagamento e entrega" style={{ transitionDelay: "480ms" }}>
                   {["Pix", "Cartão", "Acesso imediato"].map((t) => (
                     <span
                       key={t}
@@ -788,16 +819,18 @@ export default function IndexPage() {
                     </span>
                   ))}
                 </div>
-                <div className="mx-auto mt-8 w-48 border-t border-dotted border-[#d9c98e]/50" aria-hidden="true" />
-                <p className="mt-4 text-xs text-[#d9c98e]">
-                  Garantia incondicional de 7 dias · Pagamento 100% seguro
-                </p>
                 {/* Formas de pagamento conferidas no checkout 10258: so Pix
                     e cartao de credito, em ate 6x sem juros -- sem boleto e
                     sem debito. */}
-                <p className="mt-2 text-xs text-[#d9c98e]/80">
-                  Pix com aprovação imediata · Cartão em até 6x sem juros
-                </p>
+                <div className="reveal-offer" style={{ transitionDelay: "560ms" }}>
+                  <div className="mx-auto mt-8 w-48 border-t border-dotted border-[#d9c98e]/50" aria-hidden="true" />
+                  <p className="mt-4 text-xs text-[#d9c98e]">
+                    Garantia incondicional de 7 dias · Pagamento 100% seguro
+                  </p>
+                  <p className="mt-2 text-xs text-[#d9c98e]/80">
+                    Pix com aprovação imediata · Cartão em até 6x sem juros
+                  </p>
+                </div>
               </div>
             </div>
           </div>

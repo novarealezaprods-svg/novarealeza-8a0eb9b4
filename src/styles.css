@@ -671,7 +671,8 @@ html, body {
    Transição curta de propósito: com 0.8s, quem rolava rápido via o card
    ainda transparente (preto sobre preto) no meio da tela. O gatilho também
    foi antecipado no observer — ver rootMargin em Index.tsx. */
-.reveal {
+.reveal,
+.reveal-offer {
   opacity: 0;
   transform: translateY(24px);
   transition: opacity 0.4s ease-out, transform 0.4s cubic-bezier(0.22,1,0.36,1);
@@ -680,12 +681,23 @@ html, body {
 .reveal.reveal-left { transform: translateX(-40px); }
 .reveal.reveal-right { transform: translateX(40px); }
 .reveal.reveal-zoom { transform: scale(0.92); }
-.reveal.is-visible {
+.reveal.is-visible,
+.reveal-offer.is-visible {
   opacity: 1;
   transform: translate(0,0) scale(1);
 }
+/* Cascata da oferta: os elementos abaixo da box usam .reveal-offer com
+   transitionDelay inline (90–560ms) para entrar um após o outro quando o
+   visitante rola. A box e o selo da Black Friday não levam a classe — ficam
+   fixos como estão. O gatilho é mais justo que o do .reveal geral (ver o
+   segundo observer em Index.tsx): com a margem de 50% do observer geral, a
+   sequência já teria terminado antes de o visitante ver o card. */
 @media (prefers-reduced-motion: reduce) {
-  .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .reveal, .reveal-offer { opacity: 1 !important; transform: none !important; transition: none !important; }
+}
+/* Sem JS, nada fica invisível: o reveal depende do observer. */
+@media (scripting: none) {
+  .reveal, .reveal-offer { opacity: 1 !important; transform: none !important; transition: none !important; }
 }
 
 /* Beat player dialog — denser open/close animation */
