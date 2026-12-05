@@ -941,9 +941,10 @@ export default function IndexPage() {
       </section>
 
       {/* Âncora de preço + Garantia + Oferta com bônus e CTA -- tudo em um
-          bloco só, logo abaixo da grade de prévias do hero. A oferta segue
-          o mockup: fundo preto com brilho dourado, sem nenhuma moldura
-          delimitando o card -- a box se mistura ao fundo. */}
+          bloco só, logo abaixo da grade de prévias do hero. A oferta agora
+          tem cara de card de compra: um painel único de vidro escuro com
+          borda dourada, com a box no topo e preço, bônus, botão e pílulas
+          dentro dele. */}
       <section ref={offerSectionRef} className="pack-offer-bg relative overflow-hidden py-10 md:py-14">
         {/* brilho dourado que acompanha a rolagem (parallax, .pack-offer-glow) */}
         <div className="pack-offer-glow" aria-hidden="true" />
@@ -953,9 +954,10 @@ export default function IndexPage() {
               impactar rápido, logo após o CTA do hero; garantia e âncora de
               preço vêm depois, como reforço. */}
           <div id="pack-basico" className="flex flex-col gap-6 max-w-2xl mx-auto items-stretch scroll-mt-20">
-            {/* Oferta única — sem moldura: só o conteúdo sobre o fundo
-                preto com brilho dourado, igual ao mockup. */}
-            <div id="oferta-suprema" className="pack-offer relative scroll-mt-20">
+            {/* Oferta única — painel de compra: box no topo e todo o
+                resto (título, preço, bônus, CTA e pílulas) dentro de um
+                único card de vidro escuro com borda dourada. */}
+            <div id="oferta-suprema" className="pack-offer supreme-purchase-card relative scroll-mt-20">
               <div className="relative text-center">
                 {/* Box do pack como protagonista do card: o visitante vê o
                     produto antes do preço, em vez de um card só de texto.
