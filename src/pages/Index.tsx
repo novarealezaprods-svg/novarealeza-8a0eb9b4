@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Card } from "@/components/ui/card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { Music2, Download, ShieldCheck, Star, Play, ChevronDown, Mail, Phone, Building2, User, Skull, Trophy, Zap, MessageCircle, FileCheck, ListMusic, ExternalLink, Instagram } from "lucide-react";
+import { Music2, Download, ShieldCheck, Star, Play, ChevronDown, Mail, Phone, Skull, Trophy, Zap, MessageCircle, FileCheck, ListMusic, ExternalLink } from "lucide-react";
 import { BeatPlayer, type BeatItem, pauseCurrent } from "@/components/BeatPlayer";
 import JudaChat from "@/components/JudaChat";
 import { normalizeDirectUrl } from "@/lib/normalize-url";
@@ -1219,89 +1219,6 @@ export default function IndexPage() {
         </div>
       </section>
 
-      <footer className="relative overflow-hidden border-t border-border/50 bg-background">
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/60 to-transparent" />
-
-        <div className={`${CONTAINER} relative py-8 md:py-10`}>
-          {/* Colunas: marca · contato · institucional */}
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-8 text-center md:text-left">
-            {/* Marca */}
-            <div className="flex flex-col items-center md:items-start gap-3">
-              <span className="flex items-center gap-2.5">
-                <img
-                  src={logoNovaRealeza}
-                  alt=""
-                  aria-hidden="true"
-                  className="h-8 w-auto"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <span className="text-lg font-black tracking-tight text-foreground">Nova Realeza</span>
-              </span>
-              <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">
-                Beats profissionais para artistas que querem soltar hits de verdade.
-              </p>
-            </div>
-
-            {/* Contato */}
-            <div className="flex flex-col items-center md:items-start gap-3">
-              <h4 className="text-xs font-bold uppercase tracking-widest text-white/70">
-                Contato
-              </h4>
-              <a
-                href="https://wa.me/5511989366001"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex min-h-[44px] items-center gap-2 text-sm text-foreground/90 transition-colors hover:text-primary"
-              >
-                <MessageCircle className="h-4 w-4 shrink-0 text-primary" />
-                <span className="font-medium">(11) 98936-6001</span>
-              </a>
-              <a
-                href="https://instagram.com/novarealezaprods"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex min-h-[44px] items-center gap-2 text-sm text-foreground/90 transition-colors hover:text-primary"
-              >
-                <Instagram className="h-4 w-4 shrink-0 text-primary" />
-                <span className="font-medium">@novarealezaprods</span>
-              </a>
-              <a
-                href="mailto:novarealezaprods@gmail.com"
-                className="flex min-h-[44px] items-center gap-2 text-sm text-foreground/90 transition-colors hover:text-primary break-all"
-              >
-                <Mail className="h-4 w-4 shrink-0 text-primary" />
-                <span className="font-medium">novarealezaprods@gmail.com</span>
-              </a>
-            </div>
-
-            {/* Institucional */}
-            <div className="flex flex-col items-center md:items-start gap-3">
-              <h4 className="text-xs font-bold uppercase tracking-widest text-white/70">
-                Informações
-              </h4>
-              <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                <User className="h-4 w-4 shrink-0 text-primary" />
-                <span>Cléber Marques Ernandes Filho</span>
-              </div>
-              <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                <Building2 className="h-4 w-4 shrink-0 text-primary" />
-                <span>CNPJ 51.800.800/0001-28</span>
-              </div>
-              <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                <FileCheck className="h-4 w-4 shrink-0 text-primary" />
-                <span>Licença assinada via Gov.br</span>
-              </div>
-            </div>
-          </div>
-
-          <div className="mx-auto mt-8 h-px w-full bg-gradient-to-r from-transparent via-border to-transparent" />
-
-          <p className="mt-5 text-center text-xs text-muted-foreground">
-            {`© ${new Date().getFullYear()} Nova Realeza. Todos os direitos reservados.`}
-          </p>
-        </div>
-      </footer>
       </main>
 
       {/* Só monta (e só baixa o chunk) depois que um beat é aberto */}
