@@ -643,9 +643,6 @@ export default function IndexPage() {
                 <span className="hero-trust-seal">✓ 7 dias de garantia</span>
                 <span className="hero-trust-seal">✓ 100% royalty free</span>
               </div>
-              <p className="hero-proof-line">
-                +120 artistas já lançando com o pack
-              </p>
             </div>
           </div>
 
