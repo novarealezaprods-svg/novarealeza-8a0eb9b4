@@ -2166,7 +2166,6 @@ html, body {
   text-align: center;
   text-wrap: balance;
 }
-.hero-headline-youtube { color: #ff3b30; }
 @media (min-width: 768px) {
   .hero-headline { font-size: 44px; max-width: 24ch; }
 }

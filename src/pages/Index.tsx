@@ -547,31 +547,22 @@ export default function IndexPage() {
               aprovado): contagem ao vivo, some quando o prazo acaba. */}
           <HeroBlackFridayChip />
 
-          {/* Headline VISIVEL (mockup aprovado): antes o H1 era sr-only e a
-              promessa nao aparecia pra ninguem -- so a VSL. O nome da oferta
-              continua num span sr-only dentro do H1 pra nao perder SEO. */}
+          {/* H1 agora é o antigo subtítulo: a headline "Seu som travou..."
+              saiu e o texto do pack virou o título principal, com o
+              destaque dourado mantido. O nome da oferta continua num span
+              sr-only dentro do H1 pra não perder SEO. Não há mais
+              subtítulo separado. */}
           <h1
             className="hero-fade hero-headline mx-auto"
             style={{ animationDelay: "80ms" }}
           >
             <span className="sr-only">{OFERTA_120} — </span>
-            Seu som travou no lançamento porque o beat é do{" "}
-            <span className="hero-headline-youtube">YouTube</span>
-          </h1>
-
-          {/* SUBTITULO (mockup aprovado): "Tenha um pack de 120..." -- "pack"
-              vende um produto completo, nao uma lista solta de arquivos. */}
-          <p
-            className="hero-fade mx-auto max-w-[32ch] text-[20px] md:text-[26px]"
-            style={{ fontWeight: 500, color: "#E5E5E5", lineHeight: 1.35, marginTop: 10, animationDelay: "200ms" }}
-          >
             Tenha um pack de{" "}
             <span style={{ color: "#ffc022", fontWeight: 800 }}>120 beats de trap em WAV</span>
             , liberados pra lançar em todas as plataformas.
-          </p>
+          </h1>
 
-          {/* VSL DEPOIS do subtitulo (mockup aprovado): a headline e o
-              subtitulo vendem em 2 segundos; a VSL prova o produto sem
+          {/* VSL DEPOIS do H1 (mockup aprovado): o H1 vende em 2 segundos; a VSL prova o produto sem
               empurrar o CTA e o preco pra baixo da dobra. Autoplay mudo,
               toque ativa o som -- ver VideoPreview.tsx. Video fonte e'
               1280x720 (16:9). Palco 3D leve (.hero-stage em styles.css):
