@@ -821,6 +821,17 @@ export default function IndexPage() {
                     <span className="relative z-10">QUERO MEUS 120 BEATS</span>
                   </a>
                 </div>
+                {/* Formas de pagamento e entrega, logo abaixo do CTA. */}
+                <div className="mt-4 flex flex-wrap items-center justify-center gap-2" aria-label="Formas de pagamento e entrega">
+                  {["Pix", "Cartão", "Acesso imediato"].map((t) => (
+                    <span
+                      key={t}
+                      className="inline-flex items-center rounded-full border border-[#d4af37]/40 bg-white/[0.03] px-3 py-1 text-[11px] font-bold tracking-wide text-[#f0d78c]"
+                    >
+                      {t}
+                    </span>
+                  ))}
+                </div>
                 <div className="mx-auto mt-8 w-48 border-t border-dotted border-[#d9c98e]/50" aria-hidden="true" />
                 <p className="mt-4 text-xs text-[#d9c98e]">
                   Garantia incondicional de 7 dias · Pagamento 100% seguro
