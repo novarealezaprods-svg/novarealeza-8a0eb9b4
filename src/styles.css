@@ -2191,16 +2191,26 @@ html, body {
 .hero-trust-seals {
   display: flex;
   justify-content: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 6px;
+  flex-wrap: nowrap;
+  gap: 6px;
+  margin-top: 2px;
 }
 .hero-trust-seal {
-  padding: 6px 9px;
+  padding: 4px 7px;
   border-radius: 999px;
   border: 1px solid #333333;
   color: #c9c9c9;
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 700;
   white-space: nowrap;
+}
+@media (min-width: 768px) {
+  .hero-trust-seals { gap: 8px; margin-top: 6px; }
+  .hero-trust-seal { padding: 6px 9px; font-size: 11px; }
+}
+/* Em telas muito estreitas os 3 selos precisam caber numa linha só:
+   fonte e padding ainda menores pra não estourar a lateral. */
+@media (max-width: 359px) {
+  .hero-trust-seals { gap: 4px; }
+  .hero-trust-seal { padding: 3px 6px; font-size: 9px; }
 }
