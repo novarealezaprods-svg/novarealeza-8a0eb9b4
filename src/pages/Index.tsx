@@ -96,7 +96,7 @@ function HeroBlackFridayChip() {
 // direto no elemento (rAF com lerp) -- nenhum re-render por frame. Respeita
 // prefers-reduced-motion e pausa fora da tela. As vars --rx/--ry (numeros,
 // em graus) alimentam o CSS em styles.css (.hero-tilt, .hero-glow,
-// .hero-shadow, .hero-speck).
+// .hero-shadow).
 function useHeroTilt(stageRef: React.RefObject<HTMLDivElement | null>) {
   useEffect(() => {
     const stage = stageRef.current;
@@ -575,8 +575,7 @@ export default function IndexPage() {
               empurrar o CTA e o preco pra baixo da dobra. Autoplay mudo,
               toque ativa o som -- ver VideoPreview.tsx. Video fonte e'
               1280x720 (16:9). Palco 3D leve (.hero-stage em styles.css):
-              perspective em volta da VSL, brilho dourado atras e poeira
-              flutuante. */}
+              perspective em volta da VSL e brilho dourado atras. */}
           <div
             ref={heroStageRef}
             className="hero-stage hero-fade-block w-full max-w-[640px] mx-auto"
@@ -584,16 +583,6 @@ export default function IndexPage() {
           >
             {/* Brilho dourado de fundo, um plano atras da VSL (translateZ -80px) */}
             <div className="hero-glow" aria-hidden="true" />
-            {/* Poeira dourada flutuante, cada ponto num plano de profundidade
-                diferente -- posicao/duracao por nth-child no CSS */}
-            <div className="hero-dust" aria-hidden="true">
-              <span className="hero-speck"><i /></span>
-              <span className="hero-speck"><i /></span>
-              <span className="hero-speck"><i /></span>
-              <span className="hero-speck"><i /></span>
-              <span className="hero-speck"><i /></span>
-              <span className="hero-speck"><i /></span>
-            </div>
             <div className="hero-tilt">
               <div className="hero-float">
                 <div

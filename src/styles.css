@@ -2157,8 +2157,8 @@ html, body {
    CSS 3D puro: perspective no palco, preserve-3d nas camadas, tilt via
    vars --rx/--ry (numeros, em graus) escritas por useHeroTilt em
    Index.tsx com rAF -- nenhum re-render por frame, sem Three.js e sem
-   dependencia nova. Brilho atras (translateZ -80px), poeira em planos
-   diferentes e VSL em translateZ(0). So transform/opacity: nao pesa o mobile. */
+   dependencia nova. Brilho atras (translateZ -80px) e VSL em
+   translateZ(0). So transform/opacity: nao pesa o mobile. */
 .hero-stage {
   position: relative;
   perspective: 1200px;
@@ -2195,40 +2195,6 @@ html, body {
   filter: blur(10px);
   transform: translateZ(-80px) scale(1.15) translate(calc(var(--ry, 0) * -2px), calc(var(--rx, 0) * 2px));
 }
-/* Poeira dourada: o span posiciona e faz o parallax por profundidade
-   (--depth), o <i> interno e' o ponto que flutua e pisca. */
-.hero-dust {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  transform-style: preserve-3d;
-}
-.hero-speck {
-  position: absolute;
-  width: 6px;
-  height: 6px;
-  transform: translate3d(calc(var(--ry, 0) * var(--depth, 1) * 1px), calc(var(--rx, 0) * var(--depth, 1) * -1px), calc(var(--depth, 1) * 14px));
-}
-.hero-speck i {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border-radius: 999px;
-  background: #ffd86b;
-  box-shadow: 0 0 8px 2px rgba(255, 214, 107, 0.55);
-  animation: hero-speck-bob var(--dur, 6s) ease-in-out var(--del, 0s) infinite;
-}
-@keyframes hero-speck-bob {
-  0%, 100% { transform: translateY(0); opacity: 0.35; }
-  50%      { transform: translateY(-9px); opacity: 0.9; }
-}
-.hero-speck:nth-child(1) { left: 2%; top: 12%; --depth: 1; --dur: 6s; --del: 0s; }
-.hero-speck:nth-child(2) { left: 88%; top: 8%; --depth: 2.5; --dur: 7.5s; --del: -1.2s; }
-.hero-speck:nth-child(3) { left: 94%; top: 62%; --depth: 1.5; --dur: 5.5s; --del: -2.4s; }
-.hero-speck:nth-child(4) { left: 6%; top: 78%; --depth: 3; --dur: 8s; --del: -0.6s; }
-.hero-speck:nth-child(5) { left: 48%; top: 4%; --depth: 2; --dur: 6.5s; --del: -3s; }
-.hero-speck:nth-child(6) { left: 70%; top: 88%; --depth: 1.2; --dur: 7s; --del: -1.8s; }
 /* Sombra sob a VSL: desloca no sentido oposto ao tilt */
 .hero-shadow {
   position: absolute;
@@ -2243,7 +2209,7 @@ html, body {
   transform: translate(calc(var(--ry, 0) * -2.5px), calc(var(--rx, 0) * 1.5px));
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero-float, .hero-speck i { animation: none; }
+  .hero-float { animation: none; }
   .hero-tilt { transform: none; }
 }
 
