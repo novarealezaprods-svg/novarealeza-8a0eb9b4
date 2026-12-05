@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Card } from "@/components/ui/card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { Check, Music2, Download, ShieldCheck, Star, Play, ChevronDown, Mail, Phone, Building2, User, Skull, Trophy, Zap, MessageCircle, FileCheck, ListMusic, ExternalLink, Instagram } from "lucide-react";
+import { Music2, AudioWaveform, Download, ShieldCheck, Star, Play, ChevronDown, Mail, Phone, Building2, User, Skull, Trophy, Zap, MessageCircle, FileCheck, ListMusic, ExternalLink, Instagram } from "lucide-react";
 import { BeatPlayer, type BeatItem, pauseCurrent } from "@/components/BeatPlayer";
 import JudaChat from "@/components/JudaChat";
 import { normalizeDirectUrl } from "@/lib/normalize-url";
@@ -777,17 +777,20 @@ export default function IndexPage() {
                   </span>
                 </div>
 
-                <div className="mt-10 space-y-4 text-left max-w-md mx-auto">
+                <div className="mt-10 space-y-3 text-left max-w-md mx-auto">
                   {[
-                    "120 beats de trap",
-                    "Mixados em alta qualidade",
-                    "100% Royalty Free — Spotify, TikTok, Insta etc",
+                    { icon: Music2, title: "120 beats de trap", sub: "hard, crank, plugg, hood" },
+                    { icon: AudioWaveform, title: "Mixados em alta qualidade", sub: "prontos pra gravar" },
+                    { icon: ShieldCheck, title: "100% Royalty Free", sub: "Spotify, TikTok, Instagram e mais" },
                   ].map((f, i) => (
-                    <div key={i} className="supreme-feature">
-                      <span className="supreme-feature-check">
-                        <Check />
+                    <div key={i} className="supreme-feature-card">
+                      <span className="supreme-feature-icon" aria-hidden="true">
+                        <f.icon />
                       </span>
-                      <span className="text-balance">{f}</span>
+                      <span className="min-w-0">
+                        <span className="supreme-feature-title">{f.title}</span>
+                        <span className="supreme-feature-sub">{f.sub}</span>
+                      </span>
                     </div>
                   ))}
                 </div>
