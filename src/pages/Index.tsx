@@ -947,11 +947,6 @@ export default function IndexPage() {
       <section ref={offerSectionRef} className="pack-offer-bg relative overflow-hidden py-10 md:py-14">
         {/* brilho dourado que acompanha a rolagem (parallax, .pack-offer-glow) */}
         <div className="pack-offer-glow" aria-hidden="true" />
-        {/* faixas de luz dourada do fundo, como no mockup — a rotação
-            vive no CSS (.pack-offer-streak), que soma o deslocamento do
-            parallax (--psy) sem brigar com o estilo inline */}
-        <span className="pack-offer-streak" style={{ top: "7%", left: "-12%" }} aria-hidden="true" />
-        <span className="pack-offer-streak" style={{ bottom: "9%", right: "-14%" }} aria-hidden="true" />
         <div className={CONTAINER}>
           {/* BLOCO 2 — Card de Compra (oferta única: 120 beats de trap).
               Só existe o pack completo agora. Fica em primeiro no bloco pra
@@ -962,12 +957,6 @@ export default function IndexPage() {
                 preto com brilho dourado, igual ao mockup. */}
             <div id="oferta-suprema" className="pack-offer relative scroll-mt-20">
               <div className="relative text-center">
-                {/* sparkles decorativos */}
-                <span className="supreme-sparkle" style={{ top: "8%", left: "6%", animationDelay: "0s" }} />
-                <span className="supreme-sparkle" style={{ top: "12%", right: "8%", animationDelay: "0.6s" }} />
-                <span className="supreme-sparkle" style={{ bottom: "10%", left: "10%", animationDelay: "1.2s" }} />
-                <span className="supreme-sparkle" style={{ bottom: "14%", right: "12%", animationDelay: "1.8s" }} />
-
                 {/* Box do pack como protagonista do card: o visitante vê o
                     produto antes do preço, em vez de um card só de texto.
                     .pack-offer-box-depth faz a box crescer em direcao a
