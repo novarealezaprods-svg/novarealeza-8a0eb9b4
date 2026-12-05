@@ -270,6 +270,97 @@ function useBoxDepth(boxRef: React.RefObject<HTMLDivElement | null>) {
   }, [boxRef]);
 }
 
+// Parallax da secao da oferta (sem dependencia nova): o brilho dourado,
+// a poeira e as faixas de luz se movem mais devagar que o conteudo
+// enquanto o visitante rola — o fundo desliza devagar e o brilho atras
+// da box acompanha a rolagem, dando profundidade. Tudo via CSS vars
+// escritas direto na secao (rAF com lerp), so transform e
+// background-position, sem reflow. Respeita prefers-reduced-motion e
+// pausa fora da tela. No celular o deslocamento e ainda menor.
+function useOfferParallax(sectionRef: React.RefObject<HTMLElement | null>) {
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const coarse = window.matchMedia("(pointer: coarse)").matches;
+    const maxGlow = coarse ? 18 : 32;
+    const maxDust = coarse ? 30 : 60;
+    const maxStreak = coarse ? 8 : 16;
+    let raf = 0;
+    let running = false;
+    let visible = true;
+    let gy = 0;
+    let dy = 0;
+    let sy = 0;
+    let targetGy = 0;
+    let targetDy = 0;
+    let targetSy = 0;
+
+    const step = () => {
+      raf = 0;
+      gy += (targetGy - gy) * 0.08;
+      dy += (targetDy - dy) * 0.08;
+      sy += (targetSy - sy) * 0.08;
+      if (Math.abs(targetGy - gy) < 0.05) gy = targetGy;
+      if (Math.abs(targetDy - dy) < 0.05) dy = targetDy;
+      if (Math.abs(targetSy - sy) < 0.05) sy = targetSy;
+      section.style.setProperty("--pgy", gy.toFixed(1) + "px");
+      section.style.setProperty("--pdy", dy.toFixed(1) + "px");
+      section.style.setProperty("--psy", sy.toFixed(1) + "px");
+      const settled = gy === targetGy && dy === targetDy && sy === targetSy;
+      if (visible && !settled) {
+        raf = requestAnimationFrame(step);
+      } else {
+        running = false;
+      }
+    };
+    const start = () => {
+      if (!running && visible) {
+        running = true;
+        raf = requestAnimationFrame(step);
+      }
+    };
+    // p: 0 quando a secao entra por baixo, 1 quando sai por cima.
+    // O brilho e as faixas descem junto com a rolagem (mais devagar que
+    // o conteudo) e a poeira sobe no sentido oposto — taxas diferentes
+    // dao a sensacao de camadas com profundidade.
+    const update = () => {
+      const rect = section.getBoundingClientRect();
+      const vh = window.innerHeight;
+      if (rect.bottom < 0 || rect.top > vh) return;
+      const p = Math.max(0, Math.min(1, (vh - rect.top) / (vh + rect.height)));
+      const centered = p * 2 - 1;
+      targetGy = centered * maxGlow;
+      targetDy = -centered * maxDust;
+      targetSy = centered * maxStreak;
+      start();
+    };
+    const onScroll = () => update();
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        if (visible) update();
+        else if (raf) {
+          cancelAnimationFrame(raf);
+          raf = 0;
+          running = false;
+        }
+      },
+      { threshold: 0 }
+    );
+    io.observe(section);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    update();
+    return () => {
+      io.disconnect();
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, [sectionRef]);
+}
+
 const features = [
   "120 beats de trap profissionais prontos para uso",
   "Type Leviano, Fab Godamn, Alee, Tchelo e mais",
@@ -397,6 +488,10 @@ export default function IndexPage() {
   // Profundidade 3D da box ao rolar -- ver useBoxDepth acima.
   const boxDepthRef = useRef<HTMLDivElement | null>(null);
   useBoxDepth(boxDepthRef);
+
+  // Parallax da secao da oferta -- ver useOfferParallax acima.
+  const offerSectionRef = useRef<HTMLElement | null>(null);
+  useOfferParallax(offerSectionRef);
 
 
   const CONTAINER = "mx-auto w-full max-w-[1400px] px-6 md:px-10";
@@ -809,10 +904,14 @@ export default function IndexPage() {
           bloco só, logo abaixo da grade de prévias do hero. A oferta segue
           o mockup: fundo preto com brilho dourado, sem nenhuma moldura
           delimitando o card -- a box se mistura ao fundo. */}
-      <section className="pack-offer-bg relative overflow-hidden py-10 md:py-14">
-        {/* faixas de luz dourada do fundo, como no mockup */}
-        <span className="pack-offer-streak" style={{ top: "7%", left: "-12%", transform: "rotate(-16deg)" }} aria-hidden="true" />
-        <span className="pack-offer-streak" style={{ bottom: "9%", right: "-14%", transform: "rotate(-16deg)" }} aria-hidden="true" />
+      <section ref={offerSectionRef} className="pack-offer-bg relative overflow-hidden py-10 md:py-14">
+        {/* brilho dourado que acompanha a rolagem (parallax, .pack-offer-glow) */}
+        <div className="pack-offer-glow" aria-hidden="true" />
+        {/* faixas de luz dourada do fundo, como no mockup — a rotação
+            vive no CSS (.pack-offer-streak), que soma o deslocamento do
+            parallax (--psy) sem brigar com o estilo inline */}
+        <span className="pack-offer-streak" style={{ top: "7%", left: "-12%" }} aria-hidden="true" />
+        <span className="pack-offer-streak" style={{ bottom: "9%", right: "-14%" }} aria-hidden="true" />
         <div className={CONTAINER}>
           {/* BLOCO 2 — Card de Compra (oferta única: 120 beats de trap).
               Só existe o pack completo agora. Fica em primeiro no bloco pra
