@@ -842,13 +842,24 @@ export default function IndexPage() {
             </div>
           </div>
 
-          {/* LEGENDA DO GRID -- fora do H1, imediatamente acima do grid */}
-          <p
-            className="hero-fade uppercase text-center text-[12px]"
-            style={{ letterSpacing: "0.08em", color: "#A3A3A3", marginTop: 28, animationDelay: "520ms" }}
-          >
-            Ouça algumas prévias
-          </p>
+          {/* LEGENDA DO GRID -- fora do H1, imediatamente acima do grid.
+              Título com presença: branco, em negrito, com "prévias" em
+              dourado e linha dourada abaixo (o cinza #A3A3A3 de antes
+              sumia no fundo preto). */}
+          <div className="hero-fade text-center" style={{ marginTop: 28, animationDelay: "520ms" }}>
+            <p
+              className="uppercase text-[14px] md:text-base"
+              style={{ letterSpacing: "0.08em", color: "#FFFFFF", fontWeight: 800 }}
+            >
+              Ouça algumas{" "}
+              <span style={{ color: "#FFC400" }}>prévias</span>
+            </p>
+            <div
+              className="mx-auto mt-2 h-[3px] w-16 rounded-full"
+              style={{ background: "#FFC400" }}
+              aria-hidden="true"
+            />
+          </div>
 
           {/* Grade de prévias dos beats. Segura o id="ouca-antes" que a barra
               sticky observa pra saber se o usuário já passou dessa área --

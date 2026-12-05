@@ -417,7 +417,7 @@ export function BeatPlayer({
   return (
     <div
       ref={cardRef}
-      className="beat-card-anim group relative flex flex-col justify-between text-left transition-all duration-200 hover:-translate-y-1 p-3 md:p-5 aspect-square"
+      className="beat-card-anim group relative flex flex-col justify-between text-left transition-all duration-200 hover:-translate-y-1 p-3 pt-5 md:p-5 md:pt-7 aspect-square"
       style={{
         background: "#111111",
         border: `1px solid ${isPlaying ? "#FFC400" : "#222222"}`,
@@ -470,16 +470,25 @@ export function BeatPlayer({
         }}
       />
 
+      {/* Título do beat: antes era `truncate` numa linha só, colado no topo
+          do card (o nome aparecia cortado no celular). Agora quebra em até
+          2 linhas com line-height folgado e mais respiro, então o nome
+          inteiro cabe sem cortar. */}
       <div
-        className="relative z-[1] text-center text-white truncate text-[12px] md:text-base self-center"
+        className="relative z-[1] text-center text-white text-[12px] md:text-base self-center"
         style={{
           fontWeight: 700,
           textTransform: "uppercase",
           textShadow: "0 1px 4px rgba(0,0,0,0.9)",
           background: "rgba(0,0,0,0.5)",
-          padding: "4px 8px",
+          padding: "6px 10px",
           borderRadius: 6,
           maxWidth: "100%",
+          lineHeight: 1.35,
+          display: "-webkit-box",
+          WebkitLineClamp: 2,
+          WebkitBoxOrient: "vertical",
+          overflow: "hidden",
         }}
       >
         {name}
