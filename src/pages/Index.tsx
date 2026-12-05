@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Card } from "@/components/ui/card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { Music2, AudioWaveform, Download, ShieldCheck, Star, Play, ChevronDown, Mail, Phone, Building2, User, Skull, Trophy, Zap, MessageCircle, FileCheck, ListMusic, ExternalLink, Instagram } from "lucide-react";
+import { Music2, Download, ShieldCheck, Star, Play, ChevronDown, Mail, Phone, Building2, User, Skull, Trophy, Zap, MessageCircle, FileCheck, ListMusic, ExternalLink, Instagram } from "lucide-react";
 import { BeatPlayer, type BeatItem, pauseCurrent } from "@/components/BeatPlayer";
 import JudaChat from "@/components/JudaChat";
 import { normalizeDirectUrl } from "@/lib/normalize-url";
@@ -783,24 +783,6 @@ export default function IndexPage() {
                   <span className="mt-1.5 inline-flex items-center rounded-full border border-[#d4af37]/50 bg-[#d4af37]/10 px-3 py-1 text-xs font-bold text-[#f0d78c]">
                     6x de R$ 7,98 sem juros
                   </span>
-                </div>
-
-                <div className="mt-10 space-y-3 text-left max-w-md mx-auto">
-                  {[
-                    { icon: Music2, title: "120 beats de trap", sub: "hard, crank, plugg, hood" },
-                    { icon: AudioWaveform, title: "Mixados em alta qualidade", sub: "prontos pra gravar" },
-                    { icon: ShieldCheck, title: "100% Royalty Free", sub: "Spotify, TikTok, Instagram e mais" },
-                  ].map((f, i) => (
-                    <div key={i} className="supreme-feature-card">
-                      <span className="supreme-feature-icon" aria-hidden="true">
-                        <f.icon />
-                      </span>
-                      <span className="min-w-0">
-                        <span className="supreme-feature-title">{f.title}</span>
-                        <span className="supreme-feature-sub">{f.sub}</span>
-                      </span>
-                    </div>
-                  ))}
                 </div>
 
                 {/* Bônus em dois chips lado a lado, em vez de uma caixa
