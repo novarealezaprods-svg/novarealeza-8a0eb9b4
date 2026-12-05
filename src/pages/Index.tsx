@@ -722,6 +722,154 @@ export default function IndexPage() {
         </div>
       </section>
 
+      {/* Âncora de preço + Garantia + Oferta com bônus e CTA -- tudo em um
+          bloco só, logo abaixo da grade de prévias do hero. A oferta segue
+          o mockup: fundo preto com brilho dourado, sem nenhuma moldura
+          delimitando o card -- a box se mistura ao fundo. */}
+      <section className="pack-offer-bg relative overflow-hidden py-10 md:py-14">
+        {/* faixas de luz dourada do fundo, como no mockup */}
+        <span className="pack-offer-streak" style={{ top: "7%", left: "-12%", transform: "rotate(-16deg)" }} aria-hidden="true" />
+        <span className="pack-offer-streak" style={{ bottom: "9%", right: "-14%", transform: "rotate(-16deg)" }} aria-hidden="true" />
+        <div className={CONTAINER}>
+          {/* BLOCO 2 — Card de Compra (oferta única: 120 beats de trap).
+              Só existe o pack completo agora. Fica em primeiro no bloco pra
+              impactar rápido, logo após o CTA do hero; garantia e âncora de
+              preço vêm depois, como reforço. */}
+          <div id="pack-basico" className="flex flex-col gap-6 max-w-2xl mx-auto items-stretch scroll-mt-20">
+            {/* Oferta única — sem moldura: só o conteúdo sobre o fundo
+                preto com brilho dourado, igual ao mockup. */}
+            <div id="oferta-suprema" className="pack-offer relative scroll-mt-20">
+              <div className="relative text-center">
+                {/* sparkles decorativos */}
+                <span className="supreme-sparkle" style={{ top: "8%", left: "6%", animationDelay: "0s" }} />
+                <span className="supreme-sparkle" style={{ top: "12%", right: "8%", animationDelay: "0.6s" }} />
+                <span className="supreme-sparkle" style={{ bottom: "10%", left: "10%", animationDelay: "1.2s" }} />
+                <span className="supreme-sparkle" style={{ bottom: "14%", right: "12%", animationDelay: "1.8s" }} />
+
+                {/* Box do pack como protagonista do card: o visitante vê o
+                    produto antes do preço, em vez de um card só de texto. */}
+                <div className="relative mx-auto w-full max-w-[520px]">
+                  <BlackFridayBadge />
+                  <img
+                    src="/img/pack-120-beats-box-v2.webp"
+                    alt="Caixa do Pack 120 Beats de Trap — colagem em preto e branco com os dizeres Pack 120 Beats"
+                    className="pack-offer-box w-full"
+                    loading="lazy"
+                    decoding="async"
+                    width="1204"
+                    height="1440"
+                  />
+                </div>
+
+                <h3 className="mt-6 text-3xl md:text-4xl font-black tracking-[0.08em]">
+                  <span className="supreme-title">PACK 120 BEATS</span>
+                </h3>
+
+                <div className="mt-6 flex flex-col items-center gap-1">
+                  <span className="text-lg md:text-xl font-bold text-[#d9c98e]/90 line-through decoration-destructive decoration-2">
+                    de R$ 127
+                  </span>
+                  <span className="supreme-price text-5xl md:text-6xl font-black leading-none">
+                    R$ 47,90
+                  </span>
+                  <span className="text-[11px] text-[#d9c98e]/80">
+                    R$ 0,40 por beat
+                  </span>
+                </div>
+
+                <div className="mt-10 space-y-4 text-left max-w-md mx-auto">
+                  {[
+                    "120 beats de trap",
+                    "Mixados em alta qualidade",
+                    "100% Royalty Free — Spotify, TikTok, Insta etc",
+                  ].map((f, i) => (
+                    <div key={i} className="supreme-feature">
+                      <span className="supreme-feature-check">
+                        <Check />
+                      </span>
+                      <span className="text-balance">{f}</span>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Bônus em dois chips lado a lado, em vez de uma caixa
+                    dentro da outra: o valor agregado aparece num relance. */}
+                <div className="mt-6 max-w-md mx-auto">
+                  <p className="supreme-bonus-title justify-center">
+                    <span aria-hidden="true">🎁</span>
+                    Bônus inclusos
+                  </p>
+                  <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3 text-left">
+                    {[
+                      "Bônus 1: 28 presets pra Bandlab",
+                      "Bônus 2: 28 presets vocais pra FL Studio",
+                    ].map((f, i) => (
+                      <div key={i} className="supreme-bonus-card flex items-start gap-2">
+                        <span className="supreme-feature-gift" aria-hidden="true">
+                          🎁
+                        </span>
+                        <span className="text-sm font-bold leading-snug text-[#fff8e0]">{f}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="mt-8 flex flex-col items-center w-full">
+                  <a
+                    href={checkoutUrlSupreme}
+                    onClick={() => anunciarCliqueDeCompra(PRECO_120, OFERTA_120)}
+                    className="supreme-cta inline-flex w-full max-w-md items-center justify-center no-underline"
+                  >
+                    <span className="supreme-cta-shine" aria-hidden="true" />
+                    <Download className="h-4 w-4 mr-2 relative z-10" />
+                    <span className="relative z-10">QUERO MEUS 120 BEATS</span>
+                  </a>
+                </div>
+                <div className="mx-auto mt-8 w-48 border-t border-dotted border-[#d9c98e]/50" aria-hidden="true" />
+                <p className="mt-4 text-xs text-[#d9c98e]">
+                  Garantia incondicional de 7 dias · Pagamento 100% seguro
+                </p>
+                {/* Formas de pagamento conferidas no checkout 10258: so Pix
+                    e cartao de credito, em ate 6x sem juros -- sem boleto e
+                    sem debito. */}
+                <p className="mt-2 text-xs text-[#d9c98e]/80">
+                  Pix com aprovação imediata · Cartão em até 6x sem juros
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-10 max-w-3xl mx-auto reveal">
+            <div className="relative overflow-hidden rounded-3xl border border-[#d4af37]/50 bg-gradient-to-br from-[#1a1408] via-card/80 to-[#1a1408] p-6 md:p-10 shadow-[0_0_60px_-15px_rgba(212,175,55,0.4)]">
+              <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_top_right,rgba(212,175,55,0.15),transparent_60%)]" />
+              <div className="relative flex flex-col md:flex-row items-center gap-6 md:gap-8 text-center md:text-left">
+                <img
+                  src={garantia7Dias}
+                  alt="Selo dourado de garantia de 7 dias - satisfação garantida ou seu dinheiro de volta"
+                  className="w-36 h-36 md:w-44 md:h-44 flex-shrink-0 drop-shadow-[0_0_25px_rgba(212,175,55,0.5)]"
+                  loading="lazy"
+                  decoding="async"
+                  width="176"
+                  height="176"
+                />
+                <div className="flex-1 flex flex-col items-center md:items-start gap-3">
+                  <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#d4af37]/15 border border-[#d4af37]/40 text-[#f0d78c] text-xs font-bold uppercase tracking-wider">
+                    <ShieldCheck className="w-3.5 h-3.5" />
+                    Risco zero
+                  </span>
+                  <h3 className="text-2xl md:text-4xl font-black tracking-tight leading-tight">
+                    Garantia de <span className="text-[#f0d78c]">7 Dias</span>
+                  </h3>
+                  <p className="text-sm md:text-base text-muted-foreground max-w-lg">
+                    Sua compra é <span className="text-white font-semibold">100% protegida</span>. Se em até 7 dias você não ficar satisfeito com a qualidade dos beats, devolvemos <span className="text-white font-semibold">todo o seu dinheiro</span> — sem perguntas, sem burocracia. O risco é todo nosso.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Licença de verdade */}
       <section className="py-10 md:py-14 bg-background border-t border-border/50">
         <div className={CONTAINER}>
@@ -933,154 +1081,6 @@ export default function IndexPage() {
               ))}
             </div>
           )}
-        </div>
-      </section>
-
-      {/* Âncora de preço + Garantia + Oferta com bônus e CTA -- tudo em um
-          bloco só, logo abaixo da grade de prévias do hero. A oferta segue
-          o mockup: fundo preto com brilho dourado, sem nenhuma moldura
-          delimitando o card -- a box se mistura ao fundo. */}
-      <section className="pack-offer-bg relative overflow-hidden py-10 md:py-14">
-        {/* faixas de luz dourada do fundo, como no mockup */}
-        <span className="pack-offer-streak" style={{ top: "7%", left: "-12%", transform: "rotate(-16deg)" }} aria-hidden="true" />
-        <span className="pack-offer-streak" style={{ bottom: "9%", right: "-14%", transform: "rotate(-16deg)" }} aria-hidden="true" />
-        <div className={CONTAINER}>
-          {/* BLOCO 2 — Card de Compra (oferta única: 120 beats de trap).
-              Só existe o pack completo agora. Fica em primeiro no bloco pra
-              impactar rápido, logo após o CTA do hero; garantia e âncora de
-              preço vêm depois, como reforço. */}
-          <div id="pack-basico" className="flex flex-col gap-6 max-w-2xl mx-auto items-stretch scroll-mt-20">
-            {/* Oferta única — sem moldura: só o conteúdo sobre o fundo
-                preto com brilho dourado, igual ao mockup. */}
-            <div id="oferta-suprema" className="pack-offer relative scroll-mt-20">
-              <div className="relative text-center">
-                {/* sparkles decorativos */}
-                <span className="supreme-sparkle" style={{ top: "8%", left: "6%", animationDelay: "0s" }} />
-                <span className="supreme-sparkle" style={{ top: "12%", right: "8%", animationDelay: "0.6s" }} />
-                <span className="supreme-sparkle" style={{ bottom: "10%", left: "10%", animationDelay: "1.2s" }} />
-                <span className="supreme-sparkle" style={{ bottom: "14%", right: "12%", animationDelay: "1.8s" }} />
-
-                {/* Box do pack como protagonista do card: o visitante vê o
-                    produto antes do preço, em vez de um card só de texto. */}
-                <div className="relative mx-auto w-full max-w-[520px]">
-                  <BlackFridayBadge />
-                  <img
-                    src="/img/pack-120-beats-box-v2.webp"
-                    alt="Caixa do Pack 120 Beats de Trap — colagem em preto e branco com os dizeres Pack 120 Beats"
-                    className="pack-offer-box w-full"
-                    loading="lazy"
-                    decoding="async"
-                    width="1204"
-                    height="1440"
-                  />
-                </div>
-
-                <h3 className="mt-6 text-3xl md:text-4xl font-black tracking-[0.08em]">
-                  <span className="supreme-title">PACK 120 BEATS</span>
-                </h3>
-
-                <div className="mt-6 flex flex-col items-center gap-1">
-                  <span className="text-lg md:text-xl font-bold text-[#d9c98e]/90 line-through decoration-destructive decoration-2">
-                    de R$ 127
-                  </span>
-                  <span className="supreme-price text-5xl md:text-6xl font-black leading-none">
-                    R$ 47,90
-                  </span>
-                  <span className="text-[11px] text-[#d9c98e]/80">
-                    R$ 0,40 por beat
-                  </span>
-                </div>
-
-                <div className="mt-10 space-y-4 text-left max-w-md mx-auto">
-                  {[
-                    "120 beats de trap",
-                    "Mixados em alta qualidade",
-                    "100% Royalty Free — Spotify, TikTok, Insta etc",
-                  ].map((f, i) => (
-                    <div key={i} className="supreme-feature">
-                      <span className="supreme-feature-check">
-                        <Check />
-                      </span>
-                      <span className="text-balance">{f}</span>
-                    </div>
-                  ))}
-                </div>
-
-                {/* Bônus em dois chips lado a lado, em vez de uma caixa
-                    dentro da outra: o valor agregado aparece num relance. */}
-                <div className="mt-6 max-w-md mx-auto">
-                  <p className="supreme-bonus-title justify-center">
-                    <span aria-hidden="true">🎁</span>
-                    Bônus inclusos
-                  </p>
-                  <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3 text-left">
-                    {[
-                      "Bônus 1: 28 presets pra Bandlab",
-                      "Bônus 2: 28 presets vocais pra FL Studio",
-                    ].map((f, i) => (
-                      <div key={i} className="supreme-bonus-card flex items-start gap-2">
-                        <span className="supreme-feature-gift" aria-hidden="true">
-                          🎁
-                        </span>
-                        <span className="text-sm font-bold leading-snug text-[#fff8e0]">{f}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="mt-8 flex flex-col items-center w-full">
-                  <a
-                    href={checkoutUrlSupreme}
-                    onClick={() => anunciarCliqueDeCompra(PRECO_120, OFERTA_120)}
-                    className="supreme-cta inline-flex w-full max-w-md items-center justify-center no-underline"
-                  >
-                    <span className="supreme-cta-shine" aria-hidden="true" />
-                    <Download className="h-4 w-4 mr-2 relative z-10" />
-                    <span className="relative z-10">QUERO MEUS 120 BEATS</span>
-                  </a>
-                </div>
-                <div className="mx-auto mt-8 w-48 border-t border-dotted border-[#d9c98e]/50" aria-hidden="true" />
-                <p className="mt-4 text-xs text-[#d9c98e]">
-                  Garantia incondicional de 7 dias · Pagamento 100% seguro
-                </p>
-                {/* Formas de pagamento conferidas no checkout 10258: so Pix
-                    e cartao de credito, em ate 6x sem juros -- sem boleto e
-                    sem debito. */}
-                <p className="mt-2 text-xs text-[#d9c98e]/80">
-                  Pix com aprovação imediata · Cartão em até 6x sem juros
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div className="mt-10 max-w-3xl mx-auto reveal">
-            <div className="relative overflow-hidden rounded-3xl border border-[#d4af37]/50 bg-gradient-to-br from-[#1a1408] via-card/80 to-[#1a1408] p-6 md:p-10 shadow-[0_0_60px_-15px_rgba(212,175,55,0.4)]">
-              <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_top_right,rgba(212,175,55,0.15),transparent_60%)]" />
-              <div className="relative flex flex-col md:flex-row items-center gap-6 md:gap-8 text-center md:text-left">
-                <img
-                  src={garantia7Dias}
-                  alt="Selo dourado de garantia de 7 dias - satisfação garantida ou seu dinheiro de volta"
-                  className="w-36 h-36 md:w-44 md:h-44 flex-shrink-0 drop-shadow-[0_0_25px_rgba(212,175,55,0.5)]"
-                  loading="lazy"
-                  decoding="async"
-                  width="176"
-                  height="176"
-                />
-                <div className="flex-1 flex flex-col items-center md:items-start gap-3">
-                  <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#d4af37]/15 border border-[#d4af37]/40 text-[#f0d78c] text-xs font-bold uppercase tracking-wider">
-                    <ShieldCheck className="w-3.5 h-3.5" />
-                    Risco zero
-                  </span>
-                  <h3 className="text-2xl md:text-4xl font-black tracking-tight leading-tight">
-                    Garantia de <span className="text-[#f0d78c]">7 Dias</span>
-                  </h3>
-                  <p className="text-sm md:text-base text-muted-foreground max-w-lg">
-                    Sua compra é <span className="text-white font-semibold">100% protegida</span>. Se em até 7 dias você não ficar satisfeito com a qualidade dos beats, devolvemos <span className="text-white font-semibold">todo o seu dinheiro</span> — sem perguntas, sem burocracia. O risco é todo nosso.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
         </div>
       </section>
 
