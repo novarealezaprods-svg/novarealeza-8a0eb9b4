@@ -810,12 +810,15 @@ export default function IndexPage() {
                     <span aria-hidden="true">🎁</span>
                     Bônus inclusos
                   </p>
-                  <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3 text-left">
+                  <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3 text-left">
                     {[
                       "Bônus 1: 28 presets pra Bandlab",
                       "Bônus 2: 28 presets vocais pra FL Studio",
                     ].map((f, i) => (
                       <div key={i} className="supreme-bonus-card flex items-start gap-2">
+                        <span className="supreme-bonus-tag" aria-hidden="true">
+                          INCLUSO
+                        </span>
                         <span className="supreme-feature-gift" aria-hidden="true">
                           🎁
                         </span>
