@@ -1178,6 +1178,8 @@ export default function IndexPage() {
         </div>
       </section>
 
+      <p className="py-8 text-center text-sm text-muted-foreground">Você viu tudo</p>
+
       {/* CTA de fechamento — sem isso, todo o conteudo que mais convence
           (garantia, licenca, avaliacoes, antes/depois, FAQ) vinha depois do
           ultimo botao de compra da pagina, sem nenhuma chance de conversao.
