@@ -69,26 +69,6 @@ function BlackFridayBadge() {
   );
 }
 
-// Chip de timer da Black Friday no topo da hero (mockup aprovado): mesma
-// contagem ao vivo do selo do card, mas numa pilula vermelha SEM a rotacao
-// de 3deg -- essa inclinacao e so do selo da box, nao mexer nele. Some
-// sozinho quando o prazo acaba (mesma constante BLACK_FRIDAY_END).
-function HeroBlackFridayChip() {
-  const countdown = useBlackFridayCountdown();
-  if (!countdown) return null;
-  return (
-    <div
-      className="hero-fade hero-bf-chip"
-      role="timer"
-      aria-label={`Faltam ${countdown} para acabar a Black Friday`}
-      style={{ animationDelay: "0ms" }}
-    >
-      <span>Black Friday termina em</span>
-      <span className="bf-time tabular-nums">{countdown}</span>
-    </div>
-  );
-}
-
 // Palco 3D leve do hero (sem Three.js, sem dependencia nova): a VSL inclina
 // ate ~7deg seguindo o ponteiro no desktop e a rolagem no celular, com
 // flutuacao automatica quando nao ha interacao. Tudo via CSS vars escritas
@@ -531,9 +511,6 @@ export default function IndexPage() {
           />
         </header>
         <div className={`${CONTAINER} text-center flex flex-col items-center`}>
-          {/* Chip de timer da Black Friday no topo da hero (mockup
-              aprovado): contagem ao vivo, some quando o prazo acaba. */}
-          <HeroBlackFridayChip />
 
           {/* H1 agora é o antigo subtítulo: a headline "Seu som travou..."
               saiu e o texto do pack virou o título principal, com o
