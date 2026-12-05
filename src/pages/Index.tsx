@@ -1180,47 +1180,6 @@ export default function IndexPage() {
 
       <p className="py-8 text-center text-sm text-muted-foreground">Você viu tudo</p>
 
-      {/* CTA de fechamento — sem isso, todo o conteudo que mais convence
-          (garantia, licenca, avaliacoes, antes/depois, FAQ) vinha depois do
-          ultimo botao de compra da pagina, sem nenhuma chance de conversao.
-          Painel "liquid glass" dourado: vidro escuro com blur e uma fita
-          liquida dourada fluindo atras do conteudo (so CSS, sem WebGL). */}
-      <section className="py-10 md:py-14 border-t border-border/50 bg-card/20">
-        <div className={`${CONTAINER} max-w-xl text-center reveal`}>
-          <div className="liquid-glass-cta">
-            <span className="liquid-glass-ribbon" aria-hidden="true" />
-            <span className="liquid-glass-ribbon liquid-glass-ribbon-2" aria-hidden="true" />
-            <span className="liquid-glass-glow" aria-hidden="true" />
-            <div className="liquid-glass-content">
-              <h2 className="text-2xl md:text-4xl font-black tracking-tight text-white leading-tight">
-                Já viu o suficiente. <span className="text-primary">Bora gravar?</span>
-              </h2>
-              <div className="mt-6 flex flex-col items-center w-full">
-                <a
-                  href={checkoutUrlSupreme}
-                  onClick={() => anunciarCliqueDeCompra(PRECO_120, OFERTA_120)}
-                  className="supreme-cta inline-flex items-center justify-center no-underline"
-                >
-                  <span className="supreme-cta-shine" aria-hidden="true" />
-                  <Download className="h-4 w-4 mr-2 relative z-10" />
-                  <span className="relative z-10">QUERO MEUS 120 BEATS</span>
-                </a>
-              </div>
-              <p className="mt-5 text-sm font-bold text-[#f0d78c]">
-                R$ 47,90 · pagamento único
-              </p>
-              <p className="mt-3 text-xs text-muted-foreground flex items-center justify-center gap-1.5">
-                <ShieldCheck className="h-3.5 w-3.5 text-primary" />
-                Garantia incondicional de 7 dias · Pagamento 100% seguro
-              </p>
-              <p className="mt-2 text-xs text-muted-foreground">
-                Pix com aprovação imediata · Cartão em até 6x sem juros
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
       </main>
 
       {/* Só monta (e só baixa o chunk) depois que um beat é aberto */}
