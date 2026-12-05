@@ -3,7 +3,6 @@ import { Card } from "@/components/ui/card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Music2, Download, ShieldCheck, Star, Play, ChevronDown, ChevronRight, Mail, Phone, Skull, Trophy, Zap, MessageCircle, FileCheck, ListMusic, ExternalLink } from "lucide-react";
 import { BeatPlayer, type BeatItem, pauseCurrent } from "@/components/BeatPlayer";
-import JudaChat from "@/components/JudaChat";
 import { normalizeDirectUrl } from "@/lib/normalize-url";
 import { VideoPreview } from "@/components/VideoPreview";
 import prova1 from "@/assets/proof-images/prova-1.webp";
@@ -315,22 +314,11 @@ export default function IndexPage() {
   const [openBeatIndex, setOpenBeatIndex] = useState<number | null>(null);
   const [playlists, setPlaylists] = useState<{ id: string; name: string; url: string }[]>([]);
   const [showStickyCta, setShowStickyCta] = useState(false);
-  const [showJudaFab, setShowJudaFab] = useState(false);
 
   // Palco 3D do hero (tilt da VSL) -- ver useHeroTilt acima.
   const heroStageRef = useRef<HTMLDivElement | null>(null);
   useHeroTilt(heroStageRef);
 
-  // Botao flutuante do Judá (chat): só aparece depois que a pessoa rola
-  // um pouco, pra não competir com o CTA principal logo na abertura.
-  // Antes era o botão do WhatsApp; o WhatsApp continua no rodapé, na
-  // seção "Como você vai receber" e como saída dentro do chat.
-  useEffect(() => {
-    const update = () => setShowJudaFab(window.scrollY > 600);
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    return () => window.removeEventListener("scroll", update);
-  }, []);
 
   const CONTAINER = "mx-auto w-full max-w-[1400px] px-6 md:px-10";
 
@@ -1227,13 +1215,6 @@ export default function IndexPage() {
       )}
 
 
-      {showJudaFab && (
-        <JudaChat
-          checkoutUrl={checkoutUrlSupreme}
-          onBuyClick={() => anunciarCliqueDeCompra(PRECO_120, OFERTA_120)}
-          aboveBar={showStickyCta}
-        />
-      )}
 
       {licenseZoomOpen && (
         <div
