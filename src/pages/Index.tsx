@@ -766,14 +766,22 @@ export default function IndexPage() {
                 </h3>
 
                 <div className="mt-6 flex flex-col items-center gap-1">
-                  <span className="text-lg md:text-xl font-bold text-[#d9c98e]/90 line-through decoration-destructive decoration-2">
-                    de R$ 127
+                  <span className="flex items-center gap-2">
+                    <span className="text-lg md:text-xl font-bold text-[#d9c98e]/90 line-through decoration-destructive decoration-2">
+                      de R$ 127
+                    </span>
+                    <span className="inline-flex items-center rounded-full bg-[#00FF7F]/10 border border-[#00FF7F]/40 px-2.5 py-0.5 text-[11px] font-black uppercase tracking-wide text-[#00FF7F]">
+                      Economize R$ 79,10
+                    </span>
                   </span>
                   <span className="supreme-price text-5xl md:text-6xl font-black leading-none">
                     R$ 47,90
                   </span>
                   <span className="text-[11px] text-[#d9c98e]/80">
                     R$ 0,40 por beat
+                  </span>
+                  <span className="mt-1.5 inline-flex items-center rounded-full border border-[#d4af37]/50 bg-[#d4af37]/10 px-3 py-1 text-xs font-bold text-[#f0d78c]">
+                    6x de R$ 7,98 sem juros
                   </span>
                 </div>
 
