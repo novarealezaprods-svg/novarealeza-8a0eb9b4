@@ -24,10 +24,10 @@ const BeatCarouselDialog = lazy(() => import("@/components/BeatCarouselDialog"))
 const PRECO_120 = 47.9;
 const OFERTA_120 = "Pack 120 Beats de Trap";
 
-// Fim da Black Friday estendida: domingo, 6 de dezembro de 2026, 23h59
+// Fim da Black Friday estendida: quinta-feira, 10 de dezembro de 2026, 23h59
 // (horario de Brasilia). O selo de urgencia no card some sozinho quando
 // o prazo acaba -- pra trocar a data, basta mudar esta linha.
-const BLACK_FRIDAY_END = new Date("2026-12-06T23:59:59-03:00");
+const BLACK_FRIDAY_END = new Date("2026-12-10T23:59:59-03:00");
 
 // Contagem regressiva ao vivo da Black Friday ("2d 20h 14m 33s").
 // Retorna null quando o prazo acaba, pra o selo sumir do card.
