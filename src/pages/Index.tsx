@@ -528,7 +528,7 @@ export default function IndexPage() {
             <span className="sr-only">{OFERTA_120} — </span>
             Tenha um pack de{" "}
             <span style={{ color: "#ffc022", fontWeight: 800 }}>120 beats de trap em WAV</span>
-            , liberados pra lançar em todas as plataformas.
+            , liberados pra lançar em <span style={{ color: "#00FF7F", fontWeight: 800 }}>todas as plataformas</span>.
           </h1>
 
           {/* VSL DEPOIS do H1 (mockup aprovado): o H1 vende em 2 segundos; a VSL prova o produto sem
@@ -580,7 +580,7 @@ export default function IndexPage() {
             <div className="mt-3 flex flex-col items-center gap-2 text-center">
               <p className="font-bold text-white">
                 <span className="font-medium text-[#A3A3A3] line-through text-base md:text-lg">De R$ 127</span>{" "}
-                por <span className="hero-price-large text-primary">R$ 47,90</span>
+                por <span className="hero-price-large" style={{ color: "#00FF7F" }}>R$ 47,90</span>
               </p>
               <p className="hero-price-chip">
                 R$ 0,40 por beat • 6x de R$ 7,98 sem juros
