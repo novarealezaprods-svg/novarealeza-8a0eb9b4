@@ -507,26 +507,19 @@ export default function IndexPage() {
             fundo preto, o gradiente esverdeado do topo do hero criava uma
             emenda de cor visível na divisa entre os dois. */}
         <header className="top-bar w-full flex items-center justify-center pt-3 pb-4 md:pt-8 md:pb-8">
-          {/* Gorro de Natal no leao (temporario): SVG em codigo por cima da
-              logo original — o arquivo logo-nova-realeza.webp nao foi alterado */}
-          <span className="logo-natal">
-            <img
-              src={logoNovaRealeza}
-              alt="Nova Realeza"
-              className="top-bar-logo h-12 md:h-16 w-auto"
-              loading="eager"
-              decoding="sync"
-              fetchPriority="high"
-              width="946"
-              height="424"
-            />
-            <svg className="logo-santa-hat" viewBox="0 0 120 92" aria-hidden="true">
-              <path d="M10 70 C16 46 36 24 60 15 C76 9 92 11 97 21 C101 29 94 37 83 43 C69 51 46 60 28 67 C19 70 12 72 10 70 Z" fill="#D92B2B" />
-              <path d="M16 62 C24 42 42 26 62 18" stroke="rgba(255,255,255,0.28)" strokeWidth="3" strokeLinecap="round" fill="none" />
-              <circle cx="99" cy="22" r="10" fill="#FFFFFF" />
-              <rect x="8" y="66" width="74" height="17" rx="8.5" fill="#FFFFFF" />
-            </svg>
-          </span>
+          {/* Logo de Natal (temporario): versao media com o gorro ja
+              embutido no arquivo — o gorro em SVG por cima foi removido
+              pra nao duplicar. Tirar junto com a neve quando o Natal passar. */}
+          <img
+            src={logoNovaRealeza}
+            alt="Nova Realeza"
+            className="top-bar-logo h-12 md:h-16 w-auto"
+            loading="eager"
+            decoding="sync"
+            fetchPriority="high"
+            width="1100"
+            height="546"
+          />
         </header>
         <div className={`${CONTAINER} text-center flex flex-col items-center`}>
 
