@@ -498,9 +498,10 @@ export default function IndexPage() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      {/* Neve de Natal (temporario): flocos caindo sobre o fundo preto */}
+      {/* Neve de Natal (temporario): flocos caindo ATRAS de todo o conteudo
+          (a camada .snowfall tem z-index 0 e o <main> fica por cima) */}
       <Snowfall />
-      <main>
+      <main className="relative z-[1]">
       <section className="hero-section relative overflow-hidden pt-4 pb-6 md:pt-8 md:pb-8" style={{ backgroundImage: "var(--gradient-hero)" }}>
         {/* Logo dentro da própria seção do hero: como header separado com
             fundo preto, o gradiente esverdeado do topo do hero criava uma
