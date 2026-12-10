@@ -6,6 +6,7 @@ import { BeatPlayer, type BeatItem, pauseCurrent } from "@/components/BeatPlayer
 import { normalizeDirectUrl } from "@/lib/normalize-url";
 import { VideoPreview } from "@/components/VideoPreview";
 import { Snowfall } from "@/components/Snowfall";
+import { ChristmasGiftPopup } from "@/components/ChristmasGiftPopup";
 import prova1 from "@/assets/proof-images/prova-1.webp";
 import prova2 from "@/assets/proof-images/prova-2.webp";
 import prova3 from "@/assets/proof-images/prova-3.webp";
@@ -295,6 +296,23 @@ export default function IndexPage() {
   const [openBeatIndex, setOpenBeatIndex] = useState<number | null>(null);
   const [playlists, setPlaylists] = useState<{ id: string; name: string; url: string }[]>([]);
   const [showStickyCta, setShowStickyCta] = useState(false);
+
+  // Presente de Natal (temporário): o visitante já ouviu as prévias no
+  // anúncio — prévias é o que vende, é lei. Não faz sentido exigir que
+  // ele ouça 2 prévias de novo na LP pra ganhar o presente. Abre após
+  // 10s na página, uma única vez por sessão, pausando o áudio se tiver
+  // tocando na hora.
+  const [giftOpen, setGiftOpen] = useState(false);
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (window.sessionStorage.getItem("natal-presente-mostrado")) return;
+    const id = window.setTimeout(() => {
+      window.sessionStorage.setItem("natal-presente-mostrado", "1");
+      pauseCurrent();
+      setGiftOpen(true);
+    }, 10000);
+    return () => window.clearTimeout(id);
+  }, []);
 
   // Palco 3D do hero (tilt da VSL) -- ver useHeroTilt acima.
   const heroStageRef = useRef<HTMLDivElement | null>(null);
@@ -1209,6 +1227,11 @@ export default function IndexPage() {
       )}
 
 
+
+      {/* Presente de Natal (temporário): abre na 2ª prévia distinta ouvida,
+          uma vez por sessão. Preço e checkout dentro do componente são
+          PLACEHOLDER — confirmar o valor antes de publicar. */}
+      <ChristmasGiftPopup open={giftOpen} onClose={() => setGiftOpen(false)} />
 
       {licenseZoomOpen && (
         <div
