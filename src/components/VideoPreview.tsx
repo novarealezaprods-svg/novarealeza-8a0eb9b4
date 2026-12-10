@@ -235,14 +235,13 @@ export function VideoPreview({ url, poster }: { url: string; poster?: string }) 
           <button
             type="button"
             onClick={ativar}
-            aria-label="Assistir com som"
+            aria-label="Reproduzir vídeo"
             className="vsl-gold-btn"
           >
             <span className="vsl-gold-btn-icon">
               <span className="vsl-gold-btn-ring" aria-hidden="true" />
               <Play className="h-6 w-6 relative" fill="currentColor" />
             </span>
-            <span className="vsl-gold-btn-label">Assistir com som</span>
           </button>
         )}
       </div>
@@ -278,7 +277,7 @@ export function VideoPreview({ url, poster }: { url: string; poster?: string }) 
             )}
             {expandedPlayBlocked && !expandedError && (
               <div className="vsl-play-hint" aria-hidden="true">
-                Toque em play para assistir com som
+                Toque em play para ativar o som
               </div>
             )}
             <button type="button" onClick={fechar} aria-label="Fechar vídeo" className="vsl-close-btn">

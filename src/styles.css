@@ -1541,15 +1541,16 @@ html, body {
    VideoPreview.tsx) -- a secao do hero tem overflow-hidden, e no Safari
    do iPhone isso faz position:fixed de um descendente ficar preso aquela
    caixa em vez da tela real. So' o portal escapa disso de verdade. */
-/* Botao dourado com ROTULO visivel ("Assistir com som"), nao so' icone:
-   fica no canto inferior direito do video -- o centro livre deixa o
-   rosto dele aparecendo no poster (antes o circulo + rotulo cobriam
-   o rosto). Icone menor (52px) em linha com o rotulo, como um chip
-   flutuante; o video inteiro continua clicavel pra abrir com som. */
+/* Botao dourado so' com icone (sem rotulo de texto):
+   fica centralizado na parte de baixo do video -- a regiao de baixo
+   nao esconde o rosto dele no poster (antes o circulo no meio do
+   video cobria o rosto). Icone de 52px como chip flutuante; o video
+   inteiro continua clicavel pra abrir com som. */
 .vsl-gold-btn {
   position: absolute;
-  right: 12px;
+  left: 50%;
   bottom: 12px;
+  transform: translateX(-50%);
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -1574,17 +1575,6 @@ html, body {
 }
 .vsl-gold-btn:hover .vsl-gold-btn-icon { transform: scale(1.07); }
 .vsl-gold-btn:active .vsl-gold-btn-icon { transform: scale(0.95); }
-.vsl-gold-btn-label {
-  background: rgba(0, 0, 0, 0.65);
-  color: #fff;
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 1;
-  white-space: nowrap;
-  padding: 7px 12px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-}
 .vsl-gold-btn-ring {
   position: absolute;
   inset: -10px;

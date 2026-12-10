@@ -552,8 +552,8 @@ export default function IndexPage() {
             style={{ animationDelay: "80ms" }}
           >
             <span className="sr-only">{OFERTA_120} — </span>
-            Tenha um pack de{" "}
-            <span style={{ color: "#ffc022", fontWeight: 800 }}>120 beats de trap em WAV</span>
+            tenha um pack de{" "}
+            <span style={{ color: "#ffc022", fontWeight: 800 }}>120 beats de trap em wav</span>
             , liberados pra lançar em <span style={{ color: "#2563EB", fontWeight: 800, textShadow: "0 0 22px rgba(59,130,246,0.55)" }}>todas as plataformas</span>.
           </h1>
 
