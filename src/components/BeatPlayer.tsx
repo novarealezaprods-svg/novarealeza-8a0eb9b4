@@ -310,17 +310,17 @@ export function BeatPlayer({
   displayName,
   genre,
   onOpen,
-  onHeard,
+  onPreviewClick,
 }: {
   beat: BeatItem;
   index?: number;
   displayName?: string;
   genre?: string;
   onOpen?: (index: number) => void;
-  // Disparado uma única vez por card, depois de 5s de áudio tocando de
-  // verdade. O Index usa pra contar prévias distintas ouvidas (presente
-  // de Natal). Se pausar antes dos 5s, o timer recomeça no próximo play.
-  onHeard?: () => void;
+  // Disparado no clique no play do card (não por tempo ouvindo). O Index
+  // usa pra contar prévias distintas clicadas (presente de Natal: abre
+  // o pop-up no clique da 3ª prévia distinta).
+  onPreviewClick?: () => void;
 }) {
   const snap = useSyncExternalStore(subscribe, getSnapshot, getSnapshot);
   const [resolvedUrl, setResolvedUrl] = useState<string>("");
@@ -334,22 +334,6 @@ export function BeatPlayer({
   const isLoading = snap.loadingUrl === resolvedUrl && !snap.isPlaying;
   const isPlaying = isActive && snap.isPlaying;
   const hasError = snap.errorUrl === resolvedUrl;
-
-  // "Ouviu a prévia": 5s tocando -> onHeard uma única vez por card.
-  const heardFiredRef = useRef(false);
-  const onHeardRef = useRef(onHeard);
-  onHeardRef.current = onHeard;
-  useEffect(() => {
-    heardFiredRef.current = false;
-  }, [resolvedUrl]);
-  useEffect(() => {
-    if (!isPlaying || heardFiredRef.current) return;
-    const timer = setTimeout(() => {
-      heardFiredRef.current = true;
-      onHeardRef.current?.();
-    }, 5000);
-    return () => clearTimeout(timer);
-  }, [isPlaying]);
 
   // Liga o visualizer sozinho, mudo, conforme o card entra na tela ao rolar
   // a pagina -- em vez de todos ligarem de uma vez, cada um espera sua vez
@@ -417,6 +401,9 @@ export function BeatPlayer({
       pauseCurrent();
       return;
     }
+    // Clique no play conta na hora — o pop-up do presente abre no clique
+    // da 3ª prévia distinta, sem esperar o áudio tocar.
+    onPreviewClick?.();
     playUrl(resolvedUrl, beat.startAt ?? 0);
   };
 

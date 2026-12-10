@@ -297,22 +297,23 @@ export default function IndexPage() {
   const [playlists, setPlaylists] = useState<{ id: string; name: string; url: string }[]>([]);
   const [showStickyCta, setShowStickyCta] = useState(false);
 
-  // Presente de Natal (temporário): o visitante já ouviu as prévias no
-  // anúncio — prévias é o que vende, é lei. Não faz sentido exigir que
-  // ele ouça 2 prévias de novo na LP pra ganhar o presente. Abre após
-  // 10s na página, uma única vez por sessão, pausando o áudio se tiver
-  // tocando na hora.
+  // Presente de Natal (temporário): o pop-up só vem depois que o
+  // visitante clicar na TERCEIRA prévia distinta — no clique, abre
+  // automaticamente, uma única vez por sessão, pausando o áudio. Não é
+  // por tempo na página nem por ouvir X segundos: é o clique na 3ª.
   const [giftOpen, setGiftOpen] = useState(false);
-  useEffect(() => {
+  const clickedPreviewUrlsRef = useRef<Set<string>>(new Set());
+  const handlePreviewClick = (url: string) => {
     if (typeof window === "undefined") return;
     if (window.sessionStorage.getItem("natal-presente-mostrado")) return;
-    const id = window.setTimeout(() => {
-      window.sessionStorage.setItem("natal-presente-mostrado", "1");
-      pauseCurrent();
-      setGiftOpen(true);
-    }, 10000);
-    return () => window.clearTimeout(id);
-  }, []);
+    const clicked = clickedPreviewUrlsRef.current;
+    if (clicked.has(url)) return;
+    clicked.add(url);
+    if (clicked.size < 3) return;
+    window.sessionStorage.setItem("natal-presente-mostrado", "1");
+    pauseCurrent();
+    setGiftOpen(true);
+  };
 
   // Palco 3D do hero (tilt da VSL) -- ver useHeroTilt acima.
   const heroStageRef = useRef<HTMLDivElement | null>(null);
@@ -659,6 +660,7 @@ export default function IndexPage() {
                       displayName={meta.name}
                       genre={meta.genre}
                       onOpen={(idx) => setOpenBeatIndex(idx)}
+                      onPreviewClick={() => handlePreviewClick(normalizeDirectUrl(b.url))}
                     />
                   );
                 })}
@@ -1228,9 +1230,8 @@ export default function IndexPage() {
 
 
 
-      {/* Presente de Natal (temporário): abre na 2ª prévia distinta ouvida,
-          uma vez por sessão. Preço e checkout dentro do componente são
-          PLACEHOLDER — confirmar o valor antes de publicar. */}
+      {/* Presente de Natal (temporário): abre no clique da 3ª prévia
+          distinta, uma vez por sessão. Preço R$ 29,90 confirmado. */}
       <ChristmasGiftPopup open={giftOpen} onClose={() => setGiftOpen(false)} />
 
       {licenseZoomOpen && (

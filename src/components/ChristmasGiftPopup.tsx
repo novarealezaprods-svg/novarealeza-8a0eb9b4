@@ -1,24 +1,24 @@
 // Presente de Natal — pop-up do Papai Noel do Trap (temporário, tirar
 // quando o Natal passar, junto com a neve e o gorro do leão).
 //
-// Abre uma única vez por sessão, após 10s na página (ver Index.tsx).
-// O visitante já ouviu as prévias no anúncio — prévias é o que vende —
-// então o presente não é condicionado a ouvir prévia de novo na LP.
+// Abre uma única vez por sessão, no clique na TERCEIRA prévia distinta
+// (ver Index.tsx: conta cliques em URLs distintas e abre na 3ª).
 //
-// Checkout real da promoção, criado na KawaiPay pelo Chrome em 2026-12-10
-// 20:39: produto "Presente de Natal - Pack 120" (KS10745), R$ 29,90,
-// checkout 10760. Produto original (KS10243, R$ 47,90, checkout 10258)
-// preservado, sem alteração.
+// Checkout real da promoção: link enviado pelo Cleber em 2026-12-10
+// 20:44 — checkout original 10258 com preço personalizado de R$ 29,90
+// (?price=a5fa7c54-d05f-4401-af5c-541fb1f8069f), conferido no Chrome:
+// cobra R$ 29,90, Pix e cartão, e mantém o bump de stems de R$ 14,90
+// como opcional. O produto aparece com o nome original
+// ("120 Beats de Trap"), não "Presente de Natal - Pack 120".
+// (Existe também o checkout separado 10760 / KS10745 criado pelo Chrome
+// às 20:39; não usado — o link do Cleber é o oficial do presente.)
 // Preço do presente confirmado pelo Cleber em 2026-12-10 20:34: R$ 29,90.
-// O CHECKOUT_URL_NATAL abaixo continua PROVISÓRIO (checkout normal 10258,
-// que cobra R$ 47,90) — não publicar até trocar pelo checkout real da
-// promoção de Natal de R$ 29,90 criado na KawaiPay.
-// O link do CTA aponta para o checkout real da promoção (10760).
 import { useEffect } from "react";
 import papaiNoelDoTrap from "@/assets/papai-noel-do-trap.jpg";
 
-// Checkout da promoção de Natal de R$ 29,90 (produto KS10745).
-const CHECKOUT_URL_NATAL = "https://app.kawaipay.com/checkout/10760";
+// Checkout da promoção de Natal de R$ 29,90 (link do Cleber).
+const CHECKOUT_URL_NATAL =
+  "https://app.kawaipay.com/checkout/10258?price=a5fa7c54-d05f-4401-af5c-541fb1f8069f";
 
 // Preço confirmado pelo Cleber em 2026-12-10 20:34.
 const PRECO_PRESENTE_NATAL = "R$ 29,90";
@@ -86,9 +86,9 @@ export function ChristmasGiftPopup({
         </h2>
 
         <p className="mt-3 text-sm leading-relaxed" style={{ color: "#D4D4D4" }}>
-          O Papai Noel do Trap passou por aqui: você já ouviu as prévias
-          no anúncio, então ganhou um presente de Natal — o Pack 120 Beats
-          de Trap com um preço especial, só pra quem chegou até aqui.
+          O Papai Noel do Trap passou por aqui: você clicou em 3 prévias
+          e ganhou um presente de Natal — o Pack 120 Beats de Trap com um
+          preço especial, só pra quem chegou até aqui.
         </p>
 
         <p className="mt-4">
