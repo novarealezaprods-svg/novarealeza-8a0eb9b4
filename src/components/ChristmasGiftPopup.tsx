@@ -3,6 +3,8 @@
 //
 // Abre uma única vez por sessão, no clique na TERCEIRA prévia distinta
 // (ver Index.tsx: conta cliques em URLs distintas e abre na 3ª).
+// O texto diz que ele OUVIU as 3 prévias AQUI NO SITE — não no anúncio
+// (ordem do Cleber 20:50). A figurinha é grande de propósito (h-52).
 //
 // Checkout real da promoção: link enviado pelo Cleber em 2026-12-10
 // 20:44 — checkout original 10258 com preço personalizado de R$ 29,90
@@ -53,7 +55,7 @@ export function ChristmasGiftPopup({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-[420px] rounded-2xl p-6 pt-5 text-center"
+        className="relative w-full max-w-[420px] max-h-[92vh] overflow-y-auto rounded-2xl p-6 pt-5 text-center"
         style={{
           background: "#111111",
           border: "1px solid #FFC400",
@@ -74,8 +76,8 @@ export function ChristmasGiftPopup({
           alt="Papai Noel do Trap"
           width="554"
           height="554"
-          className="mx-auto h-36 w-36 rounded-full object-cover"
-          style={{ border: "2px solid #FFC400" }}
+          className="mx-auto h-52 w-52 rounded-full object-cover"
+          style={{ border: "3px solid #FFC400" }}
         />
 
         <h2
@@ -86,9 +88,9 @@ export function ChristmasGiftPopup({
         </h2>
 
         <p className="mt-3 text-sm leading-relaxed" style={{ color: "#D4D4D4" }}>
-          O Papai Noel do Trap passou por aqui: você clicou em 3 prévias
-          e ganhou um presente de Natal — o Pack 120 Beats de Trap com um
-          preço especial, só pra quem chegou até aqui.
+          O Papai Noel do Trap passou por aqui: você ouviu 3 prévias aqui
+          no site e ganhou um presente de Natal — o Pack 120 Beats de Trap
+          com um preço especial, só pra quem chegou até aqui.
         </p>
 
         <p className="mt-4">
