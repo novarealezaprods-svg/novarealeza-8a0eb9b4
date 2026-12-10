@@ -251,7 +251,7 @@ html, body {
 }
 
 /* Hero — subtítulo com varredura de luz em loop.
-   Usa gradiente recortado no texto (mesmo padrão do green-text-shine) em vez
+   Usa gradiente recortado no texto (mesmo padrão do blue-text-shine) em vez
    de animar text-shadow: blur de 28px repinta o elemento inteiro a cada frame
    e por isso o brilho antigo precisava ser desligado no mobile. Aqui só o
    background-position se move, então dá para manter aceso no celular. */
@@ -289,7 +289,7 @@ html, body {
   }
 }
 
-/* Hero — checks verdes (chips com badge circular) */
+/* Hero — checks azuis (chips com badge circular) */
 @keyframes hero-check-in {
   from { opacity: 0; transform: translateX(-8px); }
   to   { opacity: 1; transform: translateX(0); }
@@ -312,8 +312,8 @@ html, body {
   gap: 8px;
   padding: 6px 12px 6px 6px;
   border-radius: 999px;
-  background: rgba(57, 255, 20, 0.07);
-  border: 1px solid rgba(57, 255, 20, 0.22);
+  background: rgba(59, 130, 246, 0.10);
+  border: 1px solid rgba(59, 130, 246, 0.30);
   animation: hero-check-in 0.5s ease-out forwards;
 }
 .hero-check-badge {
@@ -323,9 +323,9 @@ html, body {
   width: 18px;
   height: 18px;
   border-radius: 999px;
-  background: #39FF14;
+  background: #3B82F6;
   flex-shrink: 0;
-  box-shadow: 0 0 8px rgba(57, 255, 20, 0.5);
+  box-shadow: 0 0 8px rgba(59, 130, 246, 0.5);
 }
 .hero-check-icon {
   width: 12px;
@@ -466,7 +466,7 @@ html, body {
   flex-shrink: 0;
 }
 .hero-cta-sub-sep {
-  color: rgba(57, 255, 20, 0.45);
+  color: rgba(59, 130, 246, 0.45);
   font-weight: 700;
 }
 @media (min-width: 768px) {
@@ -569,7 +569,7 @@ html, body {
 .scarcity-barra-fill {
   height: 100%;
   width: 0%;
-  background: linear-gradient(90deg, #00cc33, #00FF41);
+  background: linear-gradient(90deg, #2563EB, #3B82F6);
   border-radius: 100px;
   transition: width 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   position: relative;
@@ -592,12 +592,12 @@ html, body {
   transform: translate(-50%, -50%);
   width: 16px;
   height: 16px;
-  background: #00FF41;
+  background: #3B82F6;
   border-radius: 50%;
   border: 2.5px solid #0d0d0d;
   left: 0%;
   transition: left 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  box-shadow: 0 0 8px rgba(0, 255, 65, 0.5);
+  box-shadow: 0 0 8px rgba(59, 130, 246, 0.5);
 }
 .scarcity-legenda {
   display: flex;
@@ -606,7 +606,7 @@ html, body {
 }
 .scarcity-leg-v {
   font-size: 11px;
-  color: #00FF41;
+  color: #3B82F6;
   font-weight: 600;
 }
 .scarcity-leg-r {
@@ -730,8 +730,8 @@ html, body {
   to { opacity: 0; backdrop-filter: blur(0px); }
 }
 @keyframes beat-glow-pulse {
-  0%, 100% { box-shadow: 0 0 0 1px rgba(57,255,20,0.35), 0 20px 60px -10px rgba(57,255,20,0.35), 0 0 80px rgba(57,255,20,0.15); }
-  50% { box-shadow: 0 0 0 1px rgba(57,255,20,0.6), 0 30px 80px -10px rgba(57,255,20,0.55), 0 0 120px rgba(57,255,20,0.3); }
+  0%, 100% { box-shadow: 0 0 0 1px rgba(59,130,246,0.35), 0 20px 60px -10px rgba(59,130,246,0.35), 0 0 80px rgba(59,130,246,0.15); }
+  50% { box-shadow: 0 0 0 1px rgba(59,130,246,0.6), 0 30px 80px -10px rgba(59,130,246,0.55), 0 0 120px rgba(59,130,246,0.3); }
 }
 .beat-dialog-content[data-state="open"] {
   animation: beat-dialog-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards,
@@ -1173,22 +1173,22 @@ html, body {
   text-transform: uppercase;
 }
 
-/* ===== BASIC PACK CARD (Green Edition) ===== */
-@keyframes green-border-glow {
-  0%, 100% { box-shadow: 0 0 24px rgba(0, 255, 95, 0.25), 0 0 48px rgba(0, 255, 95, 0.15); }
-  50%      { box-shadow: 0 0 36px rgba(0, 255, 95, 0.45), 0 0 72px rgba(0, 255, 95, 0.25); }
+/* ===== BASIC PACK CARD (Blue Edition) ===== */
+@keyframes blue-border-glow {
+  0%, 100% { box-shadow: 0 0 24px rgba(59, 130, 246, 0.25), 0 0 48px rgba(59, 130, 246, 0.15); }
+  50%      { box-shadow: 0 0 36px rgba(59, 130, 246, 0.45), 0 0 72px rgba(59, 130, 246, 0.25); }
 }
-@keyframes green-shimmer-bg {
+@keyframes blue-shimmer-bg {
   0%   { background-position: 0% 50%; }
   50%  { background-position: 100% 50%; }
   100% { background-position: 0% 50%; }
 }
-@keyframes green-text-shine {
+@keyframes blue-text-shine {
   0%   { background-position: 0% 50%; }
   100% { background-position: 200% 50%; }
 }
 
-/* Selo de licença: flutua suavemente e pulsa o brilho verde ao redor */
+/* Selo de licença: flutua suavemente e pulsa o brilho azul ao redor */
 @keyframes license-float {
   0%, 100% { transform: translateY(0) rotate(-1deg); }
   50%      { transform: translateY(-14px) rotate(1deg); }
@@ -1207,23 +1207,23 @@ html, body {
   padding: 2px;
   background: linear-gradient(
     135deg,
-    #6a9a78 0%,
-    #9cc4a6 18%,
-    #cde8d2 32%,
-    #a8cdb1 50%,
-    #cde8d2 68%,
-    #9cc4a6 82%,
-    #6a9a78 100%
+    #4a6fa5 0%,
+    #7ba3d8 18%,
+    #d3e2f8 32%,
+    #a3bde3 50%,
+    #d3e2f8 68%,
+    #7ba3d8 82%,
+    #4a6fa5 100%
   );
   background-size: 300% 300%;
-  animation: green-border-glow 2.6s ease-in-out infinite, green-shimmer-bg 6s ease-in-out infinite;
+  animation: blue-border-glow 2.6s ease-in-out infinite, blue-shimmer-bg 6s ease-in-out infinite;
 }
 .basic-card-inner {
   position: relative;
   border-radius: 16px;
   background:
-    radial-gradient(ellipse at top, rgba(168, 205, 177, 0.10), transparent 65%),
-    linear-gradient(180deg, #0d130f 0%, #060807 100%);
+    radial-gradient(ellipse at top, rgba(163, 189, 227, 0.10), transparent 65%),
+    linear-gradient(180deg, #0b1220 0%, #05070f 100%);
   padding: 2.5rem 2rem;
   overflow: hidden;
 }
@@ -1237,42 +1237,42 @@ html, body {
   gap: 6px;
   padding: 6px 14px;
   border-radius: 999px;
-  background: linear-gradient(135deg, #6a9a78, #a8cdb1, #6a9a78);
+  background: linear-gradient(135deg, #4a6fa5, #a3bde3, #4a6fa5);
   background-size: 200% 100%;
-  color: #1a2e21;
+  color: #16283f;
   font-weight: 900;
   font-size: 11px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  box-shadow: 0 4px 16px rgba(168, 205, 177, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-  animation: green-text-shine 3s linear infinite;
+  box-shadow: 0 4px 16px rgba(163, 189, 227, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  animation: blue-text-shine 3s linear infinite;
 }
 
 .basic-title {
   background: linear-gradient(
     90deg,
-    #6a9a78 0%,
-    #9cc4a6 25%,
-    #cde8d2 50%,
-    #9cc4a6 75%,
-    #6a9a78 100%
+    #4a6fa5 0%,
+    #7ba3d8 25%,
+    #d3e2f8 50%,
+    #7ba3d8 75%,
+    #4a6fa5 100%
   );
   background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
-  animation: green-text-shine 3.5s linear infinite;
-  filter: drop-shadow(0 0 18px rgba(168, 205, 177, 0.22));
+  animation: blue-text-shine 3.5s linear infinite;
+  filter: drop-shadow(0 0 18px rgba(163, 189, 227, 0.22));
 }
 
 .basic-price {
-  background: linear-gradient(180deg, #cde8d2 0%, #a8cdb1 50%, #6a9a78 100%);
+  background: linear-gradient(180deg, #d3e2f8 0%, #a3bde3 50%, #4a6fa5 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 2px 8px rgba(168, 205, 177, 0.35));
+  filter: drop-shadow(0 2px 8px rgba(163, 189, 227, 0.35));
 }
 
 .basic-feature {
@@ -1281,7 +1281,7 @@ html, body {
   gap: 10px;
   font-size: 16px;
   font-weight: 700;
-  color: #dfeae2;
+  color: #dfe9f7;
   line-height: 1.35;
 }
 .basic-feature-check {
@@ -1290,24 +1290,24 @@ html, body {
   height: 22px;
   margin-top: 1px;
   border-radius: 999px;
-  background: linear-gradient(135deg, #a8cdb1, #6a9a78);
+  background: linear-gradient(135deg, #a3bde3, #4a6fa5);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 0 12px rgba(168, 205, 177, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  box-shadow: 0 0 12px rgba(163, 189, 227, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 .basic-feature-check svg {
   width: 13px;
   height: 13px;
-  color: #1a2e21;
+  color: #16283f;
   stroke-width: 3.5;
 }
 
 .hero-cta.basic-cta {
-  background: linear-gradient(180deg, #cde8d2 0%, #9cc4a6 100%);
-  color: #1a2e21;
+  background: linear-gradient(180deg, #d3e2f8 0%, #7ba3d8 100%);
+  color: #16283f;
   box-shadow:
-    0 0 24px rgba(156, 196, 166, 0.45),
+    0 0 24px rgba(123, 163, 216, 0.45),
     0 8px 24px rgba(0, 0, 0, 0.4),
     inset 0 1px 0 rgba(255, 255, 255, 0.4),
     inset 0 -2px 0 rgba(0, 0, 0, 0.12);

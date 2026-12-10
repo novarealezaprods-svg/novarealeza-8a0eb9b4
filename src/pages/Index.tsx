@@ -528,7 +528,7 @@ export default function IndexPage() {
             <span className="sr-only">{OFERTA_120} — </span>
             Tenha um pack de{" "}
             <span style={{ color: "#ffc022", fontWeight: 800 }}>120 beats de trap em WAV</span>
-            , liberados pra lançar em <span style={{ color: "#00FF7F", fontWeight: 800 }}>todas as plataformas</span>.
+            , liberados pra lançar em <span style={{ color: "#3B82F6", fontWeight: 800 }}>todas as plataformas</span>.
           </h1>
 
           {/* VSL DEPOIS do H1 (mockup aprovado): o H1 vende em 2 segundos; a VSL prova o produto sem
@@ -580,7 +580,7 @@ export default function IndexPage() {
             <div className="mt-3 flex flex-col items-center gap-2 text-center">
               <p className="font-bold text-white">
                 <span className="font-medium text-[#A3A3A3] line-through text-base md:text-lg">De R$ 127</span>{" "}
-                por <span className="hero-price-large" style={{ color: "#00FF7F" }}>R$ 47,90</span>
+                por <span className="hero-price-large" style={{ color: "#3B82F6" }}>R$ 47,90</span>
               </p>
               <p className="hero-price-chip">
                 R$ 0,40 por beat • 6x de R$ 7,98 sem juros
@@ -734,7 +734,7 @@ export default function IndexPage() {
                     <span className="text-lg md:text-xl font-bold text-[#d9c98e]/90 line-through decoration-destructive decoration-2">
                       de R$ 127
                     </span>
-                    <span className="inline-flex items-center rounded-full bg-[#00FF7F]/10 border border-[#00FF7F]/40 px-2.5 py-0.5 text-[11px] font-black uppercase tracking-wide text-[#00FF7F]">
+                    <span className="inline-flex items-center rounded-full bg-[#3B82F6]/10 border border-[#3B82F6]/40 px-2.5 py-0.5 text-[11px] font-black uppercase tracking-wide text-[#3B82F6]">
                       Economize R$ 79,10
                     </span>
                   </span>
@@ -847,12 +847,12 @@ export default function IndexPage() {
         <div className={CONTAINER}>
           <div className="max-w-4xl mx-auto reveal">
             <div className="text-center mb-10">
-              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#00FF7F]/10 border border-[#00FF7F]/30 text-[#00FF7F] text-xs font-bold uppercase tracking-wider">
+              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#3B82F6]/10 border border-[#3B82F6]/30 text-[#3B82F6] text-xs font-bold uppercase tracking-wider">
                 <FileCheck className="w-3.5 h-3.5" />
                 100% Legal · Assinado no Gov.br
               </span>
               <h2 className="mt-4 text-3xl md:text-5xl font-black tracking-tight text-white leading-tight">
-                Sua Música Merece uma <span className="text-[#00FF7F]">Licença de Verdade</span>
+                Sua Música Merece uma <span className="text-[#3B82F6]">Licença de Verdade</span>
               </h2>
               <p className="mt-3 text-sm md:text-base text-muted-foreground max-w-xl mx-auto">
                 Contrato de licença de uso de beat, assinado digitalmente via Gov.br — a prova real de que
@@ -864,19 +864,19 @@ export default function IndexPage() {
 
             <div className="relative mx-auto max-w-md md:max-w-lg">
               <div
-                className="absolute inset-0 bg-[#00FF7F]/40 blur-[90px] rounded-full scale-90 pointer-events-none"
+                className="absolute inset-0 bg-[#3B82F6]/40 blur-[90px] rounded-full scale-90 pointer-events-none"
                 aria-hidden="true"
               />
               <button
                 type="button"
                 onClick={() => setLicenseZoomOpen(true)}
-                className="group relative block w-full cursor-zoom-in rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00FF7F]"
+                className="group relative block w-full cursor-zoom-in rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6]"
                 aria-label="Ampliar contrato de licença assinada"
               >
                 <img
                   src={licencaAssinada}
                   alt="Contrato de licença de uso de beat da Nova Realeza, assinado digitalmente via Gov.br — dados pessoais borrados por segurança"
-                  className="license-float relative w-full rounded-2xl border border-[#00FF7F]/40 shadow-[0_0_60px_-10px_rgba(0,255,127,0.5)]"
+                  className="license-float relative w-full rounded-2xl border border-[#3B82F6]/40 shadow-[0_0_60px_-10px_rgba(59,130,246,0.5)]"
                   loading="lazy"
                   decoding="async"
                   width="1200"
@@ -1222,7 +1222,7 @@ export default function IndexPage() {
           <img
             src={licencaAssinada}
             alt="Contrato de licença de uso de beat da Nova Realeza, assinado digitalmente via Gov.br — dados pessoais borrados por segurança"
-            className="max-h-[90vh] max-w-[92vw] rounded-xl object-contain shadow-[0_0_80px_-10px_rgba(0,255,127,0.4)]"
+            className="max-h-[90vh] max-w-[92vw] rounded-xl object-contain shadow-[0_0_80px_-10px_rgba(59,130,246,0.4)]"
             onClick={(e) => e.stopPropagation()}
           />
         </div>
