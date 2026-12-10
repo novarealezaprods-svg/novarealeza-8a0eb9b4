@@ -1098,6 +1098,33 @@ html, body {
   position: relative;
   z-index: 1;
 }
+
+/* Rodape com profundidade: o preto continua sendo o fundo, mas a pagina
+   termina num brilho azul royal suave, espelhando o dourado do topo
+   (hero) e do meio (oferta). Mesmo padrao do .pack-offer-glow: o brilho
+   fica atras (z-index 0) e o conteudo acima (z-index 1). So CSS, sem
+   video e sem peso novo no mobile. */
+.page-end-bg {
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 108%, rgba(37, 99, 235, 0.16), transparent 70%),
+    #000;
+}
+.page-end-glow {
+  position: absolute;
+  left: 50%;
+  bottom: -140px;
+  z-index: 0;
+  width: min(720px, 120vw);
+  height: 420px;
+  transform: translate(-50%, 0);
+  pointer-events: none;
+  background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(37, 99, 235, 0.15), rgba(59, 130, 246, 0.05) 55%, transparent 70%);
+  filter: blur(10px);
+}
+.page-end-bg > div:not(.page-end-glow) {
+  position: relative;
+  z-index: 1;
+}
 .pack-offer-box {
   display: block;
   filter:

@@ -1151,7 +1151,9 @@ export default function IndexPage() {
         </div>
       </section>
 
-      <section className="py-6 md:py-8 border-t border-border/50">
+      <section className="page-end-bg relative overflow-hidden py-6 md:py-8 border-t border-border/50">
+        {/* brilho azul suave no rodape: fecha a pagina no azul royal, espelhando o dourado do topo */}
+        <div className="page-end-glow" aria-hidden="true" />
         <div className={`${CONTAINER} max-w-3xl`}>
           <h2 className="text-3xl md:text-4xl font-black tracking-tight text-center mb-10">
             Perguntas frequentes
