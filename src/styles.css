@@ -1876,3 +1876,53 @@ html, body {
   .hero-trust-seals { gap: 4px; }
   .hero-trust-seal { padding: 3px 6px; font-size: 9px; }
 }
+
+/* ===== NATAL — TEMPORARIO (tirar quando o Natal passar) =====
+   Gorro no leao (SVG em codigo, por cima da logo original — o arquivo
+   da logo nao foi alterado) e neve caindo em camada fixa. So
+   transform/opacity: nao pesa o mobile e nao trava a leitura. */
+.logo-natal {
+  position: relative;
+  display: inline-block;
+}
+.logo-santa-hat {
+  position: absolute;
+  left: 15%;
+  top: -37%;
+  width: 36%;
+  height: auto;
+  z-index: 2;
+  pointer-events: none;
+  transform: rotate(-10deg);
+  transform-origin: 60% 85%;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.5));
+  animation: santa-hat-sway 3.5s ease-in-out infinite;
+}
+@keyframes santa-hat-sway {
+  0%, 100% { transform: rotate(-12deg); }
+  50%      { transform: rotate(-8deg); }
+}
+.snowfall {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  overflow: hidden;
+}
+.snowflake {
+  position: absolute;
+  top: -12px;
+  border-radius: 9999px;
+  background: #fff;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.55);
+  animation: snow-fall linear infinite;
+  will-change: transform;
+}
+@keyframes snow-fall {
+  from { transform: translate3d(0, -12px, 0); }
+  to   { transform: translate3d(var(--snow-drift, 24px), 105vh, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .snowfall { display: none; }
+  .logo-santa-hat { animation: none; }
+}
