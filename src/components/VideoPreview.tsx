@@ -240,7 +240,7 @@ export function VideoPreview({ url, poster }: { url: string; poster?: string }) 
           >
             <span className="vsl-gold-btn-icon">
               <span className="vsl-gold-btn-ring" aria-hidden="true" />
-              <Play className="h-7 w-7 md:h-8 md:w-8 relative" fill="currentColor" />
+              <Play className="h-6 w-6 relative" fill="currentColor" />
             </span>
             <span className="vsl-gold-btn-label">Assistir com som</span>
           </button>

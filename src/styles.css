@@ -1542,19 +1542,18 @@ html, body {
    do iPhone isso faz position:fixed de um descendente ficar preso aquela
    caixa em vez da tela real. So' o portal escapa disso de verdade. */
 /* Botao dourado com ROTULO visivel ("Assistir com som"), nao so' icone:
-   o circulo de play continua no centro do video, e o rotulo fica logo
-   abaixo dele numa pildora escura -- o conjunto cobre o centro do video
-   praticamente como antes (so o circulo + uma linha fina), mas agora
-   quem ve diz o que o botao faz sem depender do aria-label. */
+   fica no canto inferior direito do video -- o centro livre deixa o
+   rosto dele aparecendo no poster (antes o circulo + rotulo cobriam
+   o rosto). Icone menor (52px) em linha com o rotulo, como um chip
+   flutuante; o video inteiro continua clicavel pra abrir com som. */
 .vsl-gold-btn {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
+  right: 12px;
+  bottom: 12px;
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   background: transparent;
   border: none;
   padding: 0;
@@ -1563,8 +1562,8 @@ html, body {
 }
 .vsl-gold-btn-icon {
   position: relative;
-  width: 68px;
-  height: 68px;
+  width: 52px;
+  height: 52px;
   border-radius: 999px;
   display: grid;
   place-items: center;
@@ -1870,7 +1869,7 @@ html, body {
   .hero-trust-seals { gap: 8px; margin-top: 6px; }
   .hero-trust-seal { padding: 6px 9px; font-size: 11px; }
 }
-/* Em telas muito estreitas os 3 selos precisam caber numa linha só:
+/* Em telas muito estreitas os 2 selos precisam caber numa linha só:
    fonte e padding ainda menores pra não estourar a lateral. */
 @media (max-width: 359px) {
   .hero-trust-seals { gap: 4px; }

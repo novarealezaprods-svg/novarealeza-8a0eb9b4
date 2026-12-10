@@ -594,10 +594,9 @@ export default function IndexPage() {
               </p>
               {/* Selos de confianca no lugar da linha cinza de pagamento,
                   que ninguem lia: 3 pilulas curtas com icone. */}
-              <div className="hero-trust-seals" aria-label="Licenciado, garantia estendida, com licença">
+              <div className="hero-trust-seals" aria-label="Licenciado, garantia estendida">
                 <span className="hero-trust-seal">✓ Licenciado</span>
                 <span className="hero-trust-seal">✓ Garantia estendida</span>
-                <span className="hero-trust-seal">✓ com licença</span>
               </div>
             </div>
           </div>
