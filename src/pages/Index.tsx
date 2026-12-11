@@ -741,7 +741,7 @@ export default function IndexPage() {
                 <div className="relative mx-auto w-full max-w-[520px]">
                   <BlackFridayBadge />
                   <img
-                    src="/img/pack-120-beats-box-v2.webp"
+                    src="/img/pack-120-beats-box-v2.webp?v=20261211"
                     alt="Caixa do Pack 120 Beats de Trap — colagem em preto e branco com os dizeres Pack 120 Beats"
                     className="pack-offer-box w-full"
                     loading="lazy"
