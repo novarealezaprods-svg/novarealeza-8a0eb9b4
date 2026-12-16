@@ -1228,6 +1228,15 @@ export default function IndexPage() {
         </Suspense>
       )}
 
+      <footer className="border-t border-border/50 bg-black px-4 pb-28 pt-10 text-center">
+        <p className="text-lg font-black text-white">Nova Realeza <span className="text-primary">— São Paulo/SP</span></p>
+        <p className="mt-3 text-sm text-white/80">Suporte: <a className="font-bold text-primary underline" href="https://wa.me/5511978768141" target="_blank" rel="noreferrer">WhatsApp</a> · <a className="font-bold text-primary underline" href="mailto:novarealezaprods@gmail.com">novarealezaprods@gmail.com</a> · <a className="font-bold text-primary underline" href="https://instagram.com/novarealezaprods" target="_blank" rel="noreferrer">@novarealezaprods</a></p>
+        <p className="mt-3 text-sm font-bold text-white">Garantia de 7 dias · Pagamento 100% seguro · Acesso imediato</p>
+        <p className="mt-2 text-xs text-white/60">Pix com aprovação imediata · Cartão em até 6x sem juros · Licença assinada via Gov.br</p>
+        <p className="mt-5 text-xs text-white/50">Cléber Marques Ernandes Filho · CNPJ 51.800.800/0001-28</p>
+        <p className="mt-1 text-xs text-white/50">© {new Date().getFullYear()} Nova Realeza. Todos os direitos reservados.</p>
+      </footer>
+
       {showStickyCta && (
         <div className="sticky-cta-bar">
           <a
