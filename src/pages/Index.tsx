@@ -741,7 +741,7 @@ export default function IndexPage() {
                 <div className="relative mx-auto w-full max-w-[520px]">
                   <BlackFridayBadge />
                   <img
-                    src="/img/pack-120-box-cleber-amarela.webp?v=20261216"
+                    src="/img/pack-120-box-cleber-transparente.webp?v=20261216b"
                     alt="Caixa do Pack 120 Beats de Trap — produtor no estúdio em preto e branco com o 120 em amarelo"
                     className="pack-offer-box w-full"
                     loading="lazy"
