@@ -1092,6 +1092,22 @@ export default function IndexPage() {
       {/* Como recebe */}
       <section className="py-10 md:py-14 bg-background border-t border-border/50">
         <div className={CONTAINER}>
+          <div className="max-w-3xl mx-auto reveal">
+            <h3 className="text-center text-2xl md:text-3xl font-black text-white">É assim que você recebe</h3>
+            <p className="mt-2 text-center text-sm text-[#aaaaaa]">Prévia da pasta de entrega — tudo organizado por estilo, pronto pra baixar.</p>
+            <div className="mt-6 rounded-2xl border border-border/60 bg-[#0a0a0a] p-4 md:p-6">
+              {["Trap BR", "Trap Classic", "Florida", "Drill", "Hard", "Ambient", "Type Beats"].map((f) => (
+                <div key={f} className="flex items-center gap-3 border-b border-border/40 py-3 last:border-b-0">
+                  <span className="text-lg" aria-hidden="true">📁</span>
+                  <span className="font-bold text-white">{f}</span>
+                </div>
+              ))}
+              <div className="mt-4 flex items-center gap-3 rounded-xl border border-primary/40 bg-primary/10 px-4 py-3">
+                <span className="text-lg" aria-hidden="true">📄</span>
+                <span className="font-black text-primary">Contrato de licença assinado</span>
+              </div>
+            </div>
+          </div>
           <div className="mt-10 md:mt-12 max-w-3xl mx-auto reveal">
             <div
               className="rounded-2xl p-6 md:p-8 border border-primary/30 bg-[#0a0a0a] text-center"
