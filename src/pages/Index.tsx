@@ -194,7 +194,7 @@ const faq = [
   { q: "Posso lançar minha música no Spotify e no YouTube com um beat do pack?", a: "Pode. A licença é assinada no Gov.br, você distribui sua música em todas as plataformas e não precisa ceder 100% dos seus direitos. O único limite é não usar Content ID no beat." },
   { q: "Como recebo o pack?", a: "Pagou, o acesso cai na hora no seu e-mail e no WhatsApp: 120 beats em WAV pra baixar e usar pra sempre, sem mensalidade." },
   { q: "Os beats vêm em WAV?", a: "Sim, os 120 beats são em WAV, prontos pra gravar, mixar e lançar." },
-  { q: "Tem garantia?", a: "Sim, 7 dias de garantia incondicional. Se não curtir, devolvemos seu dinheiro — risco zero." },
+  { q: "Tem garantia?", a: "Sim, garantia estendida de 7 dias, incondicional. Se não curtir, devolvemos seu dinheiro — risco zero." },
 ];
 const faqSchema = {
   "@context": "https://schema.org",
@@ -828,7 +828,7 @@ export default function IndexPage() {
                 <div>
                   <div className="mx-auto mt-8 w-48 border-t border-dotted border-[#d9c98e]/50" aria-hidden="true" />
                   <p className="mt-4 text-xs text-[#d9c98e]">
-                    Garantia incondicional de 7 dias · Pagamento 100% seguro
+                    Garantia estendida de 7 dias · Pagamento 100% seguro
                   </p>
                   <p className="mt-2 text-xs text-[#d9c98e]/80">
                     Pix com aprovação imediata · Cartão em até 6x sem juros
@@ -857,7 +857,7 @@ export default function IndexPage() {
                     Risco zero
                   </span>
                   <h3 className="text-2xl md:text-4xl font-black tracking-tight leading-tight">
-                    Garantia de <span className="text-[#f0d78c]">7 Dias</span>
+                    Garantia estendida de <span className="text-[#f0d78c]">7 Dias</span>
                   </h3>
                   <p className="text-sm md:text-base text-muted-foreground max-w-lg">
                     Sua compra é <span className="text-white font-semibold">100% protegida</span>. Se em até 7 dias você não ficar satisfeito com a qualidade dos beats, devolvemos <span className="text-white font-semibold">todo o seu dinheiro</span> — sem perguntas, sem burocracia. O risco é todo nosso.
@@ -1231,7 +1231,7 @@ export default function IndexPage() {
       <footer className="border-t border-border/50 bg-black px-4 pb-28 pt-10 text-center">
         <p className="text-lg font-black text-white">Nova Realeza <span className="text-primary">— São Paulo/SP</span></p>
         <p className="mt-3 text-sm text-white/80">Suporte: <a className="font-bold text-primary underline" href="https://wa.me/5511978768141" target="_blank" rel="noreferrer">WhatsApp</a> · <a className="font-bold text-primary underline" href="mailto:novarealezaprods@gmail.com">novarealezaprods@gmail.com</a> · <a className="font-bold text-primary underline" href="https://instagram.com/novarealezaprods" target="_blank" rel="noreferrer">@novarealezaprods</a></p>
-        <p className="mt-3 text-sm font-bold text-white">Garantia de 7 dias · Pagamento 100% seguro · Acesso imediato</p>
+        <p className="mt-3 text-sm font-bold text-white">Garantia estendida de 7 dias · Pagamento 100% seguro · Acesso imediato</p>
         <p className="mt-2 text-xs text-white/60">Pix com aprovação imediata · Cartão em até 6x sem juros · Licença assinada via Gov.br</p>
         <p className="mt-5 text-xs text-white/50">Cléber Marques Ernandes Filho · CNPJ 51.800.800/0001-28</p>
         <p className="mt-1 text-xs text-white/50">© {new Date().getFullYear()} Nova Realeza. Todos os direitos reservados.</p>
