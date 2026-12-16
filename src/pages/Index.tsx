@@ -191,9 +191,10 @@ const testimonials = [
   { name: "Maya", text: "Variedade insana de levada. Vale cada centavo.", role: "Cantora" },
 ];
 const faq = [
-  { q: "Posso usar os beats no Spotify e YouTube?", a: "Sim! Todos os beats são 100% royalty free. Você pode monetizar onde quiser." },
-  { q: "Como recebo o pack?", a: "Após a compra, você recebe acesso imediato ao link de download por e-mail e whatsapp." },
-  { q: "Tem garantia?", a: "Sim, 7 dias de garantia incondicional. Se não gostar, devolvemos seu dinheiro." },
+  { q: "Posso lançar minha música no Spotify e no YouTube com um beat do pack?", a: "Pode. A licença é assinada no Gov.br, você distribui sua música em todas as plataformas e não precisa ceder 100% dos seus direitos. O único limite é não usar Content ID no beat." },
+  { q: "Como recebo o pack?", a: "Pagou, o acesso cai na hora no seu e-mail e no WhatsApp: 120 beats em WAV pra baixar e usar pra sempre, sem mensalidade." },
+  { q: "Os beats vêm em WAV?", a: "Sim, os 120 beats são em WAV, prontos pra gravar, mixar e lançar." },
+  { q: "Tem garantia?", a: "Sim, 7 dias de garantia incondicional. Se não curtir, devolvemos seu dinheiro — risco zero." },
 ];
 const faqSchema = {
   "@context": "https://schema.org",
