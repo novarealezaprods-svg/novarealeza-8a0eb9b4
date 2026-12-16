@@ -1096,10 +1096,21 @@ export default function IndexPage() {
             <h3 className="text-center text-2xl md:text-3xl font-black text-white">É assim que você recebe</h3>
             <p className="mt-2 text-center text-sm text-[#aaaaaa]">Prévia da pasta de entrega — tudo organizado por estilo, pronto pra baixar.</p>
             <div className="mt-6 rounded-2xl border border-border/60 bg-[#0a0a0a] p-4 md:p-6">
-              {["Trap BR", "Trap Classic", "Florida", "Drill", "Hard", "Ambient", "Type Beats"].map((f) => (
-                <div key={f} className="flex items-center gap-3 border-b border-border/40 py-3 last:border-b-0">
-                  <span className="text-lg" aria-hidden="true">📁</span>
-                  <span className="font-bold text-white">{f}</span>
+              {[
+                { nome: "Trap BR", cor: "#34a853" },
+                { nome: "Trap Classic", cor: "#f9ab00" },
+                { nome: "Florida", cor: "#fa7b17" },
+                { nome: "Drill", cor: "#d93025" },
+                { nome: "Hard", cor: "#9334e6" },
+                { nome: "Ambient", cor: "#1a73e8" },
+                { nome: "Type Beats", cor: "#e8710a" },
+              ].map((f) => (
+                <div key={f.nome} className="flex items-center gap-3 border-b border-border/40 py-3 last:border-b-0">
+                  <svg width="30" height="24" viewBox="0 0 30 24" aria-hidden="true" className="flex-shrink-0">
+                    <path d="M2 4a2 2 0 0 1 2-2h7l3 3h12a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4z" fill={f.cor} opacity="0.55" />
+                    <path d="M2 8h26v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8z" fill={f.cor} />
+                  </svg>
+                  <span className="font-bold text-white">{f.nome}</span>
                 </div>
               ))}
               <div className="mt-4 flex items-center gap-3 rounded-xl border border-primary/40 bg-primary/10 px-4 py-3">
