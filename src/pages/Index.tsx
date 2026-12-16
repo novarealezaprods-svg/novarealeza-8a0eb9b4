@@ -1036,9 +1036,14 @@ export default function IndexPage() {
           <div className="text-center mb-8 md:mb-12 reveal">
             <h2 className="text-4xl md:text-5xl font-black tracking-tight">Avaliações do pack</h2>
             <p className="mt-3 text-muted-foreground">O que quem já comprou está dizendo</p>
+            <p className="mt-5 text-base md:text-lg text-white/90">
+              <span className="font-black text-primary">7 anos</span> produzindo ·{" "}
+              <span className="font-black text-primary">+120 artistas</span> atendidos ·{" "}
+              <span className="font-black text-primary">zero I.A.</span>
+            </p>
           </div>
           {proofImages.length > 0 ? (
-            <div className="grid grid-cols-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2">
               {proofImages.map((src, i) => {
                 const isLastRow = i >= proofImages.length - (proofImages.length % 2 === 0 ? 2 : 1);
                 const isRightCol = i % 2 === 1;
@@ -1083,16 +1088,6 @@ export default function IndexPage() {
         </div>
       </section>
 
-      {/* Faixa de autoridade -- logo depois das avaliacoes, fechando a
-          prova social com quem produz. Ja viveu no topo do site; foi
-          movida pra ca a pedido. */}
-      <div className="reveal w-full bg-black border-y border-border/50 py-3 px-4">
-        <p className="text-center text-[11px] md:text-xs text-white/80">
-          <span className="font-black text-primary">7 anos</span> produzindo ·{" "}
-          <span className="font-black text-primary">+120 artistas</span> atendidos ·{" "}
-          <span className="font-black text-primary">zero I.A.</span>
-        </p>
-      </div>
 
       {/* Como recebe */}
       <section className="py-10 md:py-14 bg-background border-t border-border/50">
