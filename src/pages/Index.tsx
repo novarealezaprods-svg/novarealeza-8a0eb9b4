@@ -1097,14 +1097,14 @@ export default function IndexPage() {
             <p className="mt-2 text-center text-sm text-[#aaaaaa]">Prévia da pasta de entrega — tudo organizado por estilo, pronto pra baixar.</p>
             <div className="mt-6 rounded-2xl border border-border/60 bg-[#0a0a0a] p-4 md:p-6">
               {[
-                { nome: "🇧🇷 Trap Br", cor: "#c586d6" },
-                { nome: "🇺🇸 Trap Classic", cor: "#5b8def" },
-                { nome: "🌴 Florida", cor: "#8fd0c5" },
+                { nome: "🇧🇷 Trap Br", cor: "#ba68c8" },
+                { nome: "🇺🇸 Trap Classic", cor: "#4285f4" },
+                { nome: "🌴 Florida", cor: "#80cbc4" },
                 { nome: "🔌 Plugg", cor: "#b39ddb" },
-                { nome: "🧱 Hood", cor: "#b08968" },
-                { nome: "🩸 Type Vonoff1700", cor: "#e05a4e" },
-                { nome: "BONÚS", cor: "#bdbdbd" },
-                { nome: "Drill | Hood Drill | Uk Drill", cor: "#bdbdbd" },
+                { nome: "🧱 Hood", cor: "#a1887f" },
+                { nome: "🩸 Type Vonoff1700", cor: "#ef5350" },
+                { nome: "BONÚS", cor: "#e0e0e0" },
+                { nome: "Drill | Hood Drill | Uk Drill", cor: "#e0e0e0" },
               ].map((f) => (
                 <div key={f.nome} className="flex items-center gap-3 border-b border-border/40 py-3 last:border-b-0">
                   <svg width="30" height="24" viewBox="0 0 30 24" aria-hidden="true" className="flex-shrink-0">
