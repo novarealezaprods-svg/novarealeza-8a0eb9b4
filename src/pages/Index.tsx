@@ -64,6 +64,27 @@ function useBlackFridayCountdown(): string | null {
 // proprio com estado isolado -- hook nenhum fora de componente.
 function VagasHojeBadge() {
   const [vagas, setVagas] = useState<number | null>(null);
+  const [display, setDisplay] = useState<number | null>(null);
+  // Efeito visual: o numero desce rapido de 50 ate o valor real quando o
+  // selo aparece, pra chamar o olho pra escassez verdadeira.
+  useEffect(() => {
+    if (!vagas) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setDisplay(vagas);
+      return;
+    }
+    const start = performance.now();
+    const dur = 1100;
+    let raf = 0;
+    const tick = (t: number) => {
+      const k = Math.min(1, (t - start) / dur);
+      const eased = 1 - Math.pow(1 - k, 3);
+      setDisplay(Math.round(50 + (vagas - 50) * eased));
+      if (k < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [vagas]);
   useEffect(() => {
     let alive = true;
     const hojeBRT = new Intl.DateTimeFormat("en-CA", {
@@ -94,7 +115,7 @@ function VagasHojeBadge() {
       <span>
         Os 7 primeiros de hoje
       </span>
-      <span className="vagas-bonus">pistas separadas grátis · restam {vagas}</span>
+      <span className="vagas-bonus">pistas separadas grátis · restam {display ?? vagas}</span>
     </div>
   );
 }
