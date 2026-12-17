@@ -5,6 +5,7 @@ import { Music2, Download, ShieldCheck, Star, Play, ChevronDown, ChevronRight, M
 import { BeatPlayer, type BeatItem, pauseCurrent } from "@/components/BeatPlayer";
 import { normalizeDirectUrl } from "@/lib/normalize-url";
 import { VideoPreview } from "@/components/VideoPreview";
+import { Snowfall } from "@/components/Snowfall";
 import { ChristmasGiftPopup } from "@/components/ChristmasGiftPopup";
 import prova1 from "@/assets/proof-images/prova-1.webp";
 import prova2 from "@/assets/proof-images/prova-2.webp";
@@ -521,6 +522,7 @@ export default function IndexPage() {
           (a camada .snowfall tem z-index 0 e o <main> fica por cima) */}
       <main className="relative z-[1]">
       <section className="hero-section relative overflow-hidden pt-4 pb-6 md:pt-8 md:pb-8" style={{ backgroundImage: "var(--gradient-hero)" }}>
+        <Snowfall />
         {/* Logo dentro da própria seção do hero: como header separado com
             fundo preto, o gradiente esverdeado do topo do hero criava uma
             emenda de cor visível na divisa entre os dois. */}

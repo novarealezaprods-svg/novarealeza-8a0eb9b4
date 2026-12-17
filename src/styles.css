@@ -1873,7 +1873,7 @@ html, body {
    mobile e nao trava a leitura. (O gorro agora vem embutido no
    arquivo da logo — nao ha mais SVG de gorro por cima.) */
 .snowfall {
-  position: fixed;
+  position: absolute;
   inset: 0;
   /* Atras de todo o conteudo: o <main> tem z-index 1 e os fixos (CTA,
      zoom da licenca, dialogs) tem z proprio — a neve nunca cobre texto,
@@ -1892,7 +1892,7 @@ html, body {
 }
 @keyframes snow-fall {
   from { transform: translate3d(0, -34px, 0) rotate(var(--snow-rotate, 0deg)); }
-  to   { transform: translate3d(var(--snow-drift, 24px), 105vh, 0) rotate(var(--snow-rotate, 0deg)); }
+  to   { transform: translate3d(var(--snow-drift, 24px), 1100px, 0) rotate(var(--snow-rotate, 0deg)); }
 }
 @media (prefers-reduced-motion: reduce) {
   .snowfall { display: none; }
