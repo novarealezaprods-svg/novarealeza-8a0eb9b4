@@ -1245,7 +1245,6 @@ export default function IndexPage() {
         <p className="mt-3 text-sm font-bold text-white">Garantia estendida de 7 dias · Pagamento 100% seguro · Acesso imediato</p>
         <p className="mt-2 text-xs text-white/60">Pix com aprovação imediata · Cartão em até 6x sem juros · Licença assinada via Gov.br</p>
         <p className="mt-5 text-xs text-white/50">Cléber Marques Ernandes Filho · CNPJ 51.800.800/0001-28</p>
-        <p className="mt-1 text-xs text-white/50">© {new Date().getFullYear()} Nova Realeza. Todos os direitos reservados.</p>
       </footer>
 
       {showStickyCta && (
