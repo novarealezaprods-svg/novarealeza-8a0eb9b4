@@ -1103,8 +1103,8 @@ export default function IndexPage() {
                 { nome: "🔌 Plugg", cor: "#b39ddb" },
                 { nome: "🧱 Hood", cor: "#a1887f" },
                 { nome: "🩸 Type Vonoff1700", cor: "#ef5350" },
-                { nome: "BONÚS", cor: "#e0e0e0" },
-                { nome: "Drill | Hood Drill | Uk Drill", cor: "#e0e0e0" },
+                { nome: "BONÚS", cor: "#fb8c00" },
+                { nome: "Drill | Hood Drill | Uk Drill | Sexy Drill", cor: "#00a86b" },
               ].map((f) => (
                 <div key={f.nome} className="flex items-center gap-3 border-b border-border/40 py-3 last:border-b-0">
                   <svg width="30" height="24" viewBox="0 0 30 24" aria-hidden="true" className="flex-shrink-0">
@@ -1116,7 +1116,7 @@ export default function IndexPage() {
               ))}
               <div className="mt-4 flex items-center gap-3 rounded-xl border border-primary/40 bg-primary/10 px-4 py-3">
                 <span className="text-lg" aria-hidden="true">📄</span>
-                <span className="font-black text-primary">Contrato de licença assinado</span>
+                <span className="font-black text-primary">Contrato Licensa assinado (Assinar sua parte no Gov.br)</span>
               </div>
             </div>
           </div>
