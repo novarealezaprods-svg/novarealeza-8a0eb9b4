@@ -801,9 +801,6 @@ export default function IndexPage() {
                   <span className="text-[11px] text-[#d9c98e]/80">
                     R$ 0,40 por beat
                   </span>
-                  <span className="mt-1 inline-flex items-center rounded-full border border-emerald-400/40 bg-emerald-400/10 px-3 py-1 text-xs font-bold text-emerald-300">
-                    🔄 Pack em constante atualização — hoje já são 145 beats na pasta
-                  </span>
                   <span className="mt-1.5 inline-flex items-center rounded-full border border-[#d4af37]/50 bg-[#d4af37]/10 px-3 py-1 text-xs font-bold text-[#f0d78c]">
                     6x de R$ 7,98 sem juros
                   </span>
@@ -843,6 +840,11 @@ export default function IndexPage() {
                     <Download className="h-4 w-4 mr-2 relative z-10" />
                     <span className="relative z-10">QUERO MEUS 120 BEATS</span>
                   </a>
+                </div>
+                <div className="mt-4 flex justify-center">
+                  <span className="inline-flex items-center rounded-full border border-emerald-400/40 bg-emerald-400/10 px-3 py-1 text-xs font-bold text-emerald-300">
+                    🔄 Pack em constante atualização — hoje já são 145 beats na pasta
+                  </span>
                 </div>
                 {/* Formas de pagamento e entrega, logo abaixo do CTA. */}
                 <div className="mt-4 flex flex-wrap items-center justify-center gap-2" aria-label="Formas de pagamento e entrega">
