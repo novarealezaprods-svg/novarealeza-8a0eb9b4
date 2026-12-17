@@ -1030,7 +1030,7 @@ export default function IndexPage() {
 
       {/* Avaliações */}
       <section id="avaliacoes" className="py-6 md:py-8 bg-card/30 border-y border-border/50 scroll-mt-20">
-        <div className="container max-w-3xl mx-auto px-4 md:px-6">
+        <div className="container max-w-6xl mx-auto px-4 md:px-6">
           <div className="mb-8 flex flex-col items-center text-white">
             <span className="text-sm font-semibold">Veja as avaliações do pack</span>
             <ChevronDown className="hero-reviews-arrow h-5 w-5 mt-1" />
@@ -1045,7 +1045,7 @@ export default function IndexPage() {
             </p>
           </div>
           {proofImages.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
               {proofImages.map((src, i) => {
                 const isLastRow = i >= proofImages.length - (proofImages.length % 2 === 0 ? 2 : 1);
                 const isRightCol = i % 2 === 1;
