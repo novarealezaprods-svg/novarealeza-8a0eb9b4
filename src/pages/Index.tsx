@@ -35,6 +35,7 @@ const BLACK_FRIDAY_END = new Date("2026-12-10T23:59:59-03:00");
 // Retorna null quando o prazo acaba, pra o selo sumir do card.
 function useBlackFridayCountdown(): string | null {
   const [now, setNow] = useState(() => Date.now());
+  const [pastaAberta, setPastaAberta] = useState<string | null>(null);
   useEffect(() => {
     const id = window.setInterval(() => setNow(Date.now()), 1000);
     return () => window.clearInterval(id);
@@ -190,6 +191,7 @@ const testimonials = [
   { name: "Lucas Prod", text: "Os stems salvaram minha vida. Consigo customizar tudo.", role: "Beatmaker" },
   { name: "Maya", text: "Variedade insana de levada. Vale cada centavo.", role: "Cantora" },
 ];
+const PASTAS_ENTREGA = [{"nome": "🇧🇷 Trap Br", "cor": "#ba68c8", "beats": ["Alright Fm 165", "Bitchies 120 Dm", "Bloco 113 Em", "Chrome Hearts 112 A#m", "Compasso 112 Am", "Destino 118 Cm", "I Act 122 Am", "Importante 115 Cm", "Loop 120 Gm", "Magica 117 Fmajor", "Marretando 180 Fm", "Maserati 100 Gm", "Miragem 162 Cm", "Molly 150 A#m", "Noite fria em Sp 112 Bm", "Notas Am 114", "Penso mais em Mim 113 Em", "Piramide 121 C#m", "Quanto Tempo 116 am", "Razão 130 bm"]}, {"nome": "🇺🇸 Trap Classic", "cor": "#4285f4", "beats": ["Advantage 150 Cm", "Amiri 155 Dmajor", "Arquivos Vazados 140 d#m", "Avenue 116 Cm", "Bk 170 Cm", "Blackcat 159 Em", "Blackout 155 D#m", "Dust 135 G#m", "Garage 64 Cmajor", "Go 150 Cm", "Good Moon C#m 121", "Infinity Fire 130 Em", "Investigação F#Major", "Malign Bar Gm 140", "Maserati 100 Gm", "Mkt 152 Bm", "Online 140 C#m", "Razão 130 bm", "Rick Ross 160 Dm", "Scarface 150 D#m", "Slime 148 Cm", "Tic Tac 168 F#m", "Trofeu 160 Am", "Trofeu 160 Am", "UNTT", "Value Cm melodic 110", "Where 160 Csustenido eBM", "dOOT dOOT 153 C#m", "slimesito 200 gm", "swimming 162 Cm", "xanax bars 169 Cm"]}, {"nome": "🌴 Florida", "cor": "#80cbc4", "beats": ["Alright Fm 165", "Bandz Up 155 G#m", "Bank Account 140 bm", "Beach 135Em", "Breeze 155 Gm", "Brightness 174 dm", "Certified Dripper 155 Gm", "Channel 170 Fm", "Club D#m 156", "First 135 Fm", "Florida Meet 165 c#m", "Mason 114 cm", "Merlow 151bpm cm", "Miami 161bpm bm", "Old Waves 81 Dmaior", "Package 170 fm", "Percocet 190 Am", "Probiotico 150g#m", "Uruguaia F Maior 157", "Zap 160 D Phrygian"]}, {"nome": "🔌 Plugg", "cor": "#b39ddb", "beats": ["Acesso 102 Fm", "Amor 120 Bm", "Avenue 116 Cm", "Certified Plug Cm 130", "Fire Night Dm 140", "Kit Kat 135 Bm", "MAGIC CITY 128 F#M", "Outros 116 Cm", "Portatil 114 Gm", "Real P 92 Am", "Shawty 114 Gm", "UNTT STRAIN STRINGS", "euS34gBtqBpLLKupqmqx", "harvest 112 fm"]}, {"nome": "🧱 Hood", "cor": "#a1887f", "beats": ["333 80 Dm", "ARQUIVO CONGELADO A MAIS DE SECULO, PERIGOSO E TOXICO NAO ABRA", "Ak 88 Cm", "Arquivos Vazados 140 d#m", "Coisas Estranhas Cm 150", "Crag 140 D#m Pentatonic", "Crashout 166 Dm", "Desordem 151 Bm", "Despedida 87 c#m", "Detonado 169 g#m", "Discordia bbmajor", "Faixa Rosa 154 Am", "Hit Panel 141 Em", "Hood Check 180 em", "Miu plaqueboymax 200 G#m", "Narcotic 180BPm Dm", "Nocta 125 D#m", "Philly Dreams 153 D#m", "Pink Belt 154 Am", "Rich Goat 143 Cm", "Rich and Freeze 143 C#m", "Scared 89 Amajor", "Skurt Cm 140", "Slime House 177 BBm", "Splices 138 c#m", "Summers 148 F#m", "Visão Limpa 173 Dm", "dance 200 f#m", "hotdrums 195 am", "my eyes 200 cmajor", "save shit 150 cm"]}, {"nome": "🩸 Type Vonoff1700", "cor": "#ef5350", "beats": ["Brazilian 170 Em", "Fvck Fmajor 155", "StarShopping 164 F#m", "Straight 176 Cm", "Tic Tac 168 F#m", "Watch Party 170 Bmajor", "open door 135 d#m"]}, {"nome": "BONÚS", "cor": "#fb8c00", "beats": ["(Levitation) Midi Progressions", "(Levitation) One Shot Pack -20260509T163941Z-3-001", "Melodias", "Preset Levitation ( Mvn Real )-20260509T164441Z-3-001", "Presets Fl Studio", "Presets pra Bandlab"]}, {"nome": "Drill | Hood Drill | Uk Drill | Sexy Drill", "cor": "#00a86b", "beats": ["4real bm150", "Big T 152 Bpm", "Carga 140 Cm", "Caribe 140 D#m", "Cash Support 150 F#m", "Chaos 140 Amajor", "Colombia 152 Em", "Dash 150 g#m", "Desfile 146 Am", "Facetime 159 cm", "Filme 140 Dm", "Gemini Gm 154", "L.a Noire 140 Cm", "La 150 Am", "Noir 130cm", "On Fire 143 Gm", "Ptsd 148 f#m", "Ringtone F#Major", "Slimeware 150 Em", "The Road 140 Cm", "Thug 147 fm", "Toxic 154 Gm"]}];
 const faq = [
   { q: "Posso lançar minha música no Spotify e no YouTube com um beat do pack?", a: "Pode. A licença é assinada no Gov.br, você distribui sua música em todas as plataformas e não precisa ceder 100% dos seus direitos. O único limite é não usar Content ID no beat." },
   { q: "Como recebo o pack?", a: "Pagou, o acesso cai na hora no seu e-mail e no WhatsApp: 120 beats em WAV pra baixar e usar pra sempre, sem mensalidade." },
@@ -1096,22 +1098,27 @@ export default function IndexPage() {
             <h3 className="text-center text-2xl md:text-3xl font-black text-white">É assim que você recebe</h3>
             <p className="mt-2 text-center text-sm text-[#aaaaaa]">Prévia da pasta de entrega — tudo organizado por estilo, pronto pra baixar.</p>
             <div className="mt-6 rounded-2xl border border-border/60 bg-[#0a0a0a] p-4 md:p-6">
-              {[
-                { nome: "🇧🇷 Trap Br", cor: "#ba68c8" },
-                { nome: "🇺🇸 Trap Classic", cor: "#4285f4" },
-                { nome: "🌴 Florida", cor: "#80cbc4" },
-                { nome: "🔌 Plugg", cor: "#b39ddb" },
-                { nome: "🧱 Hood", cor: "#a1887f" },
-                { nome: "🩸 Type Vonoff1700", cor: "#ef5350" },
-                { nome: "BONÚS", cor: "#fb8c00" },
-                { nome: "Drill | Hood Drill | Uk Drill | Sexy Drill", cor: "#00a86b" },
-              ].map((f) => (
-                <div key={f.nome} className="flex items-center gap-3 border-b border-border/40 py-3 last:border-b-0">
-                  <svg width="30" height="24" viewBox="0 0 30 24" aria-hidden="true" className="flex-shrink-0">
-                    <path d="M2 4a2 2 0 0 1 2-2h7l3 3h12a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4z" fill={f.cor} opacity="0.55" />
-                    <path d="M2 8h26v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8z" fill={f.cor} />
-                  </svg>
-                  <span className="font-bold text-white">{f.nome}</span>
+              {PASTAS_ENTREGA.map((f) => (
+                <div key={f.nome} className="border-b border-border/40 last:border-b-0">
+                  <button type="button" onClick={() => setPastaAberta(pastaAberta === f.nome ? null : f.nome)} className="flex w-full items-center gap-3 py-3 text-left" aria-expanded={pastaAberta === f.nome}>
+                    <svg width="30" height="24" viewBox="0 0 30 24" aria-hidden="true" className="flex-shrink-0">
+                      <path d="M2 4a2 2 0 0 1 2-2h7l3 3h12a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4z" fill={f.cor} opacity="0.55" />
+                      <path d="M2 8h26v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8z" fill={f.cor} />
+                    </svg>
+                    <span className="flex-1 font-bold text-white">{f.nome}</span>
+                    <span className="rounded-full bg-white/10 px-2 py-0.5 text-xs font-bold text-white/80">{f.beats.length} {f.nome === "BONÚS" ? "itens" : "beats"}</span>
+                    <span className="text-primary" aria-hidden="true">{pastaAberta === f.nome ? "▾" : "▸"}</span>
+                  </button>
+                  {pastaAberta === f.nome && (
+                    <div className="pb-3 pl-11">
+                      {f.beats.map((b) => (
+                        <div key={b} className="flex items-center gap-2 py-1.5 text-sm text-white/70">
+                          <span aria-hidden="true">🔒</span><span>{b}</span>
+                        </div>
+                      ))}
+                      <p className="mt-2 text-xs font-bold text-primary">🔒 Pra ouvir e baixar, garante o pack</p>
+                    </div>
+                  )}
                 </div>
               ))}
               <div className="mt-4 flex items-center gap-3 rounded-xl border border-primary/40 bg-primary/10 px-4 py-3">
