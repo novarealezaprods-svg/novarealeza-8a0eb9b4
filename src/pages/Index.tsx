@@ -262,7 +262,7 @@ const faqSchema = {
 // Prints reais de conversa, versionados aqui. Antes a secao "Avaliacoes do
 // pack" so lia do Supabase; com o projeto fora do ar ela caia nos depoimentos
 // genericos de exemplo, que sao bem mais fracos que a conversa real.
-const PROOF_IMAGES: string[] = [prova1, prova2, prova3, prova4, prova5, prova6, prova7, prova8, prova9];
+const PROOF_IMAGES: string[] = [prova3, prova1, prova2, prova4, prova5, prova6, prova7, prova8, prova9];
 
 const NEW_PROOF_IMAGES: string[] = [prova1, prova3, prova5];
 
@@ -1138,29 +1138,18 @@ export default function IndexPage() {
             </p>
           </div>
           {proofImages.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
-              {proofImages.map((src, i) => {
-                const isLastRow = i >= proofImages.length - (proofImages.length % 2 === 0 ? 2 : 1);
-                const isRightCol = i % 2 === 1;
-                return (
-                  <div
-                    key={i}
-                    className={`p-3 md:p-4 ${isRightCol ? "border-l border-border" : ""} ${!isLastRow ? "border-b border-border" : ""}`}
-                  >
-                    <div className="relative w-full aspect-square">
-                      <img
-                        src={normalizeDirectUrl(src)}
-                        alt={`Prova social ${i + 1}`}
-                        loading="lazy"
-                        decoding="async"
-                        width="600"
-                        height="600"
-                        className="absolute inset-0 w-full h-full object-contain"
-                      />
-                    </div>
-                  </div>
-                );
-              })}
+            <div className="columns-1 sm:columns-2 lg:columns-3 gap-4">
+              {proofImages.map((src, i) => (
+                <div key={i} className="mb-4 break-inside-avoid">
+                  <img
+                    src={normalizeDirectUrl(src)}
+                    alt={`Prova social ${i + 1}`}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-auto rounded-xl border border-border/60"
+                  />
+                </div>
+              ))}
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
