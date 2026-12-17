@@ -1449,7 +1449,7 @@ html, body {
   z-index: 40;
   display: flex;
   justify-content: center;
-  padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+  padding: 18px 16px calc(22px + env(safe-area-inset-bottom, 0px));
   background: linear-gradient(180deg, transparent 0%, rgba(8, 8, 8, 0.85) 30%, rgba(8, 8, 8, 0.97) 100%);
   backdrop-filter: blur(6px);
   animation: sticky-cta-in 0.35s cubic-bezier(0.22, 1, 0.36, 1);
