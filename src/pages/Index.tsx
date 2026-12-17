@@ -7,15 +7,15 @@ import { normalizeDirectUrl } from "@/lib/normalize-url";
 import { VideoPreview } from "@/components/VideoPreview";
 import { Snowfall } from "@/components/Snowfall";
 import { ChristmasGiftPopup } from "@/components/ChristmasGiftPopup";
-import prova1 from "@/assets/proof-images/prova-1-20261217b.svg";
-import prova2 from "@/assets/proof-images/prova-2-20261217b.svg";
-import prova3 from "@/assets/proof-images/prova-3-20261217b.svg";
-import prova4 from "@/assets/proof-images/prova-4-20261217b.svg";
-import prova5 from "@/assets/proof-images/prova-5-20261217b.svg";
-import prova6 from "@/assets/proof-images/prova-6-20261217b.svg";
-import prova7 from "@/assets/proof-images/prova-7-20261217b.svg";
-import prova8 from "@/assets/proof-images/prova-8-20261217b.svg";
-import prova9 from "@/assets/proof-images/prova-9-20261217b.svg";
+import prova1 from "@/assets/proof-images/prova-1-20261217c.svg";
+import prova2 from "@/assets/proof-images/prova-2-20261217c.svg";
+import prova3 from "@/assets/proof-images/prova-3-20261217c.svg";
+import prova4 from "@/assets/proof-images/prova-4-20261217c.svg";
+import prova5 from "@/assets/proof-images/prova-5-20261217c.svg";
+import prova6 from "@/assets/proof-images/prova-6-20261217c.svg";
+import prova7 from "@/assets/proof-images/prova-7-20261217c.svg";
+import prova8 from "@/assets/proof-images/prova-8-20261217c.svg";
+import prova9 from "@/assets/proof-images/prova-9-20261217c.svg";
 import garantia7Dias from "@/assets/garantia-7-dias.webp";
 import licencaAssinada from "@/assets/licenca-assinada.webp";
 import logoNovaRealeza from "@/assets/logo-nova-realeza.webp";
@@ -262,9 +262,9 @@ const faqSchema = {
 // Prints reais de conversa, versionados aqui. Antes a secao "Avaliacoes do
 // pack" so lia do Supabase; com o projeto fora do ar ela caia nos depoimentos
 // genericos de exemplo, que sao bem mais fracos que a conversa real.
-const PROOF_IMAGES: string[] = [prova3, prova1, prova2, prova4, prova5, prova6, prova7, prova8, prova9];
+const PROOF_IMAGES: string[] = [prova1, prova2, prova3, prova4, prova5, prova6, prova7, prova8, prova9];
 
-const NEW_PROOF_IMAGES: string[] = [prova1, prova3, prova5];
+const NEW_PROOF_IMAGES: string[] = [prova1, prova2, prova3];
 
 // Visualizers de fundo, casados pelo nome do beat (sem acento, sem
 // diferenciar maiuscula/minuscula). Os videos ficam em public/visualizers/,
