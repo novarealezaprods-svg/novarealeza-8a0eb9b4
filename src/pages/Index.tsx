@@ -35,7 +35,6 @@ const BLACK_FRIDAY_END = new Date("2026-12-10T23:59:59-03:00");
 // Retorna null quando o prazo acaba, pra o selo sumir do card.
 function useBlackFridayCountdown(): string | null {
   const [now, setNow] = useState(() => Date.now());
-  const [pastaAberta, setPastaAberta] = useState<string | null>(null);
   useEffect(() => {
     const id = window.setInterval(() => setNow(Date.now()), 1000);
     return () => window.clearInterval(id);
@@ -290,6 +289,7 @@ const CHECKOUT_URL_SUPREME_FALLBACK = "https://app.kawaipay.com/checkout/10258";
 
 
 export default function IndexPage() {
+  const [pastaAberta, setPastaAberta] = useState<string | null>(null);
   const [previewVideo, setPreviewVideo] = useState<string | null>(VSL_URL_FALLBACK);
   const [vslThumbnail, setVslThumbnail] = useState<string | null>(VSL_THUMBNAIL_FALLBACK);
   const [proofImages, setProofImages] = useState<string[]>(PROOF_IMAGES);
