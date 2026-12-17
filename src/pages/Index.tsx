@@ -988,89 +988,6 @@ export default function IndexPage() {
         </div>
       </section>
 
-      <section className="py-10 md:py-14 bg-background border-t border-border/50">
-        <div className={CONTAINER}>
-          <div className="mt-10 md:mt-12 max-w-3xl mx-auto reveal">
-            <div
-              className="rounded-2xl p-6 md:p-8 border border-primary/30 bg-[#0a0a0a] text-center"
-              style={{ boxShadow: "0 10px 40px -10px hsl(var(--primary) / 0.25)" }}
-            >
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-2 mb-6">
-                <div className="flex items-center gap-2.5">
-                  <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-primary text-sm font-black text-black">1</span>
-                  <span className="text-sm font-bold text-white">Você paga</span>
-                </div>
-                <ChevronRight className="hidden sm:block h-4 w-4 flex-shrink-0 text-primary/70" aria-hidden="true" />
-                <div className="flex items-center gap-2.5">
-                  <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-primary text-sm font-black text-black">2</span>
-                  <span className="text-sm font-bold text-white">Recebe o link na hora</span>
-                </div>
-                <ChevronRight className="hidden sm:block h-4 w-4 flex-shrink-0 text-primary/70" aria-hidden="true" />
-                <div className="flex items-center gap-2.5">
-                  <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-primary text-sm font-black text-black">3</span>
-                  <span className="text-sm font-bold text-white">Baixa e usa pra sempre</span>
-                </div>
-              </div>
-              <span className="inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider bg-primary/10 text-primary border border-primary/30">
-                <Zap className="h-3 w-3" />
-                Entrega imediata
-              </span>
-              <h3 className="mt-4 text-2xl md:text-3xl font-black text-white leading-tight">
-                Como você vai receber seus beats
-              </h3>
-              <p className="mt-3 text-sm md:text-base text-[#aaaaaa] max-w-xl mx-auto">
-                Logo após a confirmação do pagamento, você recebe o acesso completo direto no seu <span className="text-white font-semibold">WhatsApp</span> e no seu <span className="text-white font-semibold">Gmail</span>. Sem espera, sem complicação.
-              </p>
-
-              <div className="mt-7 grid sm:grid-cols-2 gap-4 max-w-xl mx-auto">
-                <div className="relative rounded-xl p-4 border border-border/60 bg-background/40 text-left">
-                  <span className="absolute top-3 right-3 rounded-full bg-primary px-2 py-0.5 text-[10px] font-black tracking-wider text-black">NA HORA</span>
-                  <div className="flex items-center gap-3">
-                    <span className="flex items-center justify-center h-11 w-11 rounded-full bg-[#25D366]/15 text-[#25D366] flex-shrink-0">
-                      <MessageCircle className="h-5 w-5" />
-                    </span>
-                    <div>
-                      <div className="text-white font-bold text-sm">WhatsApp</div>
-                      <div className="text-xs text-[#d9c98e]">Link do Drive enviado na hora</div>
-                    </div>
-                  </div>
-                  <div className="mt-3 rounded-lg rounded-tl-none border border-white/5 bg-[#0b141a] px-3 py-2">
-                    <p className="text-xs text-white/90">Seu Pack 120 Beats chegou!</p>
-                    <p className="text-[11px] text-[#53bdeb]">drive.google.com · 120 beats em WAV</p>
-                  </div>
-                </div>
-                <div className="relative rounded-xl p-4 border border-border/60 bg-background/40 text-left">
-                  <span className="absolute top-3 right-3 rounded-full bg-primary px-2 py-0.5 text-[10px] font-black tracking-wider text-black">VITALÍCIO</span>
-                  <div className="flex items-center gap-3">
-                    <span className="flex items-center justify-center h-11 w-11 rounded-full bg-[#EA4335]/15 text-[#EA4335] flex-shrink-0">
-                      <Mail className="h-5 w-5" />
-                    </span>
-                    <div>
-                      <div className="text-white font-bold text-sm">Gmail</div>
-                      <div className="text-xs text-[#d9c98e]">Acesso vitalício no e-mail</div>
-                    </div>
-                  </div>
-                  <div className="mt-3 rounded-lg border border-white/5 bg-white/5 px-3 py-2">
-                    <div className="flex items-center gap-2">
-                      <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-[#EA4335] text-[10px] font-black text-white">N</span>
-                      <p className="text-xs font-bold text-white">Nova Realeza</p>
-                    </div>
-                    <p className="mt-1 text-[11px] text-white/70">Seu acesso ao Pack 120 Beats</p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
-                <span className="rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">Acesso imediato</span>
-                <span className="rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">Sem mensalidade</span>
-                <span className="rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">Pra sempre seu</span>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </section>
-
       <section className="py-6 md:py-8 bg-background border-t border-border/50">
         <div className={CONTAINER}>
           {/* BLOCO 1 — Antes vs Depois */}
@@ -1240,6 +1157,89 @@ export default function IndexPage() {
         </div>
       </section>
 
+
+      <section className="py-10 md:py-14 bg-background border-t border-border/50">
+        <div className={CONTAINER}>
+          <div className="mt-10 md:mt-12 max-w-3xl mx-auto reveal">
+            <div
+              className="rounded-2xl p-6 md:p-8 border border-primary/30 bg-[#0a0a0a] text-center"
+              style={{ boxShadow: "0 10px 40px -10px hsl(var(--primary) / 0.25)" }}
+            >
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-2 mb-6">
+                <div className="flex items-center gap-2.5">
+                  <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-primary text-sm font-black text-black">1</span>
+                  <span className="text-sm font-bold text-white">Você paga</span>
+                </div>
+                <ChevronRight className="hidden sm:block h-4 w-4 flex-shrink-0 text-primary/70" aria-hidden="true" />
+                <div className="flex items-center gap-2.5">
+                  <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-primary text-sm font-black text-black">2</span>
+                  <span className="text-sm font-bold text-white">Recebe o link na hora</span>
+                </div>
+                <ChevronRight className="hidden sm:block h-4 w-4 flex-shrink-0 text-primary/70" aria-hidden="true" />
+                <div className="flex items-center gap-2.5">
+                  <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-primary text-sm font-black text-black">3</span>
+                  <span className="text-sm font-bold text-white">Baixa e usa pra sempre</span>
+                </div>
+              </div>
+              <span className="inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider bg-primary/10 text-primary border border-primary/30">
+                <Zap className="h-3 w-3" />
+                Entrega imediata
+              </span>
+              <h3 className="mt-4 text-2xl md:text-3xl font-black text-white leading-tight">
+                Como você vai receber seus beats
+              </h3>
+              <p className="mt-3 text-sm md:text-base text-[#aaaaaa] max-w-xl mx-auto">
+                Logo após a confirmação do pagamento, você recebe o acesso completo direto no seu <span className="text-white font-semibold">WhatsApp</span> e no seu <span className="text-white font-semibold">Gmail</span>. Sem espera, sem complicação.
+              </p>
+
+              <div className="mt-7 grid sm:grid-cols-2 gap-4 max-w-xl mx-auto">
+                <div className="relative rounded-xl p-4 border border-border/60 bg-background/40 text-left">
+                  <span className="absolute top-3 right-3 rounded-full bg-primary px-2 py-0.5 text-[10px] font-black tracking-wider text-black">NA HORA</span>
+                  <div className="flex items-center gap-3">
+                    <span className="flex items-center justify-center h-11 w-11 rounded-full bg-[#25D366]/15 text-[#25D366] flex-shrink-0">
+                      <MessageCircle className="h-5 w-5" />
+                    </span>
+                    <div>
+                      <div className="text-white font-bold text-sm">WhatsApp</div>
+                      <div className="text-xs text-[#d9c98e]">Link do Drive enviado na hora</div>
+                    </div>
+                  </div>
+                  <div className="mt-3 rounded-lg rounded-tl-none border border-white/5 bg-[#0b141a] px-3 py-2">
+                    <p className="text-xs text-white/90">Seu Pack 120 Beats chegou!</p>
+                    <p className="text-[11px] text-[#53bdeb]">drive.google.com · 120 beats em WAV</p>
+                  </div>
+                </div>
+                <div className="relative rounded-xl p-4 border border-border/60 bg-background/40 text-left">
+                  <span className="absolute top-3 right-3 rounded-full bg-primary px-2 py-0.5 text-[10px] font-black tracking-wider text-black">VITALÍCIO</span>
+                  <div className="flex items-center gap-3">
+                    <span className="flex items-center justify-center h-11 w-11 rounded-full bg-[#EA4335]/15 text-[#EA4335] flex-shrink-0">
+                      <Mail className="h-5 w-5" />
+                    </span>
+                    <div>
+                      <div className="text-white font-bold text-sm">Gmail</div>
+                      <div className="text-xs text-[#d9c98e]">Acesso vitalício no e-mail</div>
+                    </div>
+                  </div>
+                  <div className="mt-3 rounded-lg border border-white/5 bg-white/5 px-3 py-2">
+                    <div className="flex items-center gap-2">
+                      <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-[#EA4335] text-[10px] font-black text-white">N</span>
+                      <p className="text-xs font-bold text-white">Nova Realeza</p>
+                    </div>
+                    <p className="mt-1 text-[11px] text-white/70">Seu acesso ao Pack 120 Beats</p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
+                <span className="rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">Acesso imediato</span>
+                <span className="rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">Sem mensalidade</span>
+                <span className="rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">Pra sempre seu</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
 
       <section className="page-end-bg relative overflow-hidden py-6 md:py-8 border-t border-border/50">
         {/* brilho azul suave no rodape: fecha a pagina no azul royal, espelhando o dourado do topo */}
