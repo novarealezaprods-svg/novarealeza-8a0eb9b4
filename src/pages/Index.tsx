@@ -769,8 +769,8 @@ export default function IndexPage() {
                 <div className="relative mx-auto w-full max-w-[520px]">
                   <VagasHojeBadge />
                   <img
-                    src="/img/pack-120-box-cleber-transparente.webp?v=20261216b"
-                    alt="Caixa do Pack 120 Beats de Trap — produtor no estúdio em preto e branco com o 120 em amarelo"
+                    src="/img/pack-120-beats-box-v2.webp?v=20261217"
+                    alt="Caixa do Pack 120 Beats de Trap em preto e branco, estética underground"
                     className="pack-offer-box w-full"
                     loading="lazy"
                     decoding="async"
