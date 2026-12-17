@@ -931,6 +931,7 @@ export default function IndexPage() {
           <div className="max-w-3xl mx-auto reveal">
             <h3 className="text-center text-2xl md:text-3xl font-black text-white">É assim que você recebe</h3>
             <p className="mt-2 text-center text-sm text-[#aaaaaa]">Prévia da pasta de entrega — o pack está em constante atualização: nasceu com 120 beats e hoje a pasta já tem 145. Quem compra recebe as atualizações futuras sem pagar de novo.</p>
+            <p className="mt-5 text-center text-sm font-bold text-primary">👆 Toque nas pastas para pré-visualizar</p>
             <div className="mt-6 rounded-2xl border border-border/60 bg-[#0a0a0a] p-4 md:p-6">
               {PASTAS_ENTREGA.map((f) => (
                 <div key={f.nome} className="border-b border-border/40 last:border-b-0">
