@@ -92,9 +92,9 @@ function VagasHojeBadge() {
       aria-label={`Restam ${vagas} ${vagas === 1 ? "vaga" : "vagas"} hoje com pistas separadas de bônus`}
     >
       <span>
-        Restam {vagas} {vagas === 1 ? "vaga" : "vagas"} hoje
+        Os 7 primeiros de hoje
       </span>
-      <span className="vagas-bonus">pistas separadas grátis</span>
+      <span className="vagas-bonus">pistas separadas grátis · restam {vagas}</span>
     </div>
   );
 }
