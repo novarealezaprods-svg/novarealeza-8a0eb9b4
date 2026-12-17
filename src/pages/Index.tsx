@@ -52,21 +52,46 @@ function useBlackFridayCountdown(): string | null {
     : `${pad(hours)}h ${pad(minutes)}m ${pad(seconds)}s`;
 }
 
-// Selo de urgencia da Black Friday no canto superior direito da box.
-// Componente proprio pra contagem nao forcar o re-render da pagina
-// inteira a cada segundo. Some sozinho quando o prazo acaba.
-function BlackFridayBadge() {
-  const countdown = useBlackFridayCountdown();
-  if (!countdown) return null;
+// Selo de vagas do dia no canto superior direito da box (onde ficava o
+// da Black Friday): as 7 primeiras compras pagas do dia ganham as pistas
+// separadas de bonus. O numero e REAL -- vem de /vagas-hoje.json, que a
+// automacao atualiza a partir das vendas pagas do dia na KawaiPay
+// (vagas = 7 - vendas pagas de hoje). O selo so aparece se o JSON for de
+// hoje (America/Sao_Paulo) e ainda houver vaga; zerou, some. Componente
+// proprio com estado isolado -- hook nenhum fora de componente.
+function VagasHojeBadge() {
+  const [vagas, setVagas] = useState<number | null>(null);
+  useEffect(() => {
+    let alive = true;
+    const hojeBRT = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "America/Sao_Paulo",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).format(new Date());
+    fetch(`/vagas-hoje.json?t=${Date.now()}`, { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (!alive || !d) return;
+        if (d.data === hojeBRT && Number.isInteger(d.vagas) && d.vagas > 0 && d.vagas <= 7) {
+          setVagas(d.vagas);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, []);
+  if (!vagas) return null;
   return (
     <div
-      className="black-friday-badge"
-      role="timer"
-      aria-label={`Faltam ${countdown} para acabar a Black Friday`}
+      className="black-friday-badge vagas-hoje-badge"
+      aria-label={`Restam ${vagas} ${vagas === 1 ? "vaga" : "vagas"} hoje com pistas separadas de bônus`}
     >
-      <span>Black Friday</span>
-      <span className="bf-termina">termina em</span>
-      <span className="bf-time tabular-nums">{countdown}</span>
+      <span>
+        Restam {vagas} {vagas === 1 ? "vaga" : "vagas"} hoje
+      </span>
+      <span className="bf-termina">com pistas separadas</span>
     </div>
   );
 }
@@ -742,7 +767,7 @@ export default function IndexPage() {
                 {/* Box do pack como protagonista: o visitante vê o
                     produto antes do preço, em vez de um card só de texto. */}
                 <div className="relative mx-auto w-full max-w-[520px]">
-                  <BlackFridayBadge />
+                  <VagasHojeBadge />
                   <img
                     src="/img/pack-120-box-cleber-transparente.webp?v=20261216b"
                     alt="Caixa do Pack 120 Beats de Trap — produtor no estúdio em preto e branco com o 120 em amarelo"
