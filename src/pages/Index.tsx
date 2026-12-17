@@ -91,7 +91,7 @@ function VagasHojeBadge() {
       <span>
         Restam {vagas} {vagas === 1 ? "vaga" : "vagas"} hoje
       </span>
-      <span className="bf-termina">com pistas separadas</span>
+      <span className="vagas-bonus">pistas separadas grátis</span>
     </div>
   );
 }
