@@ -1134,63 +1134,6 @@ html, body {
     drop-shadow(0 0 55px rgba(255, 196, 0, 0.16));
 }
 
-/* Selo de urgencia da Black Friday: pilula vermelha compacta no canto
-   superior direito da box, com a lateral alinhada a lateral da box e
-   assentada sobre a borda superior, como um selo na caixa. Sempre numa
-   linha so', sem emoji e sem pontinho no rotulo pra caber no celular.
-   Inclinado 3 graus no sentido horario, com o giro ancorado na direita,
-   pra acompanhar a inclinacao da tampa da box (medida na arte: a borda
-   da tampa desce para a direita em ~3 graus). */
-.black-friday-badge {
-  position: absolute;
-  top: -14px;
-  right: 0;
-  z-index: 5;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  max-width: calc(100% - 16px);
-  padding: 7px 12px;
-  border-radius: 999px;
-  background: linear-gradient(135deg, #ff3b30 0%, #b91c1c 100%);
-  color: #fff;
-  font-size: 10px;
-  font-weight: 900;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  overflow: hidden;
-  box-shadow:
-    0 8px 24px rgba(255, 45, 45, 0.45),
-    inset 0 1px 0 rgba(255, 255, 255, 0.35);
-  transform: rotate(3deg);
-  transform-origin: right center;
-}
-/* Em telas muito estreitas, esconde o "termina em" pra contagem nunca
-   ficar cortada na borda. */
-@media (max-width: 359px) {
-  .black-friday-badge .bf-termina { display: none; }
-}
-.vagas-hoje-badge {
-  flex-direction: column;
-  gap: 0;
-  line-height: 1.25;
-  padding: 8px 16px;
-  font-size: 12px;
-  text-align: center;
-}
-.vagas-hoje-badge .vagas-bonus {
-  font-size: 10px;
-  letter-spacing: 0.08em;
-  opacity: 0.92;
-}
-@media (min-width: 768px) {
-  .black-friday-badge {
-    padding: 8px 14px;
-    font-size: 12px;
-    letter-spacing: 0.05em;
-  }
-}
 .supreme-strike {
   color: #888;
   text-decoration: line-through;
@@ -1815,7 +1758,6 @@ html, body {
 /* ===== HERO APROVADA (mockup: headline visivel + preco maior) =====
    Ordem: headline -> VSL 3D -> CTA -> preco -> selos. O chip de timer da
    Black Friday no topo da hero foi removido em 2026-12-05; o selo
-   .black-friday-badge do card (pilula inclinada 3deg) continua intacto,
    assim como o palco .hero-stage. */
 .hero-headline {
   display: block;

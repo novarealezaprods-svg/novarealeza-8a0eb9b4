@@ -29,97 +29,6 @@ const BeatCarouselDialog = lazy(() => import("@/components/BeatCarouselDialog"))
 const PRECO_120 = 47.9;
 const OFERTA_120 = "Pack 120 Beats de Trap";
 
-// Fim da Black Friday estendida: quinta-feira, 10 de dezembro de 2026, 23h59
-// (horario de Brasilia). O selo de urgencia no card some sozinho quando
-// o prazo acaba -- pra trocar a data, basta mudar esta linha.
-const BLACK_FRIDAY_END = new Date("2026-12-10T23:59:59-03:00");
-
-// Contagem regressiva ao vivo da Black Friday ("2d 20h 14m 33s").
-// Retorna null quando o prazo acaba, pra o selo sumir do card.
-function useBlackFridayCountdown(): string | null {
-  const [now, setNow] = useState(() => Date.now());
-  useEffect(() => {
-    const id = window.setInterval(() => setNow(Date.now()), 1000);
-    return () => window.clearInterval(id);
-  }, []);
-  const diff = BLACK_FRIDAY_END.getTime() - now;
-  if (diff <= 0) return null;
-  const totalSeconds = Math.floor(diff / 1000);
-  const days = Math.floor(totalSeconds / 86400);
-  const hours = Math.floor((totalSeconds % 86400) / 3600);
-  const minutes = Math.floor((totalSeconds % 3600) / 60);
-  const seconds = totalSeconds % 60;
-  const pad = (n: number) => String(n).padStart(2, "0");
-  return days > 0
-    ? `${days}d ${pad(hours)}h ${pad(minutes)}m ${pad(seconds)}s`
-    : `${pad(hours)}h ${pad(minutes)}m ${pad(seconds)}s`;
-}
-
-// Selo de vagas do dia no canto superior direito da box (onde ficava o
-// da Black Friday): as 7 primeiras compras pagas do dia ganham as pistas
-// separadas de bonus. O numero e REAL -- vem de /vagas-hoje.json, que a
-// automacao atualiza a partir das vendas pagas do dia na KawaiPay
-// (vagas = 7 - vendas pagas de hoje). O selo so aparece se o JSON for de
-// hoje (America/Sao_Paulo) e ainda houver vaga; zerou, some. Componente
-// proprio com estado isolado -- hook nenhum fora de componente.
-function VagasHojeBadge() {
-  const [vagas, setVagas] = useState<number | null>(null);
-  const [display, setDisplay] = useState<number | null>(null);
-  // Efeito visual: o numero desce rapido de 50 ate o valor real quando o
-  // selo aparece, pra chamar o olho pra escassez verdadeira.
-  useEffect(() => {
-    if (!vagas) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setDisplay(vagas);
-      return;
-    }
-    const start = performance.now();
-    const dur = 1100;
-    let raf = 0;
-    const tick = (t: number) => {
-      const k = Math.min(1, (t - start) / dur);
-      const eased = 1 - Math.pow(1 - k, 3);
-      setDisplay(Math.round(50 + (vagas - 50) * eased));
-      if (k < 1) raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [vagas]);
-  useEffect(() => {
-    let alive = true;
-    const hojeBRT = new Intl.DateTimeFormat("en-CA", {
-      timeZone: "America/Sao_Paulo",
-      year: "numeric",
-      month: "2-digit",
-      day: "2-digit",
-    }).format(new Date());
-    fetch(`/vagas-hoje.json?t=${Date.now()}`, { cache: "no-store" })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => {
-        if (!alive || !d) return;
-        if (d.data === hojeBRT && Number.isInteger(d.vagas) && d.vagas > 0 && d.vagas <= 7) {
-          setVagas(d.vagas);
-        }
-      })
-      .catch(() => {});
-    return () => {
-      alive = false;
-    };
-  }, []);
-  if (!vagas) return null;
-  return (
-    <div
-      className="black-friday-badge vagas-hoje-badge"
-      aria-label={`Restam ${vagas} ${vagas === 1 ? "vaga" : "vagas"} hoje com pistas separadas de bônus`}
-    >
-      <span>
-        Os 7 primeiros de hoje
-      </span>
-      <span className="vagas-bonus">pistas separadas grátis · restam {display ?? vagas}</span>
-    </div>
-  );
-}
-
 // Palco 3D leve do hero (sem Three.js, sem dependencia nova): a VSL inclina
 // ate ~7deg seguindo o ponteiro no desktop e a rolagem no celular, com
 // flutuacao automatica quando nao ha interacao. Tudo via CSS vars escritas
@@ -791,7 +700,6 @@ export default function IndexPage() {
                 {/* Box do pack como protagonista: o visitante vê o
                     produto antes do preço, em vez de um card só de texto. */}
                 <div className="relative mx-auto w-full max-w-[520px]">
-                  <VagasHojeBadge />
                   <img
                     src="/img/pack-120-beats-box-v2.webp?v=20261217"
                     alt="Caixa do Pack 120 Beats de Trap em preto e branco, estética underground"
