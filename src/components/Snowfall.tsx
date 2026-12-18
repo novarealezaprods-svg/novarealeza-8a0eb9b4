@@ -1,8 +1,9 @@
 // Neve caindo (Natal, temporario): camada fixa de flocos ATRAS de todo o
 // conteudo (z-index 0; o <main> e os elementos fixos ficam por cima), sem
 // video e sem peso — so transform/opacity, que a GPU compoe sozinha. O
-// floco usa a textura do floco azul que o Cleber mandou (a imagem foi
-// embutida em base64 no CSS, pra nao depender de arquivo), nao bolinha
+// floco usa a textura do floco azul que o Cleber mandou, reduzida pra
+// 64px e embutida em base64 webp no CSS (a original de 256px pesava
+// 62KB no CSS), nao bolinha
 // branca.
 // Os flocos sao deterministicos (nada de Math.random no render), com delay
 // negativo pra neve ja estar caindo quando a pagina abre.
