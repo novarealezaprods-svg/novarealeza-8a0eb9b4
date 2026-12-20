@@ -1,9 +1,10 @@
 // Presente de Natal — pop-up do Papai Noel do Trap (temporário, tirar
 // quando o Natal passar, junto com a neve e o gorro do leão).
 //
-// Abre uma única vez por sessão, no clique na TERCEIRA prévia distinta
-// (ver Index.tsx: conta cliques em URLs distintas e abre na 3ª).
-// O texto diz que ele OUVIU as 3 prévias AQUI NO SITE — não no anúncio
+// Abre uma única vez por sessão, no clique em TODAS as prévias distintas
+// da grade (ver Index.tsx: conta cliques em URLs distintas e abre na
+// última). O texto diz que ele OUVIU todas as prévias AQUI NO SITE — não
+// no anúncio
 // (ordem do Cleber 20:50). A figurinha é grande de propósito (h-52).
 //
 // Checkout real da promoção: link enviado pelo Cleber em 2026-12-10
@@ -88,9 +89,9 @@ export function ChristmasGiftPopup({
         </h2>
 
         <p className="mt-3 text-sm leading-relaxed" style={{ color: "#D4D4D4" }}>
-          O Papai Noel do Trap passou por aqui: você ouviu 3 prévias aqui
-          no site e ganhou um presente de Natal — o Pack 120 Beats de Trap
-          com um preço especial, só pra quem chegou até aqui.
+          O Papai Noel do Trap passou por aqui: você ouviu todas as
+          prévias aqui no site e ganhou um presente de Natal — o Pack 120
+          Beats de Trap com um preço especial, só pra quem chegou até aqui.
         </p>
 
         <p className="mt-4">

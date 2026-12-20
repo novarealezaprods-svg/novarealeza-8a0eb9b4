@@ -319,7 +319,7 @@ export function BeatPlayer({
   onOpen?: (index: number) => void;
   // Disparado no clique no play do card (não por tempo ouvindo). O Index
   // usa pra contar prévias distintas clicadas (presente de Natal: abre
-  // o pop-up no clique da 3ª prévia distinta).
+  // o pop-up no clique em todas as prévias distintas).
   onPreviewClick?: () => void;
 }) {
   const snap = useSyncExternalStore(subscribe, getSnapshot, getSnapshot);
@@ -402,7 +402,7 @@ export function BeatPlayer({
       return;
     }
     // Clique no play conta na hora — o pop-up do presente abre no clique
-    // da 3ª prévia distinta, sem esperar o áudio tocar.
+    // de todas as prévias distintas, sem esperar o áudio tocar.
     onPreviewClick?.();
     playUrl(resolvedUrl, beat.startAt ?? 0);
   };
