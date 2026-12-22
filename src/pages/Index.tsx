@@ -799,7 +799,7 @@ export default function IndexPage({ variant = "br" }: { variant?: "br" | "pt" })
                 </div>
                 {/* Formas de pagamento e entrega, logo abaixo do CTA. */}
                 <div className="mt-4 flex flex-wrap items-center justify-center gap-2" aria-label="Formas de pagamento e entrega">
-                  {(pt ? ["PayPal", "Cartão", "Acesso imediato"] : ["Pix", "Cartão", "Acesso imediato"]).map((t) => (
+                  {(pt ? ["Pagamento seguro via PayPal", "Acesso imediato"] : ["Pix", "Cartão", "Acesso imediato"]).map((t) => (
                     <span
                       key={t}
                       className="inline-flex items-center rounded-full border border-[#d4af37]/40 bg-white/[0.03] px-3 py-1 text-[11px] font-bold tracking-wide text-[#f0d78c]"
@@ -817,7 +817,7 @@ export default function IndexPage({ variant = "br" }: { variant?: "br" | "pt" })
                     Garantia estendida de 7 dias · Pagamento 100% seguro
                   </p>
                   <p className="mt-2 text-xs text-[#d9c98e]/80">
-                    {pt ? "PayPal ou cartão · Acesso imediato após a confirmação" : "Pix com aprovação imediata · Cartão em até 6x sem juros"}
+                    {pt ? "Pagamento via PayPal · Acesso imediato após a confirmação" : "Pix com aprovação imediata · Cartão em até 6x sem juros"}
                   </p>
                 </div>
               </div>
@@ -1229,7 +1229,7 @@ export default function IndexPage({ variant = "br" }: { variant?: "br" | "pt" })
         <p className="text-lg font-black text-white">Nova Realeza <span className="text-primary">— São Paulo/SP</span></p>
         <p className="mt-3 text-sm text-white/80">Suporte: <a className="font-bold text-primary underline" href="https://wa.me/5511978768141" target="_blank" rel="noreferrer">WhatsApp</a> · <a className="font-bold text-primary underline" href="mailto:novarealezaprods@gmail.com">novarealezaprods@gmail.com</a> · <a className="font-bold text-primary underline" href="https://instagram.com/novarealezaprods" target="_blank" rel="noreferrer">@novarealezaprods</a></p>
         <p className="mt-3 text-sm font-bold text-white">Garantia estendida de 7 dias · Pagamento 100% seguro · Acesso imediato</p>
-        <p className="mt-2 text-xs text-white/60">{pt ? "PayPal ou cartão · Licença assinada digitalmente" : "Pix com aprovação imediata · Cartão em até 6x sem juros · Licença assinada via Gov.br"}</p>
+        <p className="mt-2 text-xs text-white/60">{pt ? "Pagamento via PayPal · Licença assinada digitalmente" : "Pix com aprovação imediata · Cartão em até 6x sem juros · Licença assinada via Gov.br"}</p>
         <p className="mt-5 text-xs text-white/50">Cléber Marques Ernandes Filho · CNPJ 51.800.800/0001-28</p>
       </footer>
 
