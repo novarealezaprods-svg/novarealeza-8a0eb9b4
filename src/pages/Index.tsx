@@ -27,6 +27,7 @@ const BeatCarouselDialog = lazy(() => import("@/components/BeatCarouselDialog"))
 // Valor e nome da oferta, como o tracking externo recebe no clique.
 // Tem que bater com o preco exibido no card e com o que o checkout cobra.
 const PRECO_120 = 47.9;
+const PRECO_120_PT = 14.9; // Portugal: checkout 10846 em EUR
 const OFERTA_120 = "Pack 120 Beats de Trap";
 
 // Palco 3D leve do hero (sem Three.js, sem dependencia nova): a VSL inclina
@@ -155,6 +156,12 @@ const faq = [
   { q: "Os beats vêm em WAV?", a: "Sim, os 120 beats são em WAV, prontos pra gravar, mixar e lançar." },
   { q: "Tem garantia?", a: "Sim, garantia estendida de 7 dias, incondicional. Se não curtir, devolvemos seu dinheiro — risco zero." },
 ];
+const faqPt = [
+  { q: "Posso lançar a minha música no Spotify e no YouTube com um beat do pack?", a: "Podes. A licença é assinada digitalmente, distribuis a tua música em todas as plataformas e não precisas de ceder 100% dos teus direitos. O único limite é não usar Content ID no beat." },
+  { q: "Como recebo o pack?", a: "Pagaste, o acesso cai na hora no teu e-mail e no WhatsApp: são 145 beats em WAV na pasta hoje (o pack nasceu com 120 e está em constante atualização) para descarregar e usar para sempre, sem mensalidade — e as atualizações futuras entram no mesmo acesso, sem pagar outra vez." },
+  { q: "Os beats vêm em WAV?", a: "Sim, os 120 beats são em ficheiro WAV, prontos para gravar, misturar e lançar." },
+  { q: "Tem garantia?", a: "Sim, garantia estendida de 7 dias, incondicional. Se não gostares, devolvemos o teu dinheiro — risco zero." },
+];
 const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -244,15 +251,22 @@ const VSL_THUMBNAIL_FALLBACK = "/videos/vsl-poster-2.webp?v=3";
 // virava clique morto -- o site parava de vender sem dar nenhum sinal.
 // Sao os mesmos valores cadastrados no banco: so entram quando ele falha.
 const CHECKOUT_URL_SUPREME_FALLBACK = "https://app.kawaipay.com/checkout/10258"; // pack 120
+const CHECKOUT_URL_PT = "https://app.kawaipay.com/checkout/10846"; // pack 120 Portugal (EUR)
 
 
-export default function IndexPage() {
+export default function IndexPage({ variant = "br" }: { variant?: "br" | "pt" }) {
+  const pt = variant === "pt";
+  const preco = pt ? PRECO_120_PT : PRECO_120;
+  const faqAtivo = pt ? faqPt : faq;
+  const faqSchemaAtivo = pt
+    ? { ...faqSchema, mainEntity: faqPt.map((item) => ({ "@type": "Question", name: item.q, acceptedAnswer: { "@type": "Answer", text: item.a } })) }
+    : faqSchema;
   const [pastaAberta, setPastaAberta] = useState<string | null>(null);
   const [previewVideo, setPreviewVideo] = useState<string | null>(VSL_URL_FALLBACK);
   const [vslThumbnail, setVslThumbnail] = useState<string | null>(VSL_THUMBNAIL_FALLBACK);
   const [proofImages, setProofImages] = useState<string[]>(PROOF_IMAGES);
   const [beats, setBeats] = useState<BeatItem[]>(PREVIEW_BEATS);
-  const [checkoutUrlSupreme, setCheckoutUrlSupreme] = useState<string>(CHECKOUT_URL_SUPREME_FALLBACK);
+  const [checkoutUrlSupreme, setCheckoutUrlSupreme] = useState<string>(pt ? CHECKOUT_URL_PT : CHECKOUT_URL_SUPREME_FALLBACK);
   const [licenseZoomOpen, setLicenseZoomOpen] = useState(false);
   const [openBeatIndex, setOpenBeatIndex] = useState<number | null>(null);
   const [playlists, setPlaylists] = useState<{ id: string; name: string; url: string }[]>([]);
@@ -268,6 +282,7 @@ export default function IndexPage() {
   const [giftOpen, setGiftOpen] = useState(false);
   const clickedPreviewUrlsRef = useRef<Set<string>>(new Set());
   const handlePreviewClick = (url: string) => {
+    if (pt) return; // Portugal: sem popup de Natal (preço/link do popup são em real)
     if (typeof window === "undefined") return;
     if (window.sessionStorage.getItem("natal-presente-mostrado")) return;
     const clicked = clickedPreviewUrlsRef.current;
@@ -422,7 +437,7 @@ export default function IndexPage() {
         supabase.from("playlists" as any).select("id,name,url").order("position", { ascending: true }),
       ]);
       const map = Object.fromEntries((settings ?? []).map((r: any) => [r.key, r.value]));
-      setCheckoutUrlSupreme(map["checkout_url_supreme"] || CHECKOUT_URL_SUPREME_FALLBACK);
+      if (!pt) setCheckoutUrlSupreme(map["checkout_url_supreme"] || CHECKOUT_URL_SUPREME_FALLBACK);
       setVslThumbnail(map["vsl_thumbnail"] || VSL_THUMBNAIL_FALLBACK);
       // So substitui a reserva local se o banco realmente devolver imagens --
       // resposta vazia zerava a secao de avaliacoes em vez de manter os prints.
@@ -446,7 +461,7 @@ export default function IndexPage() {
     (window as any).dataLayer.push({
       event: "lpg_checkout_click",
       value: valor,
-      currency: "BRL",
+      currency: pt ? "EUR" : "BRL",
       content_name: nomeDaOferta,
     });
   };
@@ -520,9 +535,9 @@ export default function IndexPage() {
             style={{ animationDelay: "80ms" }}
           >
             <span className="sr-only">{OFERTA_120} — </span>
-            tenha um pack de{" "}
+            {pt ? "tem um pack de " : "tenha um pack de "}
             <span style={{ color: "#ffc022", fontWeight: 800 }}>120 beats de trap em wav</span>
-            , liberados pra lançar em <span style={{ color: "#2563EB", fontWeight: 800, textShadow: "0 0 22px rgba(59,130,246,0.55)" }}>todas as plataformas</span>.
+            {pt ? ", prontos para lançar em " : ", liberados pra lançar em "}<span style={{ color: "#2563EB", fontWeight: 800, textShadow: "0 0 22px rgba(59,130,246,0.55)" }}>todas as plataformas</span>.
           </h1>
 
           {/* VSL DEPOIS do H1 (mockup aprovado): o H1 vende em 2 segundos; a VSL prova o produto sem
@@ -563,7 +578,7 @@ export default function IndexPage() {
               className="hero-cta inline-flex items-center justify-center whitespace-nowrap"
             >
               <span className="hero-cta-shine" aria-hidden="true" />
-              <span className="hero-cta-text">QUERO MEUS 120 BEATS</span>
+              <span className="hero-cta-text">{pt ? "QUERO OS MEUS 120 BEATS" : "QUERO MEUS 120 BEATS"}</span>
             </button>
 
             {/* Preco maior ja no hero (mockup aprovado), igual ao do card de
@@ -573,11 +588,11 @@ export default function IndexPage() {
                 boleto e sem debito. */}
             <div className="mt-3 flex flex-col items-center gap-2 text-center">
               <p className="font-bold text-white">
-                <span className="font-medium text-[#A3A3A3] line-through text-base md:text-lg">De R$ 127</span>{" "}
-                por <span className="hero-price-large" style={{ color: "#2563EB", textShadow: "0 0 22px rgba(59,130,246,0.5)" }}>R$ 47,90</span>
+                <span className="font-medium text-[#A3A3A3] line-through text-base md:text-lg">{pt ? "De € 29,90" : "De R$ 127"}</span>{" "}
+                por <span className="hero-price-large" style={{ color: "#2563EB", textShadow: "0 0 22px rgba(59,130,246,0.5)" }}>{pt ? "€ 14,90" : "R$ 47,90"}</span>
               </p>
               <p className="hero-price-chip">
-                R$ 0,40 por beat • 6x de R$ 7,98 sem juros
+                {pt ? "€ 0,12 por beat • Pagamento único" : "R$ 0,40 por beat • 6x de R$ 7,98 sem juros"}
               </p>
               {/* Selos de confianca no lugar da linha cinza de pagamento,
                   que ninguem lia: 3 pilulas curtas com icone. */}
@@ -597,7 +612,7 @@ export default function IndexPage() {
               className="uppercase text-[14px] md:text-base"
               style={{ letterSpacing: "0.08em", color: "#FFFFFF", fontWeight: 800 }}
             >
-              Ouça algumas{" "}
+              {pt ? "Ouve algumas " : "Ouça algumas "}
               <span style={{ color: "#FFC400" }}>prévias</span>
             </p>
             <div
@@ -725,20 +740,20 @@ export default function IndexPage() {
                 <div className="mt-6 flex flex-col items-center gap-1">
                   <span className="flex items-center gap-2">
                     <span className="text-lg md:text-xl font-bold text-[#d9c98e]/90 line-through decoration-destructive decoration-2">
-                      de R$ 127
+                      {pt ? "de € 29,90" : "de R$ 127"}
                     </span>
                     <span className="inline-flex items-center rounded-full bg-[#2563EB]/10 border border-[#2563EB]/40 px-2.5 py-0.5 text-[11px] font-black uppercase tracking-wide text-[#2563EB]">
-                      Economize R$ 79,10
+                      {pt ? "Poupa € 15" : "Economize R$ 79,10"}
                     </span>
                   </span>
                   <span className="supreme-price text-5xl md:text-6xl font-black leading-none">
-                    R$ 47,90
+                    {pt ? "€ 14,90" : "R$ 47,90"}
                   </span>
                   <span className="text-[11px] text-[#d9c98e]/80">
-                    R$ 0,40 por beat
+                    {pt ? "€ 0,12 por beat" : "R$ 0,40 por beat"}
                   </span>
                   <span className="mt-1.5 inline-flex items-center rounded-full border border-[#d4af37]/50 bg-[#d4af37]/10 px-3 py-1 text-xs font-bold text-[#f0d78c]">
-                    6x de R$ 7,98 sem juros
+                    {pt ? "Pagamento único · Acesso imediato" : "6x de R$ 7,98 sem juros"}
                   </span>
                 </div>
 
@@ -747,12 +762,12 @@ export default function IndexPage() {
                 <div className="mt-6 max-w-md mx-auto">
                   <p className="supreme-bonus-title justify-center">
                     <span aria-hidden="true">🎁</span>
-                    Bônus inclusos
+                    {pt ? "Bónus incluídos" : "Bônus inclusos"}
                   </p>
                   <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3 text-left">
                     {[
-                      "Bônus 1: 28 presets pra Bandlab",
-                      "Bônus 2: 28 presets vocais pra FL Studio",
+                      pt ? "Bónus 1: 28 presets para Bandlab" : "Bônus 1: 28 presets pra Bandlab",
+                      pt ? "Bónus 2: 28 presets vocais para FL Studio" : "Bônus 2: 28 presets vocais pra FL Studio",
                     ].map((f, i) => (
                       <div key={i} className="supreme-bonus-card flex items-start gap-2">
                         <span className="supreme-bonus-tag" aria-hidden="true">
@@ -775,16 +790,16 @@ export default function IndexPage() {
                 <div className="mt-8 flex flex-col items-center w-full">
                   <a
                     href={checkoutUrlSupreme}
-                    onClick={() => anunciarCliqueDeCompra(PRECO_120, OFERTA_120)}
+                    onClick={() => anunciarCliqueDeCompra(preco, OFERTA_120)}
                     className="supreme-cta inline-flex w-full max-w-md items-center justify-center no-underline"
                   >
                     <Download className="h-4 w-4 mr-2 relative z-10" />
-                    <span className="relative z-10">QUERO MEUS 120 BEATS</span>
+                    <span className="relative z-10">{pt ? "QUERO OS MEUS 120 BEATS" : "QUERO MEUS 120 BEATS"}</span>
                   </a>
                 </div>
                 {/* Formas de pagamento e entrega, logo abaixo do CTA. */}
                 <div className="mt-4 flex flex-wrap items-center justify-center gap-2" aria-label="Formas de pagamento e entrega">
-                  {["Pix", "Cartão", "Acesso imediato"].map((t) => (
+                  {(pt ? ["PayPal", "Cartão", "Acesso imediato"] : ["Pix", "Cartão", "Acesso imediato"]).map((t) => (
                     <span
                       key={t}
                       className="inline-flex items-center rounded-full border border-[#d4af37]/40 bg-white/[0.03] px-3 py-1 text-[11px] font-bold tracking-wide text-[#f0d78c]"
@@ -802,7 +817,7 @@ export default function IndexPage() {
                     Garantia estendida de 7 dias · Pagamento 100% seguro
                   </p>
                   <p className="mt-2 text-xs text-[#d9c98e]/80">
-                    Pix com aprovação imediata · Cartão em até 6x sem juros
+                    {pt ? "PayPal ou cartão · Acesso imediato após a confirmação" : "Pix com aprovação imediata · Cartão em até 6x sem juros"}
                   </p>
                 </div>
               </div>
@@ -815,7 +830,7 @@ export default function IndexPage() {
               <div className="relative flex flex-col md:flex-row items-center gap-6 md:gap-8 text-center md:text-left">
                 <img
                   src={garantia7Dias}
-                  alt="Selo dourado de garantia de 7 dias - satisfação garantida ou seu dinheiro de volta"
+                  alt={pt ? "Selo dourado de garantia de 7 dias - satisfação garantida ou o teu dinheiro de volta" : "Selo dourado de garantia de 7 dias - satisfação garantida ou seu dinheiro de volta"}
                   className="w-36 h-36 md:w-44 md:h-44 flex-shrink-0 drop-shadow-[0_0_25px_rgba(212,175,55,0.5)]"
                   loading="lazy"
                   decoding="async"
@@ -831,7 +846,7 @@ export default function IndexPage() {
                     Garantia estendida de <span className="text-[#f0d78c]">7 Dias</span>
                   </h3>
                   <p className="text-sm md:text-base text-muted-foreground max-w-lg">
-                    Sua compra é <span className="text-white font-semibold">100% protegida</span>. Se em até 7 dias você não ficar satisfeito com a qualidade dos beats, devolvemos <span className="text-white font-semibold">todo o seu dinheiro</span> — sem perguntas, sem burocracia. O risco é todo nosso.
+                    {pt ? <>A tua compra é <span className="text-white font-semibold">100% protegida</span>. Se em até 7 dias não ficares satisfeito com a qualidade dos beats, devolvemos <span className="text-white font-semibold">todo o teu dinheiro</span> — sem perguntas, sem burocracia. O risco é todo nosso.</> : <>Sua compra é <span className="text-white font-semibold">100% protegida</span>. Se em até 7 dias você não ficar satisfeito com a qualidade dos beats, devolvemos <span className="text-white font-semibold">todo o seu dinheiro</span> — sem perguntas, sem burocracia. O risco é todo nosso.</>}
                   </p>
                 </div>
               </div>
@@ -844,9 +859,9 @@ export default function IndexPage() {
       <section className="py-10 md:py-14 bg-background border-t border-border/50">
         <div className={CONTAINER}>
           <div className="max-w-3xl mx-auto reveal">
-            <h3 className="text-center text-2xl md:text-3xl font-black text-white">É assim que você recebe</h3>
-            <p className="mt-2 text-center text-sm text-[#aaaaaa]">Prévia da pasta de entrega — o pack está em constante atualização: nasceu com 120 beats e hoje a pasta já tem 145. Quem compra recebe as atualizações futuras sem pagar de novo.</p>
-            <p className="mt-5 text-center text-sm font-bold text-primary">👆 Toque nas pastas para pré-visualizar</p>
+            <h3 className="text-center text-2xl md:text-3xl font-black text-white">{pt ? "É assim que recebes" : "É assim que você recebe"}</h3>
+            <p className="mt-2 text-center text-sm text-[#aaaaaa]">Prévia da pasta de entrega — o pack está em constante atualização: nasceu com 120 beats e hoje a pasta já tem 145. {pt ? "Quem compra recebe as atualizações futuras sem pagar outra vez." : "Quem compra recebe as atualizações futuras sem pagar de novo."}</p>
+            <p className="mt-5 text-center text-sm font-bold text-primary">{pt ? "👆 Toca nas pastas para pré-visualizar" : "👆 Toque nas pastas para pré-visualizar"}</p>
             <div className="mt-6 rounded-2xl border border-border/60 bg-[#0a0a0a] p-4 md:p-6">
               {PASTAS_ENTREGA.map((f) => (
                 <div key={f.nome} className="border-b border-border/40 last:border-b-0">
@@ -866,14 +881,14 @@ export default function IndexPage() {
                           <span aria-hidden="true">🔒</span><span>{b}</span>
                         </div>
                       ))}
-                      <p className="mt-2 text-xs font-bold text-primary">🔒 Pra ouvir e baixar, garante o pack</p>
+                      <p className="mt-2 text-xs font-bold text-primary">{pt ? "🔒 Para ouvires e descarregares, garante o pack" : "🔒 Pra ouvir e baixar, garante o pack"}</p>
                     </div>
                   )}
                 </div>
               ))}
               <div className="mt-4 flex items-center gap-3 rounded-xl border border-primary/40 bg-primary/10 px-4 py-3">
                 <span className="text-lg" aria-hidden="true">📄</span>
-                <span className="font-black text-primary">Contrato Licensa assinado (Assinar sua parte no Gov.br)</span>
+                <span className="font-black text-primary">{pt ? "Contrato de licença assinado digitalmente" : "Contrato Licensa assinado (Assinar sua parte no Gov.br)"}</span>
               </div>
             </div>
           </div>
@@ -887,14 +902,13 @@ export default function IndexPage() {
             <div className="text-center mb-10">
               <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#2563EB]/10 border border-[#2563EB]/30 text-[#2563EB] text-xs font-bold uppercase tracking-wider">
                 <FileCheck className="w-3.5 h-3.5" />
-                100% Legal · Assinado no Gov.br
+                {pt ? "100% Legal · Licença assinada" : "100% Legal · Assinado no Gov.br"}
               </span>
               <h2 className="mt-4 text-3xl md:text-5xl font-black tracking-tight text-white leading-tight">
-                Sua Música Merece uma <span className="text-[#2563EB]" style={{ textShadow: "0 0 24px rgba(59,130,246,0.5)" }}>Licença de Verdade</span>
+                {pt ? "A Tua Música Merece uma " : "Sua Música Merece uma "}<span className="text-[#2563EB]" style={{ textShadow: "0 0 24px rgba(59,130,246,0.5)" }}>Licença de Verdade</span>
               </h2>
               <p className="mt-3 text-sm md:text-base text-muted-foreground max-w-xl mx-auto">
-                Contrato de licença de uso de beat, assinado digitalmente via Gov.br — a prova real de que
-                sua música <span className="text-white font-semibold">pode ir pra todas as plataformas
+                {pt ? "Contrato de licença de uso de beat, assinado digitalmente — a prova real de que a tua música " : "Contrato de licença de uso de beat, assinado digitalmente via Gov.br — a prova real de que sua música "}<span className="text-white font-semibold">{pt ? "pode ir para todas as plataformas" : "pode ir pra todas as plataformas"}
                 digitais</span>: Spotify, YouTube, TikTok, Deezer, Apple Music e qualquer outra, sem risco
                 de bloqueio ou remoção por direitos autorais.
               </p>
@@ -913,7 +927,7 @@ export default function IndexPage() {
               >
                 <img
                   src={licencaAssinada}
-                  alt="Contrato de licença de uso de beat da Nova Realeza, assinado digitalmente via Gov.br — dados pessoais borrados por segurança"
+                  alt={pt ? "Contrato de licença de uso de beat da Nova Realeza, assinado digitalmente — dados pessoais desfocados por segurança" : "Contrato de licença de uso de beat da Nova Realeza, assinado digitalmente via Gov.br — dados pessoais borrados por segurança"}
                   className="license-float relative w-full rounded-2xl border border-[#2563EB]/40 shadow-[0_0_60px_-10px_rgba(59,130,246,0.5)]"
                   loading="lazy"
                   decoding="async"
@@ -937,7 +951,7 @@ export default function IndexPage() {
             <h2 className="text-4xl md:text-6xl font-black tracking-tight text-white leading-[1.05]">
               Pare de pegar beat no <span className="text-accent">YouTube</span>
               <br />
-              eles são genéricos e você não pode postar nas plataformas
+              {pt ? "são genéricos e não podes publicar nas plataformas" : "eles são genéricos e você não pode postar nas plataformas"}
             </h2>
             <div className="mx-auto mt-6 h-[3px] w-20 bg-accent rounded-full" />
           </div>
@@ -956,7 +970,7 @@ export default function IndexPage() {
               <ul className="flex flex-col" style={{ gap: "14px" }}>
                 {[
                   "Beat free que todo mundo já ouviu",
-                  "Direitos autorais bloqueando seu som",
+                  pt ? "Direitos de autor a bloquear o teu som" : "Direitos autorais bloqueando seu som",
                   "Beat de I.A. genérico, sem sentimento nenhum",
                   "Gastando tempo garimpando beat no YouTube",
                 ].map((t, i) => (
@@ -1018,9 +1032,9 @@ export default function IndexPage() {
               <ul className="flex flex-col" style={{ gap: "14px" }}>
                 {[
                   "beats de identidade e original",
-                  "100% royalty free — poste em todas plataformas sem medo",
+                  pt ? "100% royalty free — publica em todas as plataformas sem medo" : "100% royalty free — poste em todas plataformas sem medo",
                   "Feito na mão por produtor de verdade, zero I.A.",
-                  "Grave quando quiser, sem depender de ninguém",
+                  pt ? "Grava quando quiseres, sem depender de ninguém" : "Grave quando quiser, sem depender de ninguém",
                 ].map((t, i) => (
                   <li
                     key={i}
@@ -1046,7 +1060,7 @@ export default function IndexPage() {
           </div>
           <div className="text-center mb-8 md:mb-12 reveal">
             <h2 className="text-4xl md:text-5xl font-black tracking-tight">Avaliações do pack</h2>
-            <p className="mt-3 text-muted-foreground">O que quem já comprou está dizendo</p>
+            <p className="mt-3 text-muted-foreground">{pt ? "O que quem já comprou está a dizer" : "O que quem já comprou está dizendo"}</p>
             <p className="mt-5 text-base md:text-lg text-white/90">
               <span className="font-black text-primary">7 anos</span> produzindo ·{" "}
               <span className="font-black text-primary">+120 artistas</span> atendidos ·{" "}
@@ -1099,7 +1113,7 @@ export default function IndexPage() {
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-2 mb-6">
                 <div className="flex items-center gap-2.5">
                   <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-primary text-sm font-black text-black">1</span>
-                  <span className="text-sm font-bold text-white">Você paga</span>
+                  <span className="text-sm font-bold text-white">{pt ? "Pagas" : "Você paga"}</span>
                 </div>
                 <ChevronRight className="hidden sm:block h-4 w-4 flex-shrink-0 text-primary/70" aria-hidden="true" />
                 <div className="flex items-center gap-2.5">
@@ -1109,7 +1123,7 @@ export default function IndexPage() {
                 <ChevronRight className="hidden sm:block h-4 w-4 flex-shrink-0 text-primary/70" aria-hidden="true" />
                 <div className="flex items-center gap-2.5">
                   <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-primary text-sm font-black text-black">3</span>
-                  <span className="text-sm font-bold text-white">Baixa e usa pra sempre</span>
+                  <span className="text-sm font-bold text-white">{pt ? "Descarrega e usa para sempre" : "Baixa e usa pra sempre"}</span>
                 </div>
               </div>
               <span className="inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider bg-primary/10 text-primary border border-primary/30">
@@ -1117,10 +1131,10 @@ export default function IndexPage() {
                 Entrega imediata
               </span>
               <h3 className="mt-4 text-2xl md:text-3xl font-black text-white leading-tight">
-                Como você vai receber seus beats
+                {pt ? "Como vais receber os teus beats" : "Como você vai receber seus beats"}
               </h3>
               <p className="mt-3 text-sm md:text-base text-[#aaaaaa] max-w-xl mx-auto">
-                Logo após a confirmação do pagamento, você recebe o acesso completo direto no seu <span className="text-white font-semibold">WhatsApp</span> e no seu <span className="text-white font-semibold">Gmail</span>. Sem espera, sem complicação.
+                {pt ? <>Logo após a confirmação do pagamento, recebes o acesso completo direto no teu <span className="text-white font-semibold">WhatsApp</span> e no teu <span className="text-white font-semibold">Gmail</span>. Sem espera, sem complicação.</> : <>Logo após a confirmação do pagamento, você recebe o acesso completo direto no seu <span className="text-white font-semibold">WhatsApp</span> e no seu <span className="text-white font-semibold">Gmail</span>. Sem espera, sem complicação.</>}
               </p>
 
               <div className="mt-7 grid sm:grid-cols-2 gap-4 max-w-xl mx-auto">
@@ -1136,7 +1150,7 @@ export default function IndexPage() {
                     </div>
                   </div>
                   <div className="mt-3 rounded-lg rounded-tl-none border border-white/5 bg-[#0b141a] px-3 py-2">
-                    <p className="text-xs text-white/90">Seu Pack 120 Beats chegou!</p>
+                    <p className="text-xs text-white/90">{pt ? "O teu Pack 120 Beats chegou!" : "Seu Pack 120 Beats chegou!"}</p>
                     <p className="text-[11px] text-[#53bdeb]">drive.google.com · 120 beats em WAV</p>
                   </div>
                 </div>
@@ -1156,7 +1170,7 @@ export default function IndexPage() {
                       <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-[#EA4335] text-[10px] font-black text-white">N</span>
                       <p className="text-xs font-bold text-white">Nova Realeza</p>
                     </div>
-                    <p className="mt-1 text-[11px] text-white/70">Seu acesso ao Pack 120 Beats</p>
+                    <p className="mt-1 text-[11px] text-white/70">{pt ? "O teu acesso ao Pack 120 Beats" : "Seu acesso ao Pack 120 Beats"}</p>
                   </div>
                 </div>
               </div>
@@ -1164,7 +1178,7 @@ export default function IndexPage() {
               <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
                 <span className="rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">Acesso imediato</span>
                 <span className="rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">Sem mensalidade</span>
-                <span className="rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">Pra sempre seu</span>
+                <span className="rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">{pt ? "Para sempre teu" : "Pra sempre seu"}</span>
               </div>
             </div>
           </div>
@@ -1180,7 +1194,7 @@ export default function IndexPage() {
             Perguntas frequentes
           </h2>
           <Accordion type="single" collapsible className="w-full">
-            {faq.map((item, i) => (
+            {faqAtivo.map((item, i) => (
               <AccordionItem key={i} value={`item-${i}`}>
                 <AccordionTrigger className="text-left font-semibold">
                   <span>{item.q}</span>
@@ -1191,11 +1205,11 @@ export default function IndexPage() {
               </AccordionItem>
             ))}
           </Accordion>
-          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchemaAtivo) }} />
         </div>
       </section>
 
-      <p className="py-8 text-center text-sm text-muted-foreground">Você viu tudo</p>
+      <p className="py-8 text-center text-sm text-muted-foreground">{pt ? "Viste tudo" : "Você viu tudo"}</p>
 
       </main>
 
@@ -1215,7 +1229,7 @@ export default function IndexPage() {
         <p className="text-lg font-black text-white">Nova Realeza <span className="text-primary">— São Paulo/SP</span></p>
         <p className="mt-3 text-sm text-white/80">Suporte: <a className="font-bold text-primary underline" href="https://wa.me/5511978768141" target="_blank" rel="noreferrer">WhatsApp</a> · <a className="font-bold text-primary underline" href="mailto:novarealezaprods@gmail.com">novarealezaprods@gmail.com</a> · <a className="font-bold text-primary underline" href="https://instagram.com/novarealezaprods" target="_blank" rel="noreferrer">@novarealezaprods</a></p>
         <p className="mt-3 text-sm font-bold text-white">Garantia estendida de 7 dias · Pagamento 100% seguro · Acesso imediato</p>
-        <p className="mt-2 text-xs text-white/60">Pix com aprovação imediata · Cartão em até 6x sem juros · Licença assinada via Gov.br</p>
+        <p className="mt-2 text-xs text-white/60">{pt ? "PayPal ou cartão · Licença assinada digitalmente" : "Pix com aprovação imediata · Cartão em até 6x sem juros · Licença assinada via Gov.br"}</p>
         <p className="mt-5 text-xs text-white/50">Cléber Marques Ernandes Filho · CNPJ 51.800.800/0001-28</p>
       </footer>
 
@@ -1223,10 +1237,10 @@ export default function IndexPage() {
         <div className="sticky-cta-bar">
           <a
             href={checkoutUrlSupreme}
-            onClick={() => anunciarCliqueDeCompra(PRECO_120, OFERTA_120)}
+            onClick={() => anunciarCliqueDeCompra(preco, OFERTA_120)}
             className="sticky-cta-btn inline-flex items-center justify-center no-underline"
           >
-            QUERO MEUS 120 BEATS · R$ 47,90
+            {pt ? "QUERO OS MEUS 120 BEATS · € 14,90" : "QUERO MEUS 120 BEATS · R$ 47,90"}
           </a>
         </div>
       )}
@@ -1235,7 +1249,7 @@ export default function IndexPage() {
 
       {/* Presente de Natal (temporário): abre no clique em todas as prévias
           distinta, uma vez por sessão. Preço R$ 29,90 confirmado. */}
-      <ChristmasGiftPopup open={giftOpen} onClose={() => setGiftOpen(false)} />
+      {!pt && <ChristmasGiftPopup open={giftOpen} onClose={() => setGiftOpen(false)} />}
 
       {licenseZoomOpen && (
         <div
@@ -1256,7 +1270,7 @@ export default function IndexPage() {
           </button>
           <img
             src={licencaAssinada}
-            alt="Contrato de licença de uso de beat da Nova Realeza, assinado digitalmente via Gov.br — dados pessoais borrados por segurança"
+            alt={pt ? "Contrato de licença de uso de beat da Nova Realeza, assinado digitalmente — dados pessoais desfocados por segurança" : "Contrato de licença de uso de beat da Nova Realeza, assinado digitalmente via Gov.br — dados pessoais borrados por segurança"}
             className="max-h-[90vh] max-w-[92vw] rounded-xl object-contain shadow-[0_0_80px_-10px_rgba(59,130,246,0.4)]"
             onClick={(e) => e.stopPropagation()}
           />

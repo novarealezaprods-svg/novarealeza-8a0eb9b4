@@ -17,7 +17,8 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
     <HashRouter>
       <Suspense fallback={null}>
         <Routes>
-          <Route path="/" element={<IndexPage />} />
+          <Route path="/" element={<IndexPage variant={window.location.pathname.replace(/\/+$/, "") === "/portugal" ? "pt" : "br"} />} />
+          <Route path="/portugal" element={<IndexPage variant="pt" />} />
           <Route
             path="/admin"
             element={
