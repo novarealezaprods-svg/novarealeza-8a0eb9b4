@@ -157,6 +157,7 @@ const faq = [
   { q: "Tem garantia?", a: "Sim, garantia estendida de 7 dias, incondicional. Se não curtir, devolvemos seu dinheiro — risco zero." },
 ];
 const faqPt = [
+  { q: "Como faço o pagamento?", a: "O pagamento é feito via PayPal, de forma 100% segura. No checkout, escolhe a opção PayPal, confirma e o acesso cai na hora no teu e-mail e no WhatsApp." },
   { q: "Posso lançar a minha música no Spotify e no YouTube com um beat do pack?", a: "Podes. A licença é assinada digitalmente, distribuis a tua música em todas as plataformas e não precisas de ceder 100% dos teus direitos. O único limite é não usar Content ID no beat." },
   { q: "Como recebo o pack?", a: "Pagaste, o acesso cai na hora no teu e-mail e no WhatsApp: são 145 beats em WAV na pasta hoje (o pack nasceu com 120 e está em constante atualização) para descarregar e usar para sempre, sem mensalidade — e as atualizações futuras entram no mesmo acesso, sem pagar outra vez." },
   { q: "Os beats vêm em WAV?", a: "Sim, os 120 beats são em ficheiro WAV, prontos para gravar, misturar e lançar." },
@@ -808,6 +809,11 @@ export default function IndexPage({ variant = "br" }: { variant?: "br" | "pt" })
                     </span>
                   ))}
                 </div>
+                {pt && (
+                  <p className="mt-3 text-center text-xs font-semibold text-white/80">
+                    No checkout, escolhe PayPal para finalizar e receber na hora
+                  </p>
+                )}
                 {/* Formas de pagamento conferidas no checkout 10258: so Pix
                     e cartao de credito, em ate 6x sem juros -- sem boleto e
                     sem debito. */}
