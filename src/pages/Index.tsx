@@ -1253,6 +1253,22 @@ export default function IndexPage({ variant = "br" }: { variant?: "br" | "pt" })
 
 
 
+      {/* Botão flutuante de WhatsApp: só na LP de Portugal, canto
+          inferior direito. Sobe quando a barra fixa de compra aparece
+          pra nunca ficar por cima do botão de checkout. */}
+      {pt && (
+        <a
+          href="https://wa.me/5511978768141?text=Salve!%20Vim%20da%20p%C3%A1gina%20do%20Pack%20120%20de%20Portugal%20(%E2%82%AC14%2C90)%20e%20quero%20saber%20mais."
+          target="_blank"
+          rel="noreferrer"
+          aria-label="Falar no WhatsApp sobre o Pack 120"
+          className={`fixed right-4 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] shadow-[0_10px_30px_rgba(37,211,102,0.45)] ring-2 ring-[#d4af37]/70 transition-all duration-300 hover:scale-105 active:scale-95 ${showStickyCta ? "bottom-28" : "bottom-5"}`}
+          style={{ marginBottom: "env(safe-area-inset-bottom, 0px)" }}
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" className="h-8 w-8 fill-white" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.6.8 5 2.3 7.1L4 29l7.2-2.3c1.5.8 3.1 1.2 4.8 1.2 6.6 0 12-5.3 12-11.9S22.6 3 16 3Zm0 21.8c-1.5 0-3-.4-4.3-1.2l-.3-.2-3.2 1 1-3.1-.2-.3c-.9-1.4-1.3-3-1.3-4.7C7.7 11.1 11.4 7.4 16 7.4s8.3 3.7 8.3 8.3-3.7 9.1-8.3 9.1Zm4.6-6.2c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.7.8-.8 1-.1.2-.3.2-.5.1-.3-.1-1.1-.4-2-1.3-.8-.7-1.3-1.5-1.4-1.8-.1-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>
+        </a>
+      )}
+
       {/* Presente de Natal (temporário): abre no clique em todas as prévias
           distinta, uma vez por sessão. Preço R$ 29,90 confirmado. */}
       {!pt && <ChristmasGiftPopup open={giftOpen} onClose={() => setGiftOpen(false)} />}
