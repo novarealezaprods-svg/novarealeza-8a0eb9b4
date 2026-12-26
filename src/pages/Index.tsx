@@ -5,7 +5,7 @@ import { Music2, Download, ShieldCheck, Star, Play, ChevronDown, ChevronRight, M
 import { BeatPlayer, type BeatItem, pauseCurrent } from "@/components/BeatPlayer";
 import { normalizeDirectUrl } from "@/lib/normalize-url";
 import { VideoPreview } from "@/components/VideoPreview";
-import { Snowfall } from "@/components/Snowfall";
+import { Snowfall, GoldenSparkles } from "@/components/Snowfall";
 import { ChristmasGiftPopup } from "@/components/ChristmasGiftPopup";
 import prova1 from "@/assets/proof-images/prova-1-20261217c.svg";
 import prova2 from "@/assets/proof-images/prova-2-20261217c.svg";
@@ -19,6 +19,7 @@ import prova9 from "@/assets/proof-images/prova-9-20261217c.svg";
 import garantia7Dias from "@/assets/garantia-7-dias.webp";
 import licencaAssinada from "@/assets/licenca-assinada.webp";
 import logoNovaRealeza from "@/assets/logo-nova-realeza.webp";
+import logoNovaRealeza2027 from "@/assets/logo-nova-realeza-2027.svg";
 
 // O carrossel de beats só abre ao clicar num card, então o Radix Dialog e o
 // embla-carousel saem do bundle inicial e só são baixados quando necessário.
@@ -273,7 +274,7 @@ export default function IndexPage({ variant = "br" }: { variant?: "br" | "pt" })
   const [playlists, setPlaylists] = useState<{ id: string; name: string; url: string }[]>([]);
   const [showStickyCta, setShowStickyCta] = useState(false);
 
-  // Presente de Natal (temporário): o pop-up só vem depois que o
+  // Promoção de Réveillon (temporário): o pop-up só vem depois que o
   // visitante clicar em TODAS as prévias distintas da grade — no clique
   // da última, abre automaticamente, uma única vez por sessão, pausando
   // o áudio. Não é por tempo na página nem por ouvir X segundos de cada
@@ -283,9 +284,9 @@ export default function IndexPage({ variant = "br" }: { variant?: "br" | "pt" })
   const [giftOpen, setGiftOpen] = useState(false);
   const clickedPreviewUrlsRef = useRef<Set<string>>(new Set());
   const handlePreviewClick = (url: string) => {
-    if (pt) return; // Portugal: sem popup de Natal (preço/link do popup são em real)
+    if (pt) return; // Portugal: sem popup (preço/link do popup são em real)
     if (typeof window === "undefined") return;
-    if (window.sessionStorage.getItem("natal-presente-mostrado")) return;
+    if (window.sessionStorage.getItem("reveillon-promo-mostrado")) return;
     const clicked = clickedPreviewUrlsRef.current;
     if (clicked.has(url)) return;
     clicked.add(url);
@@ -294,7 +295,7 @@ export default function IndexPage({ variant = "br" }: { variant?: "br" | "pt" })
     );
     const clicadasDaGrade = [...clicked].filter((u) => urlsDaGrade.has(u)).length;
     if (urlsDaGrade.size === 0 || clicadasDaGrade < urlsDaGrade.size) return;
-    window.sessionStorage.setItem("natal-presente-mostrado", "1");
+    window.sessionStorage.setItem("reveillon-promo-mostrado", "1");
     pauseCurrent();
     setGiftOpen(true);
   };
@@ -501,29 +502,44 @@ export default function IndexPage({ variant = "br" }: { variant?: "br" | "pt" })
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      {/* Neve de Natal (temporario): flocos caindo ATRAS de todo o conteudo
-          (a camada .snowfall tem z-index 0 e o <main> fica por cima) */}
+      {/* Camada de fundo do hero, ATRAS de todo o conteudo: Brasil com
+          faisca dourada de Reveillon, Portugal intacto com a neve. */}
       <main className="relative z-[1]">
       <section className="hero-section relative overflow-hidden pt-4 pb-6 md:pt-8 md:pb-8" style={{ backgroundImage: "var(--gradient-hero)" }}>
-        <Snowfall />
+        {pt ? <Snowfall /> : <GoldenSparkles />}
         {/* Logo dentro da própria seção do hero: como header separado com
             fundo preto, o gradiente esverdeado do topo do hero criava uma
             emenda de cor visível na divisa entre os dois. */}
         <header className="top-bar w-full flex items-center justify-center pt-3 pb-4 md:pt-8 md:pb-8">
-          {/* Logo de Natal (temporario): versao media com o gorro ja
-              embutido no arquivo — o gorro em SVG por cima foi removido
-              pra nao duplicar. Tirar junto com a neve quando o Natal passar. */}
+          {/* Brasil: logo normal sem gorro (arquivo novo = cache-bust).
+              Portugal segue com a logo atual, intacto. */}
           <img
-            src={logoNovaRealeza}
+            src={pt ? logoNovaRealeza : logoNovaRealeza2027}
             alt="Nova Realeza"
             className="top-bar-logo h-12 md:h-16 w-auto"
             loading="eager"
             decoding="sync"
             fetchPriority="high"
-            width="1100"
-            height="546"
+            width={pt ? "1100" : "946"}
+            height={pt ? "546" : "424"}
           />
         </header>
+        {!pt && (
+          <div className="flex justify-center" style={{ marginTop: -6, marginBottom: 10 }}>
+            <span
+              className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-[11px] md:text-xs font-black uppercase"
+              style={{
+                letterSpacing: "0.14em",
+                color: "#FFC400",
+                border: "1px solid rgba(255,196,0,0.55)",
+                background: "rgba(255,196,0,0.08)",
+                boxShadow: "0 0 18px rgba(255,196,0,0.18)",
+              }}
+            >
+              ✨ Virada de Ano · Só hoje
+            </span>
+          </div>
+        )}
         <div className={`${CONTAINER} text-center flex flex-col items-center`}>
 
           {/* H1 agora é o antigo subtítulo: a headline "Seu som travou..."
@@ -1269,7 +1285,7 @@ export default function IndexPage({ variant = "br" }: { variant?: "br" | "pt" })
         </a>
       )}
 
-      {/* Presente de Natal (temporário): abre no clique em todas as prévias
+      {/* Promoção de Réveillon (temporário): abre no clique em todas as prévias
           distinta, uma vez por sessão. Preço R$ 29,90 confirmado. */}
       {!pt && <ChristmasGiftPopup open={giftOpen} onClose={() => setGiftOpen(false)} />}
 

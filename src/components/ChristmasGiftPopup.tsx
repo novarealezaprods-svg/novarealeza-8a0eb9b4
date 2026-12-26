@@ -1,5 +1,6 @@
-// Presente de Natal — pop-up do Papai Noel do Trap (temporário, tirar
-// quando o Natal passar, junto com a neve e o gorro do leão).
+// Promoção de Réveillon (temporário): mesma mecânica do presente de
+// Natal, só a pele trocou em 26/12/2026. Urgência é "só hoje"
+// (correção do Cleber), não "até a virada".
 //
 // Abre uma única vez por sessão, no clique em TODAS as prévias distintas
 // da grade (ver Index.tsx: conta cliques em URLs distintas e abre na
@@ -17,9 +18,9 @@
 // às 20:39; não usado — o link do Cleber é o oficial do presente.)
 // Preço do presente confirmado pelo Cleber em 2026-12-10 20:34: R$ 29,90.
 import { useEffect } from "react";
-import papaiNoelDoTrap from "@/assets/papai-noel-do-trap.jpg";
 
-// Checkout da promoção de Natal de R$ 29,90 (link do Cleber).
+
+// Checkout da promoção de R$ 29,90 (link do Cleber, o mesmo do Natal).
 const CHECKOUT_URL_NATAL =
   "https://app.kawaipay.com/checkout/10258?price=a5fa7c54-d05f-4401-af5c-541fb1f8069f";
 
@@ -49,7 +50,7 @@ export function ChristmasGiftPopup({
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Você ganhou um presente de Natal"
+      aria-label="Promoção de Réveillon: Pack 120 por R$ 29,90, só hoje"
       onClick={onClose}
       className="fixed inset-0 z-[100] flex items-center justify-center p-4 animate-in fade-in duration-200"
       style={{ background: "rgba(0,0,0,0.88)" }}
@@ -73,25 +74,23 @@ export function ChristmasGiftPopup({
         </button>
 
         <img
-          src={papaiNoelDoTrap}
-          alt="Papai Noel do Trap"
-          width="554"
-          height="554"
-          className="mx-auto h-52 w-52 rounded-full object-cover"
-          style={{ border: "3px solid #FFC400" }}
+          src="/img/pack-120-beats-box-v2.webp?v=20261217"
+          alt="Pack 120 Beats de Trap"
+          width="1200"
+          height="1350"
+          className="mx-auto h-44 w-auto object-contain"
         />
 
         <h2
           className="mt-4 text-2xl font-black uppercase tracking-tight text-white"
           style={{ lineHeight: 1.2 }}
         >
-          Você ganhou um <span style={{ color: "#FFC400" }}>presente!</span>
+          Virada de <span style={{ color: "#FFC400" }}>ano!</span>
         </h2>
 
         <p className="mt-3 text-sm leading-relaxed" style={{ color: "#D4D4D4" }}>
-          O Papai Noel do Trap passou por aqui: você ouviu todas as
-          prévias aqui no site e ganhou um presente de Natal — o Pack 120
-          Beats de Trap com um preço especial, só pra quem chegou até aqui.
+          Você ouviu todas as prévias. Pra começar 2027 lançando, os
+          120 beats saem por esse preço. <strong style={{ color: "#FFC400" }}>Só hoje.</strong>
         </p>
 
         <p className="mt-4">
@@ -111,7 +110,7 @@ export function ChristmasGiftPopup({
           className="mt-5 inline-flex w-full items-center justify-center rounded-lg px-6 py-3.5 text-base font-black uppercase tracking-wide text-black no-underline transition hover:brightness-110"
           style={{ background: "#FFC400", boxShadow: "0 0 24px rgba(255,196,0,0.35)" }}
         >
-          Resgatar meu presente
+          Quero por R$ 29,90
         </a>
 
         <button
