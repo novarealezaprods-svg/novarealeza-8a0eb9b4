@@ -524,22 +524,6 @@ export default function IndexPage({ variant = "br" }: { variant?: "br" | "pt" })
             height={pt ? "546" : "424"}
           />
         </header>
-        {!pt && (
-          <div className="flex justify-center" style={{ marginTop: -6, marginBottom: 10 }}>
-            <span
-              className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-[11px] md:text-xs font-black uppercase"
-              style={{
-                letterSpacing: "0.14em",
-                color: "#FFC400",
-                border: "1px solid rgba(255,196,0,0.55)",
-                background: "rgba(255,196,0,0.08)",
-                boxShadow: "0 0 18px rgba(255,196,0,0.18)",
-              }}
-            >
-              ✨ Virada de Ano · Só hoje
-            </span>
-          </div>
-        )}
         <div className={`${CONTAINER} text-center flex flex-col items-center`}>
 
           {/* H1 agora é o antigo subtítulo: a headline "Seu som travou..."
