@@ -240,9 +240,9 @@ export function ChristmasGiftPopup({
         <button
           type="button"
           onClick={onClose}
-          className="mt-2 bg-transparent border-0 text-sm text-white/55 underline-offset-4 transition hover:text-white hover:underline cursor-pointer"
+          className="mt-2 bg-transparent border-0 text-sm whitespace-nowrap text-white/55 underline-offset-4 transition hover:text-white hover:underline cursor-pointer"
         >
-          Agora não, obrigado
+          Não, prefiro pagar R$47,90
         </button>
       </div>
     </div>
