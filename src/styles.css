@@ -1855,26 +1855,3 @@ html, body {
   .snowfall { display: none; }
 }
 
-/* ===== REVEILLON — TEMPORARIO (LP brasileira) =====
-   Faisca dourada caindo no lugar da neve: mesma camada atras do
-   conteudo, so transform/opacity. Ponto de luz dourado com brilho
-   curto, sem textura e sem peso. */
-.gold-sparkles {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  overflow: hidden;
-}
-.gold-spark {
-  position: absolute;
-  top: -12px;
-  border-radius: 9999px;
-  background: radial-gradient(circle, #ffe9a3 0%, #ffc400 45%, rgba(255, 196, 0, 0) 72%);
-  box-shadow: 0 0 6px 1px rgba(255, 196, 0, 0.45);
-  animation: snow-fall linear infinite;
-  will-change: transform;
-}
-@media (prefers-reduced-motion: reduce) {
-  .gold-sparkles { display: none; }
-}

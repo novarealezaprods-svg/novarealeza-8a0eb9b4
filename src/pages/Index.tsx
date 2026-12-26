@@ -5,7 +5,7 @@ import { Music2, Download, ShieldCheck, Star, Play, ChevronDown, ChevronRight, M
 import { BeatPlayer, type BeatItem, pauseCurrent } from "@/components/BeatPlayer";
 import { normalizeDirectUrl } from "@/lib/normalize-url";
 import { VideoPreview } from "@/components/VideoPreview";
-import { Snowfall, GoldenSparkles } from "@/components/Snowfall";
+import { Snowfall } from "@/components/Snowfall";
 import { ChristmasGiftPopup } from "@/components/ChristmasGiftPopup";
 import prova1 from "@/assets/proof-images/prova-1-20261217c.svg";
 import prova2 from "@/assets/proof-images/prova-2-20261217c.svg";
@@ -502,11 +502,12 @@ export default function IndexPage({ variant = "br" }: { variant?: "br" | "pt" })
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      {/* Camada de fundo do hero, ATRAS de todo o conteudo: Brasil com
-          faisca dourada de Reveillon, Portugal intacto com a neve. */}
       <main className="relative z-[1]">
       <section className="hero-section relative overflow-hidden pt-4 pb-6 md:pt-8 md:pb-8" style={{ backgroundImage: "var(--gradient-hero)" }}>
-        {pt ? <Snowfall /> : <GoldenSparkles />}
+        {/* Fundo do hero: Brasil limpo, sem particula caindo (Cleber
+            mandou tirar os fogos em 26/12/2026). Portugal intacto
+            com a neve. */}
+        {pt && <Snowfall />}
         {/* Logo dentro da própria seção do hero: como header separado com
             fundo preto, o gradiente esverdeado do topo do hero criava uma
             emenda de cor visível na divisa entre os dois. */}

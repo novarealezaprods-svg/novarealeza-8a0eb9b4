@@ -37,48 +37,6 @@ function flake(i: number): Flake {
   };
 }
 
-// Faísca dourada de Réveillon (LP brasileira, temporário): mesma camada
-// leve da neve, mas partículas douradas pequenas caindo devagar, cara de
-// fogos da virada sem pesar nem cobrir o conteúdo. Portugal segue com a
-// neve acima, intacta.
-export function GoldenSparkles() {
-  const sparks = useMemo(
-    () =>
-      Array.from({ length: 28 }, (_, i) => {
-        const f = flake(i + 100);
-        return {
-          left: f.left,
-          size: 3 + (f.size - 12) / 5, // 3–7px: ponto de luz, não confete
-          duration: 10 + (f.duration - 8) * 1.5, // queda mais lenta que a neve
-          delay: f.delay,
-          opacity: 0.25 + f.opacity * 0.55,
-          drift: f.drift,
-        };
-      }),
-    []
-  );
-  return (
-    <div className="gold-sparkles" aria-hidden="true">
-      {sparks.map((s, i) => (
-        <span
-          key={i}
-          className="gold-spark"
-          style={{
-            left: `${s.left}%`,
-            width: s.size,
-            height: s.size,
-            opacity: s.opacity,
-            animationDuration: `${s.duration}s`,
-            animationDelay: `${s.delay}s`,
-            // @ts-expect-error variavel CSS customizada
-            "--snow-drift": `${s.drift}px`,
-          }}
-        />
-      ))}
-    </div>
-  );
-}
-
 export function Snowfall() {
   const flakes = useMemo(() => Array.from({ length: 36 }, (_, i) => flake(i)), []);
   return (
