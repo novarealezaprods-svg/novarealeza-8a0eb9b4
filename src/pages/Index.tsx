@@ -274,13 +274,10 @@ export default function IndexPage({ variant = "br" }: { variant?: "br" | "pt" })
   const [playlists, setPlaylists] = useState<{ id: string; name: string; url: string }[]>([]);
   const [showStickyCta, setShowStickyCta] = useState(false);
 
-  // Promoção de Réveillon (temporário): o pop-up só vem depois que o
-  // visitante clicar em TODAS as prévias distintas da grade — no clique
-  // da última, abre automaticamente, uma única vez por sessão, pausando
-  // o áudio. Não é por tempo na página nem por ouvir X segundos de cada
-  // uma: é clicar em todas (decisão do Cleber em 20/12/2026, antes era
-  // na 3ª prévia). O total vem da grade renderizada, então acompanha a
-  // lista de beats do banco sem precisar mexer aqui de novo.
+  // Promoção (temporário): o pop-up abre no clique da 3ª prévia
+  // distinta da grade, uma única vez por sessão, pausando o áudio.
+  // Decisão do Cleber em 26/12/2026: teste na 3ª prévia pelo menos
+  // hoje e amanhã (antes era em todas as 6 prévias, desde 20/12/2026).
   const [giftOpen, setGiftOpen] = useState(false);
   const clickedPreviewUrlsRef = useRef<Set<string>>(new Set());
   const handlePreviewClick = (url: string) => {
@@ -294,7 +291,7 @@ export default function IndexPage({ variant = "br" }: { variant?: "br" | "pt" })
       beats.slice(0, 12).map((b: any) => normalizeDirectUrl(b.url))
     );
     const clicadasDaGrade = [...clicked].filter((u) => urlsDaGrade.has(u)).length;
-    if (urlsDaGrade.size === 0 || clicadasDaGrade < urlsDaGrade.size) return;
+    if (urlsDaGrade.size === 0 || clicadasDaGrade < 3) return;
     window.sessionStorage.setItem("reveillon-promo-mostrado", "1");
     pauseCurrent();
     setGiftOpen(true);
@@ -1270,8 +1267,8 @@ export default function IndexPage({ variant = "br" }: { variant?: "br" | "pt" })
         </a>
       )}
 
-      {/* Promoção de Réveillon (temporário): abre no clique em todas as prévias
-          distinta, uma vez por sessão. Preço R$ 29,90 confirmado. */}
+      {/* Promoção (temporário): abre no clique da 3ª prévia distinta,
+          uma vez por sessão. Preço R$ 29,90 confirmado. */}
       {!pt && <ChristmasGiftPopup open={giftOpen} onClose={() => setGiftOpen(false)} />}
 
       {licenseZoomOpen && (

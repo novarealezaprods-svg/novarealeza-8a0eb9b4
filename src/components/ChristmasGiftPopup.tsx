@@ -3,9 +3,9 @@
 // frase dele: "Esse preço só hoje e agora!" — urgência é hoje, não
 // "até a virada", e sem "Virada de Ano" em lugar nenhum.
 //
-// Abre uma única vez por sessão, no clique em TODAS as prévias distintas
-// da grade (ver Index.tsx: conta cliques em URLs distintas e abre na
-// última). O texto diz que ele OUVIU todas as prévias AQUI NO SITE.
+// Abre uma única vez por sessão, no clique da 3ª prévia distinta da
+// grade (ver Index.tsx; teste do Cleber em 26/12/2026, antes era em
+// todas as 6). O texto diz que ele OUVIU as prévias AQUI NO SITE.
 //
 // Box gloriosa: halo dourado de palco ATRÁS, mas o miolo fica preto
 // opaco (gradiente preto sobre o halo, atrás da box) e a arte vai com
@@ -195,7 +195,7 @@ export function ChristmasGiftPopup({
           className="mx-auto mt-4 max-w-[300px] text-sm"
           style={{ color: "#CFCFCF", lineHeight: 1.55 }}
         >
-          Você ouviu todas as prévias. Pra começar 2027 lançando, os{" "}
+          Você ouviu as prévias. Pra começar 2027 lançando, os{" "}
           <strong style={{ color: "#FFFFFF" }}>120 beats</strong> saem por
           esse preço.
         </p>
